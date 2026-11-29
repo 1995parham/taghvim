@@ -63,7 +63,7 @@ jobs:
 
       - uses: actions/setup-node@v7
         with:
-          node-version: 22
+          node-version: 26 # not .nvmrc: a data release checks out an older code tag first
 
       - name: Get the data
         if: steps.code.outputs.skip != 'true'
@@ -130,7 +130,7 @@ jobs:
       - name: Sign for Firefox (unlisted)
         if: steps.code.outputs.skip != 'true' && steps.version.outputs.skip != 'true' && env.AMO_JWT_ISSUER != '' && env.AMO_JWT_SECRET != ''
         run: |
-          npx --yes web-ext@8 sign \
+          npx --yes web-ext@10 sign \
             --source-dir extension \
             --channel unlisted \
             --api-key "$AMO_JWT_ISSUER" \
