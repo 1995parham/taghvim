@@ -137,6 +137,12 @@ function renderLocation(s, entry) {
 
 let latestPhoto = null;
 
+/** Removes a photo, and frees its object URL (a photo from the cache). */
+function removePhoto(img) {
+  if (img.src.startsWith('blob:')) URL.revokeObjectURL(img.src);
+  img.remove();
+}
+
 /**
  * Shows a photo. A new photo fades in over the old one, then the old one is removed.
  * Only the most recently requested photo stays, even if an older one loads later.
@@ -149,17 +155,17 @@ function showPhoto(s, entry, src) {
   latestPhoto = img;
   img.addEventListener('load', () => {
     if (img !== latestPhoto) {
-      img.remove(); // a newer photo was requested
+      removePhoto(img); // a newer photo was requested
       return;
     }
     img.classList.add('ready');
     renderLocation(s, entry);
     setTimeout(() => {
-      for (const old of box.querySelectorAll('img')) if (old !== latestPhoto) old.remove();
+      for (const old of box.querySelectorAll('img')) if (old !== latestPhoto) removePhoto(old);
     }, 500);
   }, { once: true });
   img.addEventListener('error', () => {
-    img.remove();
+    removePhoto(img);
     // A broken photo: use the photo inside the extension.
     if (img === latestPhoto && entry !== BUILTIN) showPhoto(s, BUILTIN, BUILTIN.src);
   }, { once: true });
@@ -193,8 +199,9 @@ async function renderTopSites(s) {
   if (!s.topSites || !api.permissions) return;
   try {
     if (!(await api.permissions.contains({ permissions: ['topSites'] })) || !api.topSites) return;
-    // Firefox accepts options (and gives favicons); Chrome takes no options.
-    const isFirefox = typeof globalThis.browser !== 'undefined';
+    // Firefox accepts options (and gives favicons); Chrome takes no options. Chrome 148+ also
+    // has the browser namespace, so look for runtime.getBrowserInfo, which only Firefox has.
+    const isFirefox = typeof api.runtime?.getBrowserInfo === 'function';
     const sites = (await (isFirefox ? api.topSites.get({ limit: 8, includeFavicon: true }) : api.topSites.get())).slice(0, 8);
     const nav = $('sites');
     nav.replaceChildren(...sites.filter((x) => /^https?:/.test(x.url)).map((x) => {
