@@ -11,7 +11,7 @@
 [![latest release](https://img.shields.io/github/v/release/1995parham/taghvim?label=latest&color=e2574c)](https://github.com/1995parham/taghvim/releases/latest)
 ![Manifest V3](https://img.shields.io/badge/manifest-V3-4285f4)
 ![Chrome](https://img.shields.io/badge/Chrome%20%2F%20Edge-supported-4285f4?logo=googlechrome&logoColor=white)
-![Firefox 121+](https://img.shields.io/badge/Firefox-121%2B-ff7139?logo=firefoxbrowser&logoColor=white)
+![Firefox 140+](https://img.shields.io/badge/Firefox-140%2B-ff7139?logo=firefoxbrowser&logoColor=white)
 ![Safari](https://img.shields.io/badge/Safari-supported-006cff?logo=safari&logoColor=white)
 
 [Install](#-install) · [Features](#-features) · [Data](#-data-repository) · [Development](#-development) · [Release](#-release)
@@ -33,7 +33,7 @@ Taghvim replaces the new tab page of Chrome, Edge, Firefox and Safari. It shows 
 - ⚡ **Offline first**: each build contains all the data and all the photos, so the page renders from the computer in less than 0.1 s and never waits for the network. After the first render, it checks GitHub (at most once in 10 minutes, with an 8-second time limit) and renders again if the data changed. A photo that was added after the build fades in when its download completes. The ⟳ button checks GitHub immediately.
 - 🔍 **A search box** (Google, DuckDuckGo, Bing, or hidden) and, if you turn it on, your most visited sites.
 - 🌐 **Persian (RTL) and English** user interfaces.
-- 🪶 **No external libraries and no build step.** The Jalali conversion is in `extension/lib/jalali.js`, and a test compares it with the ICU Persian calendar for each day from 1950 to 2100.
+- 🪶 **No external libraries and no build step.** ESLint is the only development tool. The Jalali conversion is in `extension/lib/jalali.js`, and a test compares it with the ICU Persian calendar for each day from 1950 to 2100.
 
 ## 📦 Install
 
@@ -124,9 +124,13 @@ git clone git@github.com:1995parham/taghvim.git
 cd taghvim
 git clone git@github.com:1995parham/taghvim-data.git data-repo   # optional, for local data
 
-node --test 'tests/*.test.mjs'     # the tests
+npm ci                             # ESLint, the only development tool
+npm run lint                       # ESLint
+npm test                           # the tests
 python3 -m http.server 8000        # then open the preview below
 ```
+
+The tools need Node.js 20.19 or later. CI uses the version in `.nvmrc` (Node.js 26 LTS).
 
 Open `http://localhost:8000/tests/preview.html?lang=fa&date=2026-03-21` to see the new tab page without a browser install. The preview reads the data from the local `data-repo/` folder. Add `&lang=en` for English, any `&date=` to see another day, and `&offline=1` to make the GitHub requests fail.
 
@@ -145,7 +149,7 @@ scripts/
 ├── build.sh            makes the packages in dist/ (runs sync-data.sh first)
 ├── sync-data.sh        copies data-repo/ into extension/data/
 └── make-icons.mjs
-tests/                  node --test 'tests/*.test.mjs'; preview.html shows the page without a browser install
+tests/                  npm test; preview.html shows the page without a browser install
 docs/                   the README screenshots
 ```
 
@@ -161,7 +165,7 @@ Run `./scripts/build.sh`. It makes these files in `dist/`:
 
 Run `./scripts/build.sh safari` to also make the Xcode project for Safari.
 
-The `ci` workflow runs on each push and pull request. It runs the tests, checks out the latest data repository and runs that repository's own `scripts/validate.mjs` on it, builds the packages, and runs `web-ext lint`.
+The `ci` workflow runs on each push and pull request. It runs ESLint and the tests, checks out the latest data repository and runs that repository's own `scripts/validate.mjs` on it, builds the packages, and runs `web-ext lint`.
 
 ## 🚀 Release
 
