@@ -21,42 +21,156 @@
       "source": "https://commons.wikimedia.org/wiki/File:01_Platja_de_l%27Estaci%C3%B3_al_capvespre_(Badalona),_al_fons_el_pont_del_Petroli.jpg"
     },
     {
-      "id": "isfahan-naqsh-e-jahan",
-      "image": "backgrounds/isfahan-naqsh-e-jahan.webp",
-      "position": "center 45%",
+      "id": "barcelona-sagrada-familia",
+      "image": "backgrounds/barcelona-sagrada-familia.webp",
+      "position": "center 25%",
       "place": {
-        "fa": "میدان نقش جهان، از طاق سردر قیصریه",
-        "en": "Naqsh-e Jahan Square, from the Qeysarieh Gate"
+        "fa": "ساگرادا فامیلیا",
+        "en": "Sagrada Família"
       },
       "region": {
-        "fa": "اصفهان، ایران",
-        "en": "Isfahan, Iran"
+        "fa": "بارسلونا، کاتالونیا، اسپانیا",
+        "en": "Barcelona, Catalonia, Spain"
       },
       "description": {
-        "fa": "میدان نقش جهان از زیر طاق مقرنس سردر قیصریه، با مسجد امام در انتهای میدان.",
-        "en": "Naqsh-e Jahan Square through the muqarnas arch of the Qeysarieh Gate, with the Shah Mosque at the far end."
+        "fa": "برج‌های ساگرادا فامیلیا، اثر گائودی، که بیش از یک قرن پس از آغاز ساخت هنوز کامل نشده است.",
+        "en": "The towers of Gaudí's Sagrada Família, still unfinished more than a century after work began."
       },
-      "credit": "Photo: Amir Pashaei · CC BY-SA 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Naqsh-e_Jahan_Square_from_the_gheisariye_Vault.jpg"
+      "credit": "Photo: kallerna · CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Sagrada_Familia_Barcelona_2.jpg"
     },
     {
-      "id": "yazd-jameh-mosque",
-      "image": "backgrounds/yazd-jameh-mosque.webp",
-      "position": "center 35%",
+      "id": "tossa-de-mar-vila-vella",
+      "image": "backgrounds/tossa-de-mar-vila-vella.webp",
+      "position": "center 45%",
       "place": {
-        "fa": "مسجد جامع یزد و بقعه سید رکن‌الدین",
-        "en": "Jameh Mosque and Rokn al-Din Mausoleum"
+        "fa": "ویلا ویا، شهر قدیم توسا",
+        "en": "Vila Vella, the old town of Tossa"
       },
       "region": {
-        "fa": "یزد، ایران",
-        "en": "Yazd, Iran"
+        "fa": "توسا د مار، کاتالونیا، اسپانیا",
+        "en": "Tossa de Mar, Catalonia, Spain"
       },
       "description": {
-        "fa": "گنبد کاشی‌کاری بقعه‌ی سید رکن‌الدین و مناره‌های مسجد جامع یزد در نور عصر.",
-        "en": "The tiled dome of the Rokn al-Din Mausoleum and the minarets of the Jameh Mosque in the late-afternoon light."
+        "fa": "ساحل پلاتجا گران و خلیج توسا د مار، از فراز دیوارهای قرون وسطایی ویلا ویا.",
+        "en": "Platja Gran and the bay of Tossa de Mar, seen from the medieval walls of the Vila Vella."
       },
-      "credit": "Photo: Ggia · CC BY-SA 3.0",
-      "source": "https://commons.wikimedia.org/wiki/File:20110103_Jame-e_Kabir_and_Roknedin_Mauseleum_Yazd_Iran.jpg"
+      "credit": "Photo: Txllxt TxllxT · CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Costa_Brava_-_Tossa_de_Mar_-_La_Vila_Vella_-_Old_Town_Fortifications_-_View_NNE_on_Platja_Gran_%26_Mediterranean_Sea_Coast.jpg"
+    },
+    {
+      "id": "badalona-seafront",
+      "image": "backgrounds/badalona-seafront.webp",
+      "position": "center 40%",
+      "place": {
+        "fa": "ساحل بادالونا",
+        "en": "Badalona seafront"
+      },
+      "region": {
+        "fa": "بادالونا، کاتالونیا، اسپانیا",
+        "en": "Badalona, Catalonia, Spain"
+      },
+      "description": {
+        "fa": "ساحل شنی و پهن بادالونا و گردشگاه ساحلی پر از نخل در یک روز آفتابی.",
+        "en": "The wide sandy beach of Badalona and its palm-lined seafront on a sunny day."
+      },
+      "credit": "Photo: Joan Garcia · CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Litoral_Badalona-2.jpg"
+    },
+    {
+      "id": "cadaques-waterfront",
+      "image": "backgrounds/cadaques-waterfront.webp",
+      "position": "center 40%",
+      "place": {
+        "fa": "کرانه‌ی کاداکس",
+        "en": "Cadaqués waterfront"
+      },
+      "region": {
+        "fa": "کاداکس، کاتالونیا، اسپانیا",
+        "en": "Cadaqués, Catalonia, Spain"
+      },
+      "description": {
+        "fa": "خانه‌های سفید کرانه‌ی کاداکس، دهکده‌ای ماهیگیری در دماغه‌ی کاپ د کروس.",
+        "en": "Whitewashed houses on the waterfront of Cadaqués, a fishing village on Cap de Creus."
+      },
+      "credit": "Photo: Berthold Werner · CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Cadaqu%C3%A9s_BW_2019-10-08_11-08-02.jpg"
+    },
+    {
+      "id": "barcelona-park-guell",
+      "image": "backgrounds/barcelona-park-guell.webp",
+      "position": "center 60%",
+      "place": {
+        "fa": "پارک گوئل",
+        "en": "Park Güell"
+      },
+      "region": {
+        "fa": "بارسلونا، کاتالونیا، اسپانیا",
+        "en": "Barcelona, Catalonia, Spain"
+      },
+      "description": {
+        "fa": "تراس اصلی پارک گوئل، اثر گائودی، با منظره‌ی شهر بارسلونا و دریا در دوردست.",
+        "en": "The main terrace of Gaudí's Park Güell, with the city of Barcelona and the sea beyond."
+      },
+      "credit": "Photo: Isiwal · CC BY-SA 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Barcelona_parc_G%C3%BCell_la_placa_2013_04.jpg"
+    },
+    {
+      "id": "roudehen-first-anniversary",
+      "image": "backgrounds/roudehen-first-anniversary.webp",
+      "position": "center 35%",
+      "place": {
+        "fa": "جشن یکسالگی پرهام و الهه",
+        "en": "Parham & Elaheh's first anniversary"
+      },
+      "region": {
+        "fa": "مهرآباد، رودهن، استان تهران، ایران",
+        "en": "Mehrabad, Roudehen, Tehran Province, Iran"
+      },
+      "description": {
+        "fa": "الهه در جشن یکسالگی ازدواجمان، پنجشنبه ۲۲ خرداد ۱۴۰۴، در فولکس قورباغه‌ای صورتی که با گل آراسته شده بود.",
+        "en": "Elaheh at our first wedding anniversary party on Thursday, 12 June 2025, in a pink VW Beetle decorated with flowers."
+      },
+      "credit": "Photo: Parham & Elaheh's collection · Unlicense",
+      "source": "https://github.com/parham-alvani/browser-wallpapers/blob/main/chrome/elahe.jpg"
+    },
+    {
+      "id": "lloret-de-mar-beach",
+      "image": "backgrounds/lloret-de-mar-beach.webp",
+      "position": "center 55%",
+      "place": {
+        "fa": "ساحل اصلی یورت د مار",
+        "en": "Lloret de Mar main beach"
+      },
+      "region": {
+        "fa": "یورت د مار، کاتالونیا، اسپانیا",
+        "en": "Lloret de Mar, Catalonia, Spain"
+      },
+      "description": {
+        "fa": "ساحل اصلی یورت د مار، از پشت صخره‌های گرانیتی خلیج.",
+        "en": "The main beach of Lloret de Mar, seen across the granite rocks of the bay."
+      },
+      "credit": "Photo: Victor Gleim · CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Lloret_de_Mar_-_Panorama_of_main_beach.jpg"
+    },
+    {
+      "id": "sagaro-cami-de-ronda",
+      "image": "backgrounds/sagaro-cami-de-ronda.webp",
+      "position": "center",
+      "place": {
+        "fa": "کامی د روندا",
+        "en": "Camí de Ronda"
+      },
+      "region": {
+        "fa": "ساگارو، کاتالونیا، اسپانیا",
+        "en": "S'Agaró, Catalonia, Spain"
+      },
+      "description": {
+        "fa": "مسیر ساحلی کامی د روندا در ساگارو، میان کاج‌ها و صخره‌ها بر فراز دریا.",
+        "en": "The Camí de Ronda coastal path winds between pines and rocks above the sea at S'Agaró."
+      },
+      "credit": "Photo: Jlmartir · CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Camino_de_ronda_s%27Agar%C3%B3.JPG"
     },
     {
       "id": "badalona-pont-del-petroli-clouds",
@@ -78,80 +192,61 @@
       "source": "https://commons.wikimedia.org/wiki/File:N%C3%BAvols,_mar_i_pont_(32212714692).jpg"
     },
     {
-      "id": "isfahan-si-o-se-pol",
-      "image": "backgrounds/isfahan-si-o-se-pol.webp",
-      "position": "center",
+      "id": "calella-de-palafrugell",
+      "image": "backgrounds/calella-de-palafrugell.webp",
+      "position": "center 45%",
       "place": {
-        "fa": "سی‌وسه‌پل",
-        "en": "Si-o-se-pol"
+        "fa": "کالیا د پالافروژل",
+        "en": "Calella de Palafrugell"
       },
       "region": {
-        "fa": "اصفهان، ایران",
-        "en": "Isfahan, Iran"
+        "fa": "پالافروژل، کاتالونیا، اسپانیا",
+        "en": "Palafrugell, Catalonia, Spain"
       },
       "description": {
-        "fa": "طاق‌های روشن سی‌وسه‌پل در شب و بازتاب آن‌ها در آب زاینده‌رود.",
-        "en": "The lit arches of the Si-o-se-pol bridge at night, reflected in the Zayanderud river."
+        "fa": "خانه‌های سفید دهکده‌ی ماهیگیری کالیا د پالافروژل بر کرانه‌ی خلیجی صخره‌ای.",
+        "en": "The white houses of the fishing village of Calella de Palafrugell above a rocky bay."
       },
-      "credit": "Photo: Reza Haji-pour · CC BY 3.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Si-o-se-Pol.jpg"
+      "credit": "Photo: Jorge Franganillo · CC BY 2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Calella_de_Palafrugell_-_53619347398.jpg"
     },
     {
-      "id": "kashan-borujerdi-house",
-      "image": "backgrounds/kashan-borujerdi-house.webp",
-      "position": "center",
+      "id": "barcelona-barceloneta",
+      "image": "backgrounds/barcelona-barceloneta.webp",
+      "position": "center 60%",
       "place": {
-        "fa": "خانه بروجردی‌ها",
-        "en": "Borujerdi House"
+        "fa": "ساحل بارسلونتا",
+        "en": "Barceloneta Beach"
       },
       "region": {
-        "fa": "کاشان، ایران",
-        "en": "Kashan, Iran"
+        "fa": "بارسلونا، کاتالونیا، اسپانیا",
+        "en": "Barcelona, Catalonia, Spain"
       },
       "description": {
-        "fa": "تالار اصلی خانه‌ی بروجردی‌ها، خانه‌ای تاریخی از دوره‌ی قاجار با گچ‌بری و نقاشی‌های دیواری.",
-        "en": "The main hall of the Borujerdi House, a Qajar-era house with stucco work and wall paintings."
+        "fa": "صبحی مه‌آلود در گردشگاه ساحل بارسلونتا، با هتل W در دوردست.",
+        "en": "A misty morning on the promenade of Barceloneta Beach, with the W Hotel in the distance."
       },
-      "credit": "Photo: Amir Pashaei · CC BY-SA 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Borujerdi_House_Kashan_Iran.jpg"
+      "credit": "Photo: DimiTalen · CC0",
+      "source": "https://commons.wikimedia.org/wiki/File:Promenade_and_beach,_Platja_de_la_Barceloneta,_Barcelona,_2015.jpg"
     },
     {
-      "id": "persepolis",
-      "image": "backgrounds/persepolis.webp",
-      "position": "center",
+      "id": "begur-aiguablava",
+      "image": "backgrounds/begur-aiguablava.webp",
+      "position": "center 55%",
       "place": {
-        "fa": "تخت جمشید",
-        "en": "Persepolis"
+        "fa": "خلیجک آیگوابلاوا",
+        "en": "Cala d'Aiguablava"
       },
       "region": {
-        "fa": "مرودشت، فارس، ایران",
-        "en": "Marvdasht, Fars, Iran"
+        "fa": "بگور، کاتالونیا، اسپانیا",
+        "en": "Begur, Catalonia, Spain"
       },
       "description": {
-        "fa": "نقش برجسته‌ی سربازان هخامنشی بر دیوارهای تخت جمشید.",
-        "en": "A relief of Achaemenid guards on a wall at Persepolis."
+        "fa": "آب فیروزه‌ای و زلال خلیجک آیگوابلاوا در میان صخره‌های پوشیده از کاج.",
+        "en": "The clear turquoise water of the Aiguablava cove, framed by pine-covered cliffs."
       },
-      "credit": "Photo: Diego Delso · CC BY-SA 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Pers%C3%A9polis,_Ir%C3%A1n,_2016-09-24,_DD_15.jpg"
-    },
-    {
-      "id": "roudehen-first-anniversary",
-      "image": "backgrounds/roudehen-first-anniversary.webp",
-      "position": "center 35%",
-      "place": {
-        "fa": "جشن یکسالگی پرهام و الهه",
-        "en": "Parham & Elaheh's first anniversary"
-      },
-      "region": {
-        "fa": "مهرآباد، رودهن، استان تهران، ایران",
-        "en": "Mehrabad, Roudehen, Tehran Province, Iran"
-      },
-      "description": {
-        "fa": "الهه در جشن یکسالگی ازدواجمان، پنجشنبه ۲۲ خرداد ۱۴۰۴، در فولکس قورباغه‌ای صورتی که با گل آراسته شده بود.",
-        "en": "Elaheh at our first wedding anniversary party on Thursday, 12 June 2025, in a pink VW Beetle decorated with flowers."
-      },
-      "credit": "Photo: Parham & Elaheh's collection · Unlicense",
-      "source": "https://github.com/parham-alvani/browser-wallpapers/blob/main/chrome/elahe.jpg"
+      "credit": "Photo: Miquel Àngel Patiño · CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Cala_d%27Aiguablava,_Begur.jpg"
     }
   ]
 }
