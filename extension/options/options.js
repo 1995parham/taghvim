@@ -5,8 +5,26 @@ import { todayJalali } from '../lib/jalali.js';
 const form = document.getElementById('form');
 const status = document.getElementById('status');
 
-function show(msg, ok) {
-  status.textContent = msg;
+// The status messages, in the language that the form shows.
+const MESSAGES = {
+  fa: {
+    saved: 'ذخیره شد.',
+    reset: 'تنظیمات پیش‌فرض برگشت. برای نگه داشتن آن‌ها «ذخیره» را بزنید.',
+    noTopSites: 'مرورگر اجازه‌ی دسترسی به سایت‌های پربازدید را نداد.',
+    events: 'رویداد',
+  },
+  en: {
+    saved: 'Saved.',
+    reset: 'Defaults restored. Click Save to keep them.',
+    noTopSites: 'The browser did not allow access to the most visited sites.',
+    events: 'events',
+  },
+};
+
+const msg = (key) => (MESSAGES[form.elements.lang.value] ?? MESSAGES.en)[key];
+
+function show(text, ok) {
+  status.textContent = text;
   status.className = ok ? 'ok' : 'bad';
 }
 
@@ -39,36 +57,38 @@ topSitesBox.addEventListener('change', async () => {
   } catch {
     topSitesBox.checked = false;
   }
-  if (!topSitesBox.checked) show('The browser did not allow access to the most visited sites.', false);
+  if (!topSitesBox.checked) show(msg('noTopSites'), false);
 });
 
 form.addEventListener('submit', async (e) => {
   e.preventDefault();
   await saveSettings(read());
   await clearCache();
-  show('Saved.', true);
+  show(msg('saved'), true);
 });
 
 document.getElementById('reset').addEventListener('click', async () => {
   fill(await loadDefaults());
-  show('Defaults restored. Click Save to keep them.', true);
+  show(msg('reset'), true);
 });
 
 document.getElementById('test').addEventListener('click', async () => {
   const s = read();
   const { jy } = todayJalali();
   const results = [];
+  let ok = true;
   for (const path of ['recurring.json', `years/${jy}.json`]) {
     try {
       const res = await fetch(rawUrl(s, path), { cache: 'no-cache' });
-      if (!res.ok) { results.push(`${path}: HTTP ${res.status}`); continue; }
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const data = await res.json();
-      results.push(`${path}: ${data.events?.length ?? 0} events`);
+      results.push(`${path}: ${data.events?.length ?? 0} ${msg('events')}`);
     } catch (err) {
+      ok = false;
       results.push(`${path}: ${err.message}`);
     }
   }
-  show(results.join(' · '), results.every((r) => r.includes('events')));
+  show(results.join(' · '), ok);
 });
 
 fill(await loadSettings());
