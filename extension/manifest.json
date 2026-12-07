@@ -3,7 +3,7 @@
   "name": "Taghvim — Jalali & Gregorian New Tab",
   "short_name": "Taghvim",
   "version": "1.9.0",
-  "description": "A new tab page with the Jalali, Gregorian and Hijri calendars, holidays with descriptions and images, and a daily photo, from a public GitHub repository.",
+  "description": "Jalali, Gregorian and Hijri calendars on the new tab page, with holidays, a date converter and a daily photo. Works offline.",
   "permissions": [
     "storage"
   ],
