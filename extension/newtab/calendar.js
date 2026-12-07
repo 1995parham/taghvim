@@ -1,8 +1,8 @@
 import { api, loadSettings } from '../lib/settings.js';
-import { todayJalali, toGregorian, jalaliMonthLength, weekdaySat, jKey } from '../lib/jalali.js';
+import { todayJalali, toGregorian, jalaliMonthLength, weekdaySat, daysBetween, jKey } from '../lib/jalali.js';
 import { loadYearIndex, loadHijri, syncFromGitHub, filesFor, imageUrl, bundledUrl, repoUrl, pick } from '../lib/data.js';
 import { toHijri } from '../lib/hijri.js';
-import { t, num, hijriLabel, JALALI_MONTHS, GREGORIAN_MONTHS, HIJRI_MONTHS, WEEKDAYS, WEEKDAYS_SHORT } from '../lib/i18n.js';
+import { t, num, hijriLabel, gregorianLabel, relativeDays, JALALI_MONTHS, GREGORIAN_MONTHS, HIJRI_MONTHS, WEEKDAYS, WEEKDAYS_SHORT } from '../lib/i18n.js';
 
 const $ = (id) => document.getElementById(id);
 
@@ -35,10 +35,6 @@ async function ensureIndex(jy, force = false) {
       if (changed && state.view.jy === jy) render(true);
     });
   }
-}
-
-function gregorianLabel(g, lang) {
-  return `${num(g.gd, lang)} ${GREGORIAN_MONTHS[lang][g.gm - 1]} ${num(g.gy, lang)}`;
 }
 
 function renderHeader() {
@@ -116,6 +112,9 @@ function renderDetails() {
     weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC',
   }).format(new Date(Date.UTC(g.gy, g.gm - 1, g.gd)));
   $('sel-h').textContent = hijriLabel(toHijri(g.gy, g.gm, g.gd, state.hijri), lang);
+  const diff = daysBetween(state.today, state.selected);
+  $('sel-rel').hidden = diff === 0;
+  $('sel-rel').textContent = diff === 0 ? '' : relativeDays(diff, lang);
 
   const box = $('events');
   box.replaceChildren();

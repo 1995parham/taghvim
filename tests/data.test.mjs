@@ -47,6 +47,23 @@ test('missing year file is not an error', async () => {
   assert.ok(idx.get('1410-1-13'));
 });
 
+test('next holiday: within the years that have data', async () => {
+  const { nextHoliday } = await import('../extension/newtab/countdown.js');
+  const { hasYearData } = await import('../extension/lib/data.js');
+  const index = new Map([...await loadYearIndex(s, 1405), ...await loadYearIndex(s, 1406)]);
+  assert.equal(await hasYearData(s, 1405), true);
+  assert.equal(await hasYearData(s, 1406), false);
+
+  const next = nextHoliday(index, { jy: 1405, jm: 9, jd: 16 }, [1405]);
+  assert.equal(next.days, 16); // 1405-10-02
+  assert.equal(next.events[0].holiday, true);
+  // Today is a holiday: the next one, the day after.
+  assert.equal(nextHoliday(index, { jy: 1405, jm: 1, jd: 1 }, [1405]).days, 1);
+  // The last day of 1405: 1406 has no data, so there is no next holiday.
+  assert.equal(nextHoliday(index, { jy: 1405, jm: 12, jd: 29 }, [1405]), null);
+  assert.equal(nextHoliday(index, { jy: 1405, jm: 12, jd: 29 }, [1405, 1406]).days, 1);
+});
+
 test('image urls', () => {
   assert.equal(imageUrl(s, 'images/a.svg'), 'https://raw.githubusercontent.com/o/r/main/images/a.svg');
   assert.equal(imageUrl(s, 'javascript:alert(1)'), null);

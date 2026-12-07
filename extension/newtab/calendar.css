@@ -98,6 +98,7 @@ button.icon { font-size: 18px; line-height: 1; width: 32px; height: 32px; paddin
 .date-line { margin-bottom: 6px; }
 .sel-j { font-weight: 700; }
 .sel-g { font-size: 11px; color: var(--muted); }
+.sel-rel { font-size: 11px; color: var(--accent); }
 .empty { color: var(--muted); font-size: 12px; }
 
 .event { display: flex; gap: 10px; padding: 8px; margin-top: 6px; border-radius: 10px; background: var(--card); }

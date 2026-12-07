@@ -5,7 +5,8 @@ import { todayJalali, toGregorian, toJalali, weekdaySat, jKey } from '../lib/jal
 import { loadYearIndex, loadHijri, loadBackgroundList, syncFromGitHub, filesFor, imageUrl, bundledUrl, pick } from '../lib/data.js';
 import { toHijri } from '../lib/hijri.js';
 import { BUILTIN, localBackground, photoAt, prefetchBackgrounds, dayNumber, loadChoice, saveChoice } from '../lib/backgrounds.js';
-import { num, t, hijriLabel, JALALI_MONTHS, GREGORIAN_MONTHS, WEEKDAYS } from '../lib/i18n.js';
+import { num, t, hijriLabel, relativeDays, JALALI_MONTHS, GREGORIAN_MONTHS, WEEKDAYS } from '../lib/i18n.js';
+import { renderCountdown } from './countdown.js';
 
 const $ = (id) => document.getElementById(id);
 const UPCOMING_DAYS = 60;
@@ -106,7 +107,7 @@ function renderUpcoming(s, j, index) {
 
       const left = document.createElement('div');
       left.className = 'left';
-      left.textContent = lang === 'fa' ? `${num(i, 'fa')} روز دیگر` : `in ${i} day${i > 1 ? 's' : ''}`;
+      left.textContent = relativeDays(i, lang);
 
       li.title = pick(ev.description, lang);
       li.append(thumb, info, left);
@@ -178,6 +179,7 @@ async function renderData(s, j) {
   const [index, hijri] = await Promise.all([indexes(s, [j.jy, j.jy + 1]), loadHijri(s)]);
   renderHero(s, j, index.get(jKey(j.jy, j.jm, j.jd)) ?? [], hijri);
   renderUpcoming(s, j, index);
+  await renderCountdown(s, j, index);
 }
 
 function renderSearch(s) {
