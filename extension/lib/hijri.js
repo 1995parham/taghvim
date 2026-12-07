@@ -8,6 +8,7 @@
 // - "adjust": days to add to the Umm al-Qura date when no listed month matches.
 
 const DAY_MS = 86400000;
+const UNIX_EPOCH_JDN = 2440588; // the Julian day number of 1970-01-01
 
 const fmt = new Intl.DateTimeFormat('en-u-ca-islamic-umalqura-nu-latn', {
   year: 'numeric', month: 'numeric', day: 'numeric', timeZone: 'UTC',
@@ -34,4 +35,24 @@ export function toHijri(gy, gm, gd, data = null) {
 
   const adjust = Number.isInteger(data?.adjust) ? data.adjust : 0;
   return fromIntl(t + adjust * DAY_MS);
+}
+
+/**
+ * Hijri -> Gregorian, the inverse of toHijri() with the same corrections (data).
+ * Returns null if the date does not exist, for example day 30 of a month of 29 days.
+ */
+export function fromHijri(hy, hm, hd, data = null) {
+  if (![hy, hm, hd].every(Number.isInteger) || hm < 1 || hm > 12 || hd < 1 || hd > 30) return null;
+  // The arithmetic Islamic calendar is at most a few days from Umm al-Qura and the official
+  // month starts: start there and look at the days around it with toHijri().
+  const jdn = hd + Math.ceil(29.5 * (hm - 1)) + (hy - 1) * 354 + Math.floor((3 + 11 * hy) / 30) + 1948439;
+  const guess = (jdn - UNIX_EPOCH_JDN) * DAY_MS;
+  for (let i = 0; i <= 30; i += 1) {
+    const off = i % 2 ? (i + 1) / 2 : -i / 2; // 0, 1, -1, 2, -2, ...
+    const d = new Date(guess + off * DAY_MS);
+    const g = { gy: d.getUTCFullYear(), gm: d.getUTCMonth() + 1, gd: d.getUTCDate() };
+    const h = toHijri(g.gy, g.gm, g.gd, data);
+    if (h.hy === hy && h.hm === hm && h.hd === hd) return g;
+  }
+  return null;
 }

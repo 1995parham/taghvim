@@ -59,8 +59,28 @@
         <div id="events"></div>
       </section>
 
+      <!-- converter.js: a date in one calendar, shown in the other two. -->
+      <section id="converter" class="converter" hidden>
+        <form id="conv-form" class="conv-row" novalidate>
+          <select id="conv-cal"></select>
+          <input id="conv-date" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" dir="ltr">
+          <button id="conv-run" class="conv-btn" type="submit"></button>
+          <button id="conv-close" class="icon" type="button">×</button>
+        </form>
+        <div id="conv-error" class="error" role="alert" hidden></div>
+        <div id="conv-result" class="conv-result" aria-live="polite" hidden>
+          <div id="conv-day" class="sel-j"></div>
+          <dl id="conv-dates" class="conv-dates"></dl>
+          <div class="conv-foot">
+            <span id="conv-rel" class="sel-rel"></span>
+            <button id="conv-show" class="conv-btn" type="button"></button>
+          </div>
+        </div>
+      </section>
+
       <footer class="bar footer">
         <button id="today" type="button"></button>
+        <button id="convert" class="icon" type="button" aria-expanded="false" aria-controls="converter">⇄</button>
         <a id="source" target="_blank" rel="noopener"></a>
         <span class="spacer"></span>
         <button id="refresh" class="icon" type="button">⟳</button>

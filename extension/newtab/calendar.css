@@ -117,6 +117,31 @@ button.icon { font-size: 18px; line-height: 1; width: 32px; height: 32px; paddin
   overflow: hidden;
 }
 
+/* The date converter (converter.js), between the details and the footer. */
+.converter { padding: 8px 10px; border-top: 1px solid var(--line); }
+.conv-row { display: flex; align-items: center; gap: 6px; }
+.conv-row select, .conv-row input {
+  height: 32px;
+  padding: 0 8px;
+  font: inherit;
+  color: var(--fg);
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  outline: none;
+}
+.conv-row input { flex: 1; min-width: 0; text-align: center; font-variant-numeric: tabular-nums; }
+.conv-row select:focus, .conv-row input:focus { border-color: var(--accent); }
+.conv-btn { flex: none; font-weight: 600; color: var(--bg); background: var(--accent); }
+.conv-btn:hover { background: color-mix(in srgb, var(--accent) 85%, var(--fg)); }
+.converter .error { margin: 6px 0 0; }
+.conv-result { margin-top: 8px; }
+.conv-dates { display: grid; grid-template-columns: auto 1fr; gap: 0 10px; margin: 2px 0 0; font-size: 12px; }
+.conv-dates dt { color: var(--muted); }
+.conv-dates dd { margin: 0; }
+.conv-foot { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-top: 6px; }
+#convert[aria-expanded="true"] { color: var(--accent); background: var(--hover); }
+
 .footer { border-top: 1px solid var(--line); }
 .footer a { color: var(--muted); font-size: 11px; text-decoration: none; }
 .footer a:hover { text-decoration: underline; }

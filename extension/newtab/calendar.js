@@ -2,6 +2,7 @@ import { api, loadSettings } from '../lib/settings.js';
 import { todayJalali, toGregorian, jalaliMonthLength, weekdaySat, daysBetween, jKey } from '../lib/jalali.js';
 import { loadYearIndex, loadHijri, syncFromGitHub, filesFor, imageUrl, bundledUrl, repoUrl, pick } from '../lib/data.js';
 import { toHijri } from '../lib/hijri.js';
+import { setupConverter } from './converter.js';
 import { t, num, hijriLabel, gregorianLabel, relativeDays, JALALI_MONTHS, GREGORIAN_MONTHS, HIJRI_MONTHS, WEEKDAYS, WEEKDAYS_SHORT } from '../lib/i18n.js';
 
 const $ = (id) => document.getElementById(id);
@@ -182,6 +183,13 @@ function shiftMonth(delta) {
   render();
 }
 
+/** Shows the Jalali day j in the month view and selects it. */
+function showDay(j) {
+  state.view = { jy: j.jy, jm: j.jm };
+  state.selected = { jy: j.jy, jm: j.jm, jd: j.jd };
+  render();
+}
+
 function applyLanguage() {
   const { lang } = state.settings;
   document.documentElement.lang = lang;
@@ -212,10 +220,12 @@ async function main() {
   // In RTL the "previous" button sits on the right, so its arrow points right.
   $('prev').addEventListener('click', () => shiftMonth(-1));
   $('next').addEventListener('click', () => shiftMonth(1));
-  $('today').addEventListener('click', () => {
-    state.view = { jy: state.today.jy, jm: state.today.jm };
-    state.selected = { ...state.today };
-    render();
+  $('today').addEventListener('click', () => showDay(state.today));
+  setupConverter({
+    lang: state.settings.lang,
+    getHijri: () => state.hijri,
+    getToday: () => state.today,
+    onGo: showDay,
   });
   $('refresh').addEventListener('click', async () => {
     const btn = $('refresh');
