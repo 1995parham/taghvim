@@ -119,6 +119,8 @@ The daily photos come from `backgrounds.json` in the data repository. They are W
 
 The extension needs no host permissions: `raw.githubusercontent.com` sends CORS headers, so the page reads the JSON files directly.
 
+Taghvim collects no personal data. The [privacy policy](PRIVACY.md) says what stays in the browser and which requests the page makes.
+
 ## 🧑‍💻 Development
 
 ```bash

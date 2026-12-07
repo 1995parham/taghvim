@@ -1,0 +1,22 @@
+# Privacy policy
+
+Taghvim (تقویم) is a browser extension that replaces the new tab page with a Jalali, Gregorian and Hijri calendar. This policy applies to Taghvim in the Chrome Web Store, Firefox Add-ons and Safari, and to the packages on the GitHub releases page.
+
+## What Taghvim collects
+
+Taghvim collects no personal data. It has no account, no analytics, no tracking and no advertising, and it sends nothing about you or your browsing to its developer or to anyone else.
+
+## What stays in your browser
+
+- **Settings**: your language, search engine and display options are kept in the browser's extension storage (`storage.sync`). If you turn on sync in your browser, the browser copies them to your other devices through your browser account. Taghvim cannot read them anywhere else.
+- **Data cache**: the holidays and photos that Taghvim downloads are kept in the browser's local extension storage, so the page opens at once and works offline.
+- **Most visited sites**: only if you turn on "Most visited sites" in the settings, and only after the browser asks you, Taghvim reads the list of your most visited sites from the browser to show it on the new tab page. The list never leaves your browser.
+
+## Network requests
+
+- Taghvim downloads the holidays and photos from the public GitHub repository [1995parham/taghvim-data](https://github.com/1995parham/taghvim-data) at `raw.githubusercontent.com`, at most once in 10 minutes. These requests contain no personal data. GitHub, like any web server, sees the IP address of the request; see the [GitHub privacy statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).
+- When you type in the search box and press Enter, the browser opens the search page of the engine that you selected (Google, DuckDuckGo or Bing) with your query. That engine's own privacy policy applies. If you select "Hide", Taghvim shows no search box.
+
+## Changes and contact
+
+A change to this policy is made in this file, so its history is public in the [repository](https://github.com/1995parham/taghvim). For questions, open an issue at [github.com/1995parham/taghvim/issues](https://github.com/1995parham/taghvim/issues).
