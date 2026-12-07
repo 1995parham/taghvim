@@ -131,6 +131,11 @@ export async function loadBackgroundList(s) {
   return Array.isArray(data?.backgrounds) ? data.backgrounds : [];
 }
 
+/** True if years/<jy>.json is on the computer (saved from GitHub or inside the extension). */
+export async function hasYearData(s, jy) {
+  return (await readLocal(s, `years/${jy}.json`)) != null;
+}
+
 /**
  * Builds a Map of "jy-jm-jd" -> [event] for one Jalali year.
  * It reads only the local copy; call syncFromGitHub() to update it.

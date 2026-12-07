@@ -26,9 +26,10 @@ Taghvim replaces the new tab page of Chrome, Edge, Firefox and Safari. It shows 
 
 ## ✨ Features
 
-- 🗓️ **Three calendars at once**: a clock with the system time zone, today's Jalali, Gregorian and Hijri date, the events of today, and the events of the next 60 days.
+- 🗓️ **Three calendars at once**: a clock with the system time zone, today's Jalali, Gregorian and Hijri date, the events of today, the number of days to the next holiday, and the events of the next 60 days.
 - 📅 **A Jalali month view** where each day also shows its Gregorian day number. The week starts on Saturday, and Fridays and holidays show in red.
-- 🔎 **A details panel** with the full Jalali and Gregorian date and the events of the selected day. Each event has a title, a description of one or two lines, and an optional image.
+- 🔎 **A details panel** with the full Jalali and Gregorian date, the number of days from today, and the events of the selected day. Each event has a title, a description of one or two lines, and an optional image.
+- 🔁 **A date converter**: click ⇄ under the calendar, select Jalali, Gregorian or Hijri, and type a date such as 1405/09/16 (Persian digits also work). It shows the same day in the other two calendars, with the weekday, and "Go to this day" opens it in the month view.
 - 🏞️ **A different photo each day**, with its location and a short description written over it. The ‹ › buttons change the photo, and the choice stays for the rest of the day.
 - ⚡ **Offline first**: each build contains all the data and all the photos, so the page renders from the computer in less than 0.1 s and never waits for the network. After the first render, it checks GitHub (at most once in 10 minutes, with an 8-second time limit) and renders again if the data changed. A photo that was added after the build fades in when its download completes. The ⟳ button checks GitHub immediately.
 - 🔍 **A search box** (Google, DuckDuckGo, Bing, or hidden) and, if you turn it on, your most visited sites.
@@ -140,7 +141,7 @@ Open `http://localhost:8000/tests/preview.html?lang=fa&date=2026-03-21` to see t
 ```
 extension/              the WebExtension (Manifest V3), the same code for all browsers
 ├── manifest.json
-├── newtab/             the new tab page: calendar.js (the calendar card), newtab.js (clock, today, upcoming, photo)
+├── newtab/             the new tab page: calendar.js (the calendar card), converter.js (the date converter), countdown.js (the next holiday), newtab.js (clock, today, upcoming, photo)
 ├── options/            the settings page (language, display options, search engine, most visited sites, data repository)
 ├── lib/                jalali.js, hijri.js, backgrounds.js, data.js, i18n.js, search.js, settings.js
 ├── icons/

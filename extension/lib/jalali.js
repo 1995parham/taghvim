@@ -106,4 +106,11 @@ export function todayJalali(now = new Date()) {
   return toJalali(now.getFullYear(), now.getMonth() + 1, now.getDate());
 }
 
+/** The number of days from Jalali date a to Jalali date b (negative if b is before a). */
+export function daysBetween(a, b) {
+  const ga = toGregorian(a.jy, a.jm, a.jd);
+  const gb = toGregorian(b.jy, b.jm, b.jd);
+  return Math.round((Date.UTC(gb.gy, gb.gm - 1, gb.gd) - Date.UTC(ga.gy, ga.gm - 1, ga.gd)) / 86400000);
+}
+
 export const jKey = (jy, jm, jd) => `${jy}-${jm}-${jd}`;
