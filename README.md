@@ -33,6 +33,7 @@ Taghvim replaces the new tab page of Chrome, Edge, Firefox and Safari. It shows 
 - ⚡ **Offline first**: each build contains all the data and all the photos, so the page renders from the computer in less than 0.1 s and never waits for the network. After the first render, it checks GitHub (at most once in 10 minutes, with an 8-second time limit) and renders again if the data changed. A photo that was added after the build fades in when its download completes. The ⟳ button checks GitHub immediately.
 - 🔍 **A search box** (Google, DuckDuckGo, Bing, or hidden) and, if you turn it on, your most visited sites.
 - 🌐 **Persian (RTL) and English** user interfaces.
+- 🎨 **Display options**: a 24-hour or 12-hour clock, Persian or Latin digits, the Gregorian and the Hijri dates on or off, and the daily photo or a plain gradient. The settings page saves each change at once, and open new tabs show the change immediately.
 - 🪶 **No external libraries and no build step.** ESLint is the only development tool. The Jalali conversion is in `extension/lib/jalali.js`, and a test compares it with the ICU Persian calendar for each day from 1950 to 2100.
 
 ## 📦 Install
@@ -132,7 +133,7 @@ python3 -m http.server 8000        # then open the preview below
 
 The tools need Node.js 20.19 or later. CI uses the version in `.nvmrc` (Node.js 26 LTS).
 
-Open `http://localhost:8000/tests/preview.html?lang=fa&date=2026-03-21` to see the new tab page without a browser install. The preview reads the data from the local `data-repo/` folder. Add `&lang=en` for English, any `&date=` to see another day, and `&offline=1` to make the GitHub requests fail.
+Open `http://localhost:8000/tests/preview.html?lang=fa&date=2026-03-21` to see the new tab page without a browser install. The preview reads the data from the local `data-repo/` folder. Add `&lang=en` for English, any `&date=` to see another day, and `&offline=1` to make the GitHub requests fail. Other parameters set a setting, for example `&clock=12&digits=latin&showHijri=false&showPhoto=false`. Open `http://localhost:8000/tests/options-preview.html?lang=en` to see the settings page.
 
 ### Layout
 
@@ -140,7 +141,7 @@ Open `http://localhost:8000/tests/preview.html?lang=fa&date=2026-03-21` to see t
 extension/              the WebExtension (Manifest V3), the same code for all browsers
 ├── manifest.json
 ├── newtab/             the new tab page: calendar.js (the calendar card), newtab.js (clock, today, upcoming, photo)
-├── options/            the settings page (data repository, language, search engine, most visited sites)
+├── options/            the settings page (language, display options, search engine, most visited sites, data repository)
 ├── lib/                jalali.js, hijri.js, backgrounds.js, data.js, i18n.js, search.js, settings.js
 ├── icons/
 └── data/               the committed copy of the data repository, with the photos
@@ -149,7 +150,7 @@ scripts/
 ├── build.sh            makes the packages in dist/ (runs sync-data.sh first)
 ├── sync-data.sh        copies data-repo/ into extension/data/
 └── make-icons.mjs
-tests/                  npm test; preview.html shows the page without a browser install
+tests/                  npm test; preview.html and options-preview.html show the pages without a browser install
 docs/                   the README screenshots
 ```
 

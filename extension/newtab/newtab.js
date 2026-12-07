@@ -5,17 +5,25 @@ import { todayJalali, toGregorian, toJalali, weekdaySat, jKey } from '../lib/jal
 import { loadYearIndex, loadHijri, loadBackgroundList, syncFromGitHub, filesFor, imageUrl, bundledUrl, pick } from '../lib/data.js';
 import { toHijri } from '../lib/hijri.js';
 import { BUILTIN, localBackground, photoAt, prefetchBackgrounds, dayNumber, loadChoice, saveChoice } from '../lib/backgrounds.js';
-import { num, t, hijriLabel, JALALI_MONTHS, GREGORIAN_MONTHS, WEEKDAYS } from '../lib/i18n.js';
+import { num, t, setDigits, hijriLabel, JALALI_MONTHS, GREGORIAN_MONTHS, WEEKDAYS } from '../lib/i18n.js';
 
 const $ = (id) => document.getElementById(id);
 const UPCOMING_DAYS = 60;
 const UPCOMING_MAX = 6;
 
-function tickClock(lang) {
+function tickClock(s) {
+  const { lang } = s;
   const now = new Date();
-  const hh = String(now.getHours()).padStart(2, '0');
+  const h = now.getHours();
   const mm = String(now.getMinutes()).padStart(2, '0');
-  $('clock').textContent = num(`${hh}:${mm}`, lang);
+  if (s.clock === '12') {
+    const suffix = document.createElement('span');
+    suffix.className = 'clock-ampm';
+    suffix.textContent = h < 12 ? t(lang, 'am') : t(lang, 'pm');
+    $('clock').replaceChildren(num(`${h % 12 || 12}:${mm}`, lang), suffix);
+  } else {
+    $('clock').textContent = num(`${String(h).padStart(2, '0')}:${mm}`, lang);
+  }
   $('clock-tz').textContent = timeZoneLabel(now, lang);
 }
 
@@ -100,8 +108,8 @@ function renderUpcoming(s, j, index) {
       const when = document.createElement('div');
       when.className = 'when';
       when.textContent = `${WEEKDAYS[lang][weekdaySat(d.getUTCFullYear(), d.getUTCMonth() + 1, d.getUTCDate())]} `
-        + `${num(dj.jd, lang)} ${JALALI_MONTHS[lang][dj.jm - 1]} · `
-        + `${num(d.getUTCDate(), lang)} ${GREGORIAN_MONTHS[lang][d.getUTCMonth()]}`;
+        + `${num(dj.jd, lang)} ${JALALI_MONTHS[lang][dj.jm - 1]}`
+        + (s.showGregorian ? ` · ${num(d.getUTCDate(), lang)} ${GREGORIAN_MONTHS[lang][d.getUTCMonth()]}` : '');
       info.append(name, when);
 
       const left = document.createElement('div');
@@ -265,19 +273,28 @@ function setupPhotoButtons(s, getList, day, photo) {
 
 async function main() {
   const s = await loadSettings();
+  setDigits(s.digits);
   document.title = s.lang === 'fa' ? 'زبانه جدید' : 'New Tab';
-  tickClock(s.lang);
-  setInterval(() => tickClock(s.lang), 1000);
+  tickClock(s);
+  setInterval(() => tickClock(s), 1000);
+  // Show a change of the settings at once (for example from the settings page in another tab).
+  api.storage.onChanged?.addListener((changes, area) => {
+    if (area === 'sync') location.reload();
+  });
 
   const j = todayJalali();
   const day = dayNumber();
 
   // 1. Render at once from the computer. Nothing here waits for the network.
-  let list = await loadBackgroundList(s);
+  // Without the daily photo, newtab.css shows a gradient and hides the location.
+  document.documentElement.classList.toggle('no-photo', !s.showPhoto);
+  let list = s.showPhoto ? await loadBackgroundList(s) : [];
   const photo = { offset: await loadChoice(day), chosen: false };
-  const first = await localBackground(s, list, day + photo.offset);
-  showPhoto(s, first.entry, first.src);
-  setupPhotoButtons(s, () => list, day, photo);
+  const first = s.showPhoto ? await localBackground(s, list, day + photo.offset) : null;
+  if (first) {
+    showPhoto(s, first.entry, first.src);
+    setupPhotoButtons(s, () => list, day, photo);
+  }
   renderSearch(s);
   await renderData(s, j);
   renderTopSites(s);
@@ -287,8 +304,9 @@ async function main() {
   if (await syncFromGitHub(s, filesFor([j.jy, j.jy + 1]))) {
     await renderData(s, j);
     window.dispatchEvent(new CustomEvent('taghvim:data-changed'));
-    list = await loadBackgroundList(s);
+    if (s.showPhoto) list = await loadBackgroundList(s);
   }
+  if (!first) return;
 
   // 3. Fade in the photo of today if it was not on the computer (unless the user chose one),
   //    then save the photos of the next days.

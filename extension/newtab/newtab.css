@@ -183,3 +183,10 @@ html[dir="rtl"] .loc-nav { justify-content: flex-start; } /* the nav is LTR; kee
 .loc-btn:disabled { opacity: 0.5; cursor: progress; }
 .loc-credit { display: inline-block; margin-top: 2px; font-size: 10px; color: rgb(255 255 255 / 0.6); text-decoration: none; }
 .loc-credit:hover { color: #fff; text-decoration: underline; }
+
+/* The display options (settings): calendar.js and newtab.js set these classes on <html>. */
+.clock-ampm { margin-inline-start: 10px; font-size: 24px; font-weight: 400; letter-spacing: 0; opacity: 0.8; }
+.hide-gregorian #hero-g, .hide-gregorian #month-g, .hide-gregorian #sel-g, .hide-gregorian .day .g { display: none; }
+.hide-hijri #hero-h, .hide-hijri #month-h, .hide-hijri #sel-h { display: none; }
+.no-photo body { background: radial-gradient(ellipse at 20% 0%, #3b2a4a, transparent 60%), radial-gradient(ellipse at 100% 100%, #5a2a2a, transparent 55%), #1d1a22; }
+.no-photo .bg, .no-photo .location { display: none; }

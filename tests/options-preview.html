@@ -1,0 +1,38 @@
+<!doctype html>
+<!-- Dev preview of the settings page without installing the extension.
+     Serve the project root:  python3 -m http.server 8000
+     Open: http://localhost:8000/tests/options-preview.html?lang=en
+     Query parameters are the stored settings; saved changes stay in memory only. -->
+<meta charset="utf-8">
+<script>
+(() => {
+  const q = new URLSearchParams(location.search);
+  const sync = {};
+  for (const [k, v] of q) sync[k] = v === 'true' ? true : v === 'false' ? false : v;
+  window.chrome = {
+    storage: {
+      sync: { get: async () => ({ ...sync }), set: async (o) => Object.assign(sync, o) },
+      local: { get: async () => ({}), set: async () => {}, clear: async () => {} },
+    },
+    runtime: { getURL: (p) => `/extension/${p}` },
+    permissions: { request: async () => true },
+  };
+  const x = new XMLHttpRequest();
+  x.open('GET', '../extension/options/options.html', false);
+  x.send();
+  const html = x.responseText
+    .replaceAll('../icons/', '../extension/icons/')
+    .replace('href="options.css"', 'href="../extension/options/options.css"');
+  const page = new DOMParser().parseFromString(html, 'text/html');
+  document.addEventListener('DOMContentLoaded', () => {
+    page.querySelectorAll('script').forEach((s) => s.remove());
+    document.head.append(...page.head.querySelectorAll('link'));
+    document.body.replaceChildren(...page.body.childNodes);
+    const s = document.createElement('script');
+    s.type = 'module';
+    s.src = '../extension/options/options.js';
+    document.body.append(s);
+  });
+})();
+</script>
+<body></body>

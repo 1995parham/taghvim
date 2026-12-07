@@ -9,6 +9,11 @@ export const DEFAULTS = Object.freeze({
   lang: 'fa',
   search: 'google', // a key of ENGINES in search.js, or 'none'
   topSites: false, // show the most visited sites (needs the optional topSites permission)
+  clock: '24', // '24' or '12' hours
+  digits: 'auto', // 'auto' (Persian digits in Persian), 'persian' or 'latin'
+  showGregorian: true,
+  showHijri: true,
+  showPhoto: true, // the daily photo; without it the page has a plain gradient
 });
 
 let defaults = null;

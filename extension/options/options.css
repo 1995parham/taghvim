@@ -1,0 +1,187 @@
+/* The settings page. The colors follow the new tab page (calendar.css), with the red of the icon as the accent. */
+:root {
+  --bg: #f4f2f6;
+  --panel: #ffffff;
+  --fg: #1f1d24;
+  --muted: #6b6774;
+  --line: #e6e2ea;
+  --field: #f1eef4;
+  --accent: #d9483b;
+  --accent-fg: #ffffff;
+  --ok: #188038;
+  --bad: #d93025;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #17151b;
+    --panel: #221f27;
+    --fg: #ece9f0;
+    --muted: #a39fab;
+    --line: #34303b;
+    --field: #2c2932;
+    --accent: #ff7b6e;
+    --accent-fg: #1d1a22;
+    --ok: #81c995;
+    --bad: #f28b82;
+  }
+}
+
+* { box-sizing: border-box; }
+html { background: var(--bg); }
+body {
+  margin: 0 auto;
+  padding: 20px 16px 28px;
+  max-width: 600px;
+  min-width: 340px;
+  color: var(--fg);
+  font: 13px/1.5 Vazirmatn, "Vazir", Tahoma, system-ui, -apple-system, sans-serif;
+}
+
+.top { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+.top img { border-radius: 10px; box-shadow: 0 4px 14px rgb(217 72 59 / 0.3); }
+.top h1 { margin: 0; font-size: 18px; font-weight: 800; }
+.top p { margin: 0; color: var(--muted); font-size: 12px; }
+
+.panel {
+  margin-bottom: 12px;
+  padding: 4px 16px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.04);
+}
+.panel h2 { display: flex; align-items: center; gap: 8px; margin: 12px 0 4px; font-size: 14px; font-weight: 700; }
+.ico { font-size: 15px; }
+
+.field { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 10px 0; border-top: 1px solid var(--line); }
+.panel h2 + .field { border-top: 0; }
+.label { display: flex; flex-direction: column; min-width: 0; }
+.label span { font-weight: 600; }
+.label small { color: var(--muted); font-size: 11px; }
+
+/* Segmented control: a row of radio buttons. */
+.seg { display: inline-flex; flex: none; padding: 3px; gap: 2px; border-radius: 10px; background: var(--field); }
+.field.stack { flex-direction: column; align-items: stretch; gap: 8px; }
+.stack .seg { display: flex; }
+.stack .seg label { flex: 1; text-align: center; }
+.seg label { position: relative; }
+.seg input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.seg span { display: block; padding: 4px 12px; border-radius: 8px; color: var(--muted); white-space: nowrap; }
+.seg label:hover span { color: var(--fg); }
+.seg input:checked + span { background: var(--panel); color: var(--fg); font-weight: 600; box-shadow: 0 1px 3px rgb(0 0 0 / 0.15); }
+.seg input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+/* Switch: a checkbox drawn as a toggle. */
+.switch { cursor: pointer; }
+.switch input {
+  appearance: none;
+  flex: none;
+  position: relative;
+  width: 38px;
+  height: 22px;
+  margin: 0;
+  border-radius: 999px;
+  background: var(--line);
+  cursor: pointer;
+}
+.switch input::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.3);
+}
+.switch input:checked { background: var(--accent); }
+.switch input:checked::after { transform: translateX(16px); }
+[dir="rtl"] .switch input::after { left: auto; right: 3px; }
+[dir="rtl"] .switch input:checked::after { transform: translateX(-16px); }
+.switch input:disabled { opacity: 0.5; cursor: default; }
+.switch:has(input:disabled) { cursor: default; }
+.switch input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* Transitions only after the first paint (options.js adds .ready), so the page does not animate when it opens. */
+.ready .seg span { transition: background 0.15s, color 0.15s; }
+.ready .switch input { transition: background 0.2s; }
+.ready .switch input::after { transition: transform 0.2s; }
+.ready .advanced summary h2::after { transition: transform 0.2s; }
+.ready .toast { transition: opacity 0.2s, transform 0.2s; }
+
+/* Data source: closed by default, because almost nobody changes it. */
+.advanced summary { list-style: none; cursor: pointer; }
+.advanced summary::-webkit-details-marker { display: none; }
+.advanced summary h2::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  margin-inline: auto 4px;
+  border: solid var(--muted);
+  border-width: 0 2px 2px 0;
+  transform: rotate(-45deg); /* points to the end side */
+}
+[dir="rtl"] .advanced summary h2::after { transform: rotate(135deg); }
+.advanced[open] summary h2::after { transform: rotate(45deg); } /* points down */
+.advanced[open] { padding-bottom: 14px; }
+.hint { margin: 4px 0 10px; color: var(--muted); font-size: 12px; }
+.hint code { direction: ltr; unicode-bidi: isolate; }
+
+.grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+@media (max-width: 480px) { .grid { grid-template-columns: 1fr; } }
+.text span { display: block; margin-bottom: 3px; font-size: 12px; font-weight: 600; }
+.text input {
+  width: 100%;
+  padding: 7px 10px;
+  font: inherit;
+  color: inherit;
+  background: var(--field);
+  border: 1px solid transparent;
+  border-radius: 8px;
+  outline: none;
+}
+.text input:focus { border-color: var(--accent); background: var(--panel); }
+.text input:user-invalid { border-color: var(--bad); }
+
+.actions { display: flex; align-items: center; gap: 8px; margin-top: 12px; }
+.spacer { flex: 1; }
+button {
+  padding: 7px 14px;
+  font: inherit;
+  font-weight: 600;
+  color: inherit;
+  background: var(--field);
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+}
+button:hover { filter: brightness(0.96); }
+button:disabled { opacity: 0.6; cursor: progress; }
+button.primary { background: var(--accent); color: var(--accent-fg); }
+button.danger { background: none; color: var(--bad); }
+button.danger:hover { background: var(--field); }
+
+.test-result { margin-top: 10px; padding: 8px 10px; border-radius: 8px; background: var(--field); font-size: 12px; word-break: break-word; }
+.test-result div { display: flex; align-items: center; gap: 8px; }
+.test-result div::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--ok); }
+.test-result .bad::before { background: var(--bad); }
+.test-result code { direction: ltr; unicode-bidi: isolate; }
+
+.toast {
+  position: fixed;
+  bottom: 16px;
+  left: 50%;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: var(--fg);
+  color: var(--bg);
+  font-weight: 600;
+  box-shadow: 0 6px 20px rgb(0 0 0 / 0.25);
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 8px);
+}
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+.toast.bad { background: var(--bad); color: #fff; }

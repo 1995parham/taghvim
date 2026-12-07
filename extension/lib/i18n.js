@@ -42,6 +42,8 @@ const STRINGS = {
     prevPhoto: 'عکس قبلی',
     nextPhoto: 'عکس بعدی',
     searchWith: 'جستجو با',
+    am: 'ق.ظ',
+    pm: 'ب.ظ',
   },
   en: {
     today: 'Today',
@@ -56,6 +58,8 @@ const STRINGS = {
     prevPhoto: 'Previous photo',
     nextPhoto: 'Next photo',
     searchWith: 'Search with',
+    am: 'AM',
+    pm: 'PM',
   },
 };
 
@@ -65,7 +69,15 @@ export function t(lang, key) {
 
 const FA_DIGITS = '۰۱۲۳۴۵۶۷۸۹';
 
+let digits = 'auto';
+
+/** Sets the digits of num(): 'auto' (Persian digits in Persian), 'persian' or 'latin'. */
+export function setDigits(mode) {
+  digits = mode;
+}
+
 export function num(n, lang) {
   const s = String(n);
-  return lang === 'fa' ? s.replace(/\d/g, (d) => FA_DIGITS[d]) : s;
+  const persian = digits === 'auto' ? lang === 'fa' : digits === 'persian';
+  return persian ? s.replace(/\d/g, (d) => FA_DIGITS[d]) : s;
 }

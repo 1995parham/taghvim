@@ -1,64 +1,107 @@
 <!doctype html>
-<html lang="en">
+<html lang="fa" dir="rtl">
 <head>
   <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Taghvim settings</title>
   <link rel="icon" type="image/png" sizes="16x16" href="../icons/icon-16.png">
   <link rel="icon" type="image/png" sizes="32x32" href="../icons/icon-32.png">
   <link rel="icon" type="image/png" sizes="128x128" href="../icons/icon-128.png">
-  <style>
-    :root { color-scheme: light dark; }
-    body { font: 13px/1.5 Vazirmatn, Tahoma, system-ui, sans-serif; margin: 16px; min-width: 360px; }
-    label { display: block; margin-bottom: 10px; }
-    label span { display: block; font-weight: 600; margin-bottom: 2px; }
-    input, select { width: 100%; padding: 6px 8px; font: inherit; border: 1px solid #9aa0a6; border-radius: 6px; background: transparent; color: inherit; }
-    .row { display: flex; gap: 8px; }
-    .row label { flex: 1; }
-    label.check { display: flex; align-items: center; gap: 6px; margin-top: 18px; }
-    label.check input { width: auto; }
-    label.check span { margin: 0; }
-    .actions { display: flex; gap: 8px; margin-top: 4px; }
-    button { padding: 6px 14px; font: inherit; border-radius: 6px; border: 1px solid #9aa0a6; background: transparent; color: inherit; cursor: pointer; }
-    button.primary { background: #1a73e8; border-color: #1a73e8; color: #fff; }
-    #status { margin-top: 10px; min-height: 1.5em; word-break: break-word; }
-    .ok { color: #188038; } .bad { color: #d93025; }
-    .hint { color: #6b6b6b; font-size: 12px; }
-  </style>
+  <link rel="stylesheet" href="options.css">
 </head>
 <body>
-  <form id="form">
-    <div class="row">
-      <label><span>GitHub owner</span><input name="owner" required pattern="[A-Za-z0-9_.-]+"></label>
-      <label><span>Repository</span><input name="repo" required pattern="[A-Za-z0-9_.-]+"></label>
+  <header class="top">
+    <img src="../icons/icon-48.png" width="40" height="40" alt="">
+    <div>
+      <h1>Taghvim · تقویم</h1>
+      <p data-i18n="subtitle"></p>
     </div>
-    <div class="row">
-      <label><span>Branch</span><input name="branch" required></label>
-      <label><span>Language / زبان</span>
-        <select name="lang">
-          <option value="fa">فارسی</option>
-          <option value="en">English</option>
-        </select>
+  </header>
+
+  <!-- options.js writes the labels in the selected language (data-i18n is a key of TEXT). -->
+  <form id="form" novalidate>
+    <section class="panel">
+      <h2><span class="ico" aria-hidden="true">🌐</span><span data-i18n="general"></span></h2>
+      <div class="field">
+        <div class="label"><span data-i18n="lang"></span></div>
+        <div class="seg" role="radiogroup">
+          <label><input type="radio" name="lang" value="fa"><span>فارسی</span></label>
+          <label><input type="radio" name="lang" value="en"><span>English</span></label>
+        </div>
+      </div>
+      <div class="field">
+        <div class="label"><span data-i18n="digits"></span><small data-i18n="digitsHint"></small></div>
+        <div class="seg" role="radiogroup">
+          <label><input type="radio" name="digits" value="auto"><span data-i18n="auto"></span></label>
+          <label><input type="radio" name="digits" value="persian"><span>۱۲۳</span></label>
+          <label><input type="radio" name="digits" value="latin"><span>123</span></label>
+        </div>
+      </div>
+      <div class="field">
+        <div class="label"><span data-i18n="clock"></span></div>
+        <div class="seg" role="radiogroup">
+          <label><input type="radio" name="clock" value="24"><span data-i18n="h24"></span></label>
+          <label><input type="radio" name="clock" value="12"><span data-i18n="h12"></span></label>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2><span class="ico" aria-hidden="true">🗓️</span><span data-i18n="calendars"></span></h2>
+      <label class="field switch">
+        <div class="label"><span data-i18n="jalali"></span><small data-i18n="jalaliHint"></small></div>
+        <input type="checkbox" checked disabled>
       </label>
-    </div>
-    <div class="row">
-      <label><span>Search box / جستجو</span>
-        <select name="search">
-          <option value="google">Google</option>
-          <option value="duckduckgo">DuckDuckGo</option>
-          <option value="bing">Bing</option>
-          <option value="none">Hide / پنهان</option>
-        </select>
+      <label class="field switch">
+        <div class="label"><span data-i18n="gregorian"></span></div>
+        <input type="checkbox" name="showGregorian">
       </label>
-      <label class="check"><input type="checkbox" name="topSites"> <span>Most visited sites / سایت‌های پربازدید</span></label>
-    </div>
-    <p class="hint">The repository must be public. The extension reads <code>recurring.json</code>, <code>years/&lt;year&gt;.json</code>, <code>hijri.json</code>, <code>backgrounds.json</code>, <code>images/</code> and <code>backgrounds/</code> from it.</p>
-    <div class="actions">
-      <button class="primary" type="submit">Save</button>
-      <button id="test" type="button">Test connection</button>
-      <button id="reset" type="button">Reset</button>
-    </div>
+      <label class="field switch">
+        <div class="label"><span data-i18n="hijri"></span></div>
+        <input type="checkbox" name="showHijri">
+      </label>
+    </section>
+
+    <section class="panel">
+      <h2><span class="ico" aria-hidden="true">🏞️</span><span data-i18n="newtab"></span></h2>
+      <label class="field switch">
+        <div class="label"><span data-i18n="photo"></span><small data-i18n="photoHint"></small></div>
+        <input type="checkbox" name="showPhoto">
+      </label>
+      <div class="field stack">
+        <div class="label"><span data-i18n="search"></span></div>
+        <div class="seg" role="radiogroup">
+          <label><input type="radio" name="search" value="google"><span>Google</span></label>
+          <label><input type="radio" name="search" value="duckduckgo"><span>DuckDuckGo</span></label>
+          <label><input type="radio" name="search" value="bing"><span>Bing</span></label>
+          <label><input type="radio" name="search" value="none"><span data-i18n="hide"></span></label>
+        </div>
+      </div>
+      <label class="field switch" id="top-sites">
+        <div class="label"><span data-i18n="topSites"></span><small data-i18n="topSitesHint"></small></div>
+        <input type="checkbox" name="topSites">
+      </label>
+    </section>
+
+    <details class="panel advanced">
+      <summary><h2><span class="ico" aria-hidden="true">🛠️</span><span data-i18n="source"></span></h2></summary>
+      <p class="hint" data-i18n="sourceHint"></p>
+      <div class="grid">
+        <label class="text"><span data-i18n="owner"></span><input name="owner" dir="ltr" required pattern="[A-Za-z0-9_.\-]+" spellcheck="false"></label>
+        <label class="text"><span data-i18n="repo"></span><input name="repo" dir="ltr" required pattern="[A-Za-z0-9_.\-]+" spellcheck="false"></label>
+        <label class="text"><span data-i18n="branch"></span><input name="branch" dir="ltr" required spellcheck="false"></label>
+      </div>
+      <div class="actions">
+        <button class="primary" type="submit" data-i18n="save"></button>
+        <button id="test" type="button" data-i18n="test"></button>
+        <span class="spacer"></span>
+        <button id="reset" class="danger" type="button" data-i18n="reset"></button>
+      </div>
+      <div id="test-result" class="test-result" hidden></div>
+    </details>
   </form>
-  <div id="status"></div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
   <script type="module" src="options.js"></script>
 </body>
 </html>

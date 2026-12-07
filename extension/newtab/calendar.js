@@ -2,7 +2,7 @@ import { api, loadSettings } from '../lib/settings.js';
 import { todayJalali, toGregorian, jalaliMonthLength, weekdaySat, jKey } from '../lib/jalali.js';
 import { loadYearIndex, loadHijri, syncFromGitHub, filesFor, imageUrl, bundledUrl, repoUrl, pick } from '../lib/data.js';
 import { toHijri } from '../lib/hijri.js';
-import { t, num, hijriLabel, JALALI_MONTHS, GREGORIAN_MONTHS, HIJRI_MONTHS, WEEKDAYS, WEEKDAYS_SHORT } from '../lib/i18n.js';
+import { t, num, setDigits, hijriLabel, JALALI_MONTHS, GREGORIAN_MONTHS, HIJRI_MONTHS, WEEKDAYS, WEEKDAYS_SHORT } from '../lib/i18n.js';
 
 const $ = (id) => document.getElementById(id);
 
@@ -184,9 +184,13 @@ function shiftMonth(delta) {
 }
 
 function applyLanguage() {
-  const { lang } = state.settings;
-  document.documentElement.lang = lang;
-  document.documentElement.dir = lang === 'fa' ? 'rtl' : 'ltr';
+  const { lang, showGregorian, showHijri } = state.settings;
+  const root = document.documentElement;
+  root.lang = lang;
+  root.dir = lang === 'fa' ? 'rtl' : 'ltr';
+  // The display options: newtab.css hides the dates of a calendar that is turned off.
+  root.classList.toggle('hide-gregorian', !showGregorian);
+  root.classList.toggle('hide-hijri', !showHijri);
   $('weekdays').replaceChildren(...WEEKDAYS_SHORT[lang].map((d) => {
     const el = document.createElement('div');
     el.textContent = d;
@@ -205,6 +209,7 @@ function applyLanguage() {
 
 async function main() {
   state.settings = await loadSettings();
+  setDigits(state.settings.digits);
   state.hijri = await loadHijri(state.settings);
   state.view = { jy: state.today.jy, jm: state.today.jm };
   state.selected = { ...state.today };

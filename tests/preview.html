@@ -3,7 +3,8 @@
      Serve the project root:  python3 -m http.server 8000
      Open: http://localhost:8000/tests/preview.html?date=2026-03-21&lang=en
      Data comes from ../data-repo instead of GitHub.
-     Add &offline=1 to make GitHub requests fail (saved data and photos still show). -->
+     Add &offline=1 to make GitHub requests fail (saved data and photos still show).
+     Other parameters are settings, for example &clock=12&digits=latin&showHijri=false&showPhoto=false. -->
 <meta charset="utf-8">
 <link rel="stylesheet" href="../extension/newtab/calendar.css">
 <link rel="stylesheet" href="../extension/newtab/newtab.css">
@@ -19,7 +20,9 @@
     return v.replace(/^https:\/\/raw\.githubusercontent\.com\/[^/]+\/[^/]+\/[^/]+\//, '/data-repo/');
   };
   const mem = {};
-  const sync = q.get('lang') ? { lang: q.get('lang') } : {};
+  // Settings from the query, for example &lang=en&clock=12&showPhoto=false.
+  const sync = {};
+  for (const [k, v] of q) if (k !== 'date' && k !== 'offline') sync[k] = v === 'true' ? true : v === 'false' ? false : v;
   window.chrome = {
     storage: {
       sync: { get: async () => ({ ...sync }), set: async () => {} },
