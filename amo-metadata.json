@@ -1,0 +1,20 @@
+{
+  "default_locale": "en-US",
+  "summary": {
+    "en-US": "A new tab page with the Jalali (Persian), Gregorian and Hijri calendars, Iranian holidays, a countdown to the next holiday, a date converter and a daily photo. Persian and English. Works offline.",
+    "fa": "زبانه‌ی جدید با تقویم هجری شمسی، میلادی و هجری قمری، تعطیلات رسمی ایران، شمارش معکوس تا تعطیلی بعدی، تبدیل تاریخ و عکس روز. فارسی و انگلیسی، بدون نیاز به اینترنت."
+  },
+  "description": {
+    "en-US": "Taghvim (تقویم) replaces the new tab page with the Jalali (Solar Hijri), Gregorian and Hijri (lunar) calendars.\n\n- **Three calendars at once**: a clock, today's date in the three calendars, the events of today, the days to the next holiday, and the events of the next 60 days.\n- **A Jalali month view** with the Gregorian day numbers. Fridays and holidays show in red.\n- **A details panel** for each day, with a short description and an image for each event.\n- **A date converter** between the Jalali, Gregorian and Hijri calendars.\n- **A different photo each day**, with its location and credit.\n- **Display options**: a 24-hour or 12-hour clock, Persian or Latin digits, each calendar on or off, and the photo or a plain gradient.\n- **A search box** (Google, DuckDuckGo, Bing or hidden) and, if you turn it on, your most visited sites.\n- **Persian (RTL) and English** interfaces.\n- **Offline first**: the add-on contains all the data and photos. It checks GitHub for new holidays at most once in 10 minutes.\n\nThe holidays and photos come from the public repository github.com/1995parham/taghvim-data, so anyone can correct a holiday with a pull request.\n\nTaghvim collects no personal data. Privacy policy: https://github.com/1995parham/taghvim/blob/main/PRIVACY.md"
+  },
+  "categories": [
+    "appearance",
+    "tabs"
+  ],
+  "homepage": {
+    "en-US": "https://github.com/1995parham/taghvim"
+  },
+  "version": {
+    "license": "MIT"
+  }
+}

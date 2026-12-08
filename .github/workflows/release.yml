@@ -13,10 +13,14 @@ name: release
 # Repository variables (Settings > Secrets and variables > Actions > Variables), both optional:
 #   DATA_REPOSITORY  owner/repo of the data (default 1995parham/taghvim-data)
 #   DATA_BRANCH      branch of the data (default main)
-# Repository secrets, optional: AMO_JWT_ISSUER and AMO_JWT_SECRET to sign the Firefox add-on.
+# Repository secrets, optional: AMO_JWT_ISSUER and AMO_JWT_SECRET for addons.mozilla.org (AMO).
 #
-# Each release has updates.json. Installed Firefox add-ons read it from the latest release
-# (gecko.update_url) and update themselves.
+# Firefox has two channels, and AMO accepts one version number in one channel only:
+# - Listed (the public AMO page): each code release, as <version>, without update_url.
+#   AMO reviews it and updates these installs itself. amo-metadata.json is the listing.
+# - Unlisted (the signed .xpi on GitHub): each release. A code release signs it as
+#   <version>.<run number>, so its number differs from the listed one. Installed add-ons
+#   read updates.json from the latest release (gecko.update_url) and update themselves.
 on:
   push:
     tags: ["v*"]
@@ -87,6 +91,7 @@ jobs:
               exit 1
             fi
             echo "version=${base}" >> "$GITHUB_OUTPUT"
+            echo "signed_version=${base}.${GITHUB_RUN_NUMBER}" >> "$GITHUB_OUTPUT"
             echo "kind=code" >> "$GITHUB_OUTPUT"
             exit 0
           fi
@@ -99,6 +104,7 @@ jobs:
             exit 0
           fi
           echo "version=${base}.${GITHUB_RUN_NUMBER}" >> "$GITHUB_OUTPUT"
+          echo "signed_version=${base}.${GITHUB_RUN_NUMBER}" >> "$GITHUB_OUTPUT"
           echo "kind=data" >> "$GITHUB_OUTPUT"
 
       - name: Test
@@ -127,36 +133,63 @@ jobs:
           '
           ./scripts/build.sh
 
+      - name: Prepare the listed Firefox package (code release only)
+        if: steps.version.outputs.kind == 'code' && env.AMO_JWT_ISSUER != '' && env.AMO_JWT_SECRET != ''
+        run: |
+          # AMO does not accept update_url in a listed version: AMO updates these installs.
+          cp -R extension amo-listed
+          node -e '
+            const fs = require("fs");
+            const m = JSON.parse(fs.readFileSync("amo-listed/manifest.json", "utf8"));
+            delete m.browser_specific_settings.gecko.update_url;
+            fs.writeFileSync("amo-listed/manifest.json", JSON.stringify(m, null, 2) + "\n");
+          '
+
       - name: Sign for Firefox (unlisted)
         if: steps.code.outputs.skip != 'true' && steps.version.outputs.skip != 'true' && env.AMO_JWT_ISSUER != '' && env.AMO_JWT_SECRET != ''
+        env:
+          SIGNED_VERSION: ${{ steps.version.outputs.signed_version }}
         run: |
+          # A code release uses <version> on AMO listed, so the unlisted copy is <version>.<run>.
+          node -e '
+            const fs = require("fs");
+            const m = JSON.parse(fs.readFileSync("extension/manifest.json", "utf8"));
+            m.version = process.env.SIGNED_VERSION;
+            fs.writeFileSync("extension/manifest.json", JSON.stringify(m, null, 2) + "\n");
+          '
           npx --yes web-ext@10 sign \
             --source-dir extension \
             --channel unlisted \
             --api-key "$AMO_JWT_ISSUER" \
             --api-secret "$AMO_JWT_SECRET" \
             --artifacts-dir dist/signed
-          mv dist/signed/*.xpi "dist/taghvim-${{ steps.version.outputs.version }}-signed.xpi"
+          mv dist/signed/*.xpi "dist/taghvim-${SIGNED_VERSION}-signed.xpi"
           rm -r dist/signed
 
       - name: Firefox update manifest
         if: steps.code.outputs.skip != 'true' && steps.version.outputs.skip != 'true'
         env:
           VERSION: ${{ steps.version.outputs.version }}
+          SIGNED_VERSION: ${{ steps.version.outputs.signed_version }}
         run: |
           # Firefox reads updates.json from the latest release (update_url in the manifest)
           # and installs the .xpi if its version is higher. Prefer the file signed by Mozilla.
-          file="taghvim-${VERSION}-signed.xpi"
-          [ -f "dist/${file}" ] || file="taghvim-${VERSION}.xpi"
-          export FILE="$file"
+          # The release tag is always v${VERSION}; the signed file can have a longer version.
+          export TAG="v${VERSION}"
+          file="taghvim-${SIGNED_VERSION}-signed.xpi"
+          if [ ! -f "dist/${file}" ]; then
+            file="taghvim-${VERSION}.xpi"
+            SIGNED_VERSION="$VERSION"
+          fi
+          export FILE="$file" SIGNED_VERSION
           export HASH="sha256:$(sha256sum "dist/${file}" | cut -d' ' -f1)"
           node -e '
             const fs = require("fs");
             const m = JSON.parse(fs.readFileSync("extension/manifest.json", "utf8"));
-            const { VERSION, FILE, HASH, GITHUB_REPOSITORY } = process.env;
+            const { SIGNED_VERSION, TAG, FILE, HASH, GITHUB_REPOSITORY } = process.env;
             const updates = { addons: { [m.browser_specific_settings.gecko.id]: { updates: [{
-              version: VERSION,
-              update_link: `https://github.com/${GITHUB_REPOSITORY}/releases/download/v${VERSION}/${FILE}`,
+              version: SIGNED_VERSION,
+              update_link: `https://github.com/${GITHUB_REPOSITORY}/releases/download/${TAG}/${FILE}`,
               update_hash: HASH,
             }] } } };
             fs.writeFileSync("dist/updates.json", JSON.stringify(updates, null, 2) + "\n");
@@ -189,3 +222,17 @@ jobs:
           printf '%s\n\nData: [%s@%s](%s)\n\n<!-- data-commit: %s -->\n' \
             "$notes" "$DATA_REPOSITORY" "$short" "$data_link" "$DATA_COMMIT" > notes.md
           gh release edit "v${VERSION}" --notes-file notes.md
+
+      # Last, so that a problem on AMO does not stop the GitHub release. AMO reviews the
+      # version and publishes it on its page; the workflow does not wait for the review.
+      - name: Submit to addons.mozilla.org (listed, code release only)
+        if: steps.version.outputs.kind == 'code' && env.AMO_JWT_ISSUER != '' && env.AMO_JWT_SECRET != ''
+        run: |
+          npx --yes web-ext@10 sign \
+            --source-dir amo-listed \
+            --channel listed \
+            --amo-metadata amo-metadata.json \
+            --approval-timeout 0 \
+            --api-key "$AMO_JWT_ISSUER" \
+            --api-secret "$AMO_JWT_SECRET" \
+            --artifacts-dir dist/listed

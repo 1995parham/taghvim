@@ -46,6 +46,10 @@ Download the files from the [latest release](https://github.com/1995parham/taghv
 
 <br>
 
+**From addons.mozilla.org**: install Taghvim from its page on [addons.mozilla.org](https://addons.mozilla.org/firefox/addon/taghvim/). Mozilla reviews each code release, and Firefox updates this install from addons.mozilla.org. The page shows each version after the review of Mozilla, so the newest code release can come some days later than on GitHub. Data releases are not on addons.mozilla.org, because the add-on downloads new holidays and photos from GitHub itself.
+
+The steps below install the files of a GitHub release.
+
 **Firefox ESR or Firefox Developer Edition** can install the unsigned add-on permanently:
 
 1. Open `about:config`, accept the warning, search for `xpinstall.signatures.required`, and set it to `false`.
@@ -155,6 +159,7 @@ scripts/
 └── make-icons.mjs
 tests/                  npm test; preview.html and options-preview.html show the pages without a browser install
 docs/                   the README screenshots
+amo-metadata.json       the listing on addons.mozilla.org, sent with each code release
 ```
 
 ### Build
@@ -207,4 +212,11 @@ The build writes the data repository into `extension/data/source.json`. The exte
 
 ### Firefox signature
 
-With the secrets `AMO_JWT_ISSUER` and `AMO_JWT_SECRET` (API keys from <https://addons.mozilla.org/developers/addon/api/key/>), each release also gets a Mozilla signature as an unlisted add-on. The workflow adds `taghvim-<version>-signed.xpi`, which all Firefox versions can install permanently.
+The workflow needs the secrets `AMO_JWT_ISSUER` and `AMO_JWT_SECRET` (API keys from <https://addons.mozilla.org/developers/addon/api/key/>) for these two steps. addons.mozilla.org accepts one version number in one channel only, so the two channels use different numbers.
+
+- **Listed** (the public page on addons.mozilla.org): each code release goes there as `<version>`. The package has no `update_url`, because addons.mozilla.org updates these installs. `amo-metadata.json` holds the listing (summary, description, categories, homepage, license), and each code release sends it again. The workflow does not wait for the review of Mozilla. Look for the result in the [Developer Hub](https://addons.mozilla.org/developers/addons).
+- **Unlisted** (the GitHub release): each release gets `taghvim-<signed version>-signed.xpi`, which all Firefox versions can install permanently. A data release signs `<version>`. A code release signs `<version>.<run number>`, for example `1.10.0.57`, because `<version>` is already on the listed channel. `updates.json` points to this file.
+
+## 📄 License
+
+The code is under the [MIT License](LICENSE). The photos and the event images in the data repository have their own licenses, which the page shows with each photo.
