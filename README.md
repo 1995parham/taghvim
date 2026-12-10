@@ -234,6 +234,18 @@ Each code release goes to the Chrome Web Store as `<version>` with the [Chrome W
 
 The store refuses an upload while an older version waits for its review. Cancel that submission in the [Developer Dashboard](https://chrome.google.com/webstore/devconsole), then run the failed job again. The listing text, the icon and the screenshots stay in the dashboard; the API changes only the package.
 
+### Microsoft Edge Add-ons
+
+Each code release also goes to [Microsoft Edge Add-ons](https://microsoftedge.microsoft.com/addons) as `<version>`, with the same package as the Chrome Web Store and the [Edge Add-ons API](https://learn.microsoft.com/microsoft-edge/extensions/update/api/using-addons-api) v1.1. Data releases do not go to Edge. The workflow does not wait for the review of Microsoft. The step needs these settings; without them, the workflow skips it.
+
+| Setting | Kind | Value |
+| --- | --- | --- |
+| `EDGE_PRODUCT_ID` | variable | The product ID of the extension, in Partner Center → Microsoft Edge → Overview → the extension → Extension identity |
+| `EDGE_CLIENT_ID` | secret | The Client ID in Partner Center → Microsoft Edge → Publish API |
+| `EDGE_API_KEY` | secret | An API key from the same page. It expires: the page shows the date, and "Create API credentials" makes a new one |
+
+Edge refuses a submission while an older one is in review (`InProgressSubmission`). Wait for that review, then run the failed job again.
+
 ## 📄 License
 
 The code is under the [MIT License](LICENSE). The photos and the event images in the data repository have their own licenses, which the page shows with each photo.

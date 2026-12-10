@@ -18,6 +18,9 @@ name: release
 # CWS_WORKLOAD_IDENTITY_PROVIDER and CWS_SERVICE_ACCOUNT. The workflow signs in to Google Cloud
 # with its GitHub OIDC token as the service account, so there is no secret to store or rotate.
 # Each code release goes to the store as <version>; data releases do not.
+# Microsoft Edge Add-ons, optional: the secrets EDGE_CLIENT_ID and EDGE_API_KEY (Partner Center >
+# Microsoft Edge > Publish API; the key expires, so renew it there) and the variable EDGE_PRODUCT_ID.
+# Each code release goes to Edge as <version>; data releases do not.
 #
 # Firefox has two channels, and AMO accepts one version number in one channel only:
 # - Listed (the public AMO page): each code release, as <version>, without update_url.
@@ -54,6 +57,9 @@ jobs:
       CWS_ITEM_ID: ${{ vars.CWS_ITEM_ID }}
       CWS_WORKLOAD_IDENTITY_PROVIDER: ${{ vars.CWS_WORKLOAD_IDENTITY_PROVIDER }}
       CWS_SERVICE_ACCOUNT: ${{ vars.CWS_SERVICE_ACCOUNT }}
+      EDGE_PRODUCT_ID: ${{ vars.EDGE_PRODUCT_ID }}
+      EDGE_CLIENT_ID: ${{ secrets.EDGE_CLIENT_ID }}
+      EDGE_API_KEY: ${{ secrets.EDGE_API_KEY }}
       GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v7
@@ -292,3 +298,53 @@ jobs:
             "${api}/v2/${item}:publish")
           echo "$publish"
           echo "::notice::Chrome Web Store: ${VERSION} is $(jq -r .state <<<"$publish")."
+
+      # Microsoft Edge Add-ons API v1.1. Edge refuses a submission while an older one is in
+      # review (InProgressSubmission): wait for that review, then run the release again.
+      - name: Submit to Microsoft Edge Add-ons (code release only)
+        if: >-
+          !cancelled() && steps.release.outcome == 'success' && steps.version.outputs.kind == 'code'
+          && env.EDGE_PRODUCT_ID != '' && env.EDGE_CLIENT_ID != '' && env.EDGE_API_KEY != ''
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          api="https://api.addons.microsoftedge.microsoft.com/v1/products/${EDGE_PRODUCT_ID}/submissions"
+          auth=(-H "Authorization: ApiKey ${EDGE_API_KEY}" -H "X-ClientID: ${EDGE_CLIENT_ID}")
+
+          # Waits for an operation; $1 is its URL. Prints its final JSON, and fails unless it succeeded.
+          wait_for() {
+            local body status
+            for _ in $(seq 60); do
+              body=$(curl -sS --fail-with-body "${auth[@]}" "$1")
+              status=$(jq -r .status <<<"$body")
+              [ "$status" = "InProgress" ] || break
+              sleep 10
+            done
+            echo "$body"
+            [ "$status" = "Succeeded" ]
+          }
+          # Sends a request that starts an operation, and prints the operation ID from the Location
+          # header of the 202 response. Prints the body and fails for any other response.
+          start() {
+            local code
+            code=$(curl -sS -D headers.txt -o body.txt -w '%{http_code}' "${auth[@]}" -X POST "$@")
+            if [ "$code" != "202" ]; then
+              echo "HTTP ${code}: $(cat body.txt)" >&2
+              return 1
+            fi
+            tr -d '\r' <headers.txt | sed -n 's/^location: *//Ip' | sed 's|.*/||'
+          }
+
+          op=$(start -H "Content-Type: application/zip" -T "dist/taghvim-chrome-${VERSION}.zip" "${api}/draft/package")
+          if ! wait_for "${api}/draft/package/operations/${op}"; then
+            echo "::error::The Edge upload of ${VERSION} failed."
+            exit 1
+          fi
+
+          notes=$(jq -n --arg v "$VERSION" '{notes: "Taghvim \($v), built by the release workflow of github.com/1995parham/taghvim."}')
+          op=$(start -H "Content-Type: application/json" -d "$notes" "$api")
+          if ! wait_for "${api}/operations/${op}"; then
+            echo "::error::The Edge submission of ${VERSION} failed."
+            exit 1
+          fi
+          echo "::notice::Microsoft Edge Add-ons: ${VERSION} is submitted for review."
