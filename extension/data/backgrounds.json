@@ -247,6 +247,196 @@
       },
       "credit": "Photo: Miquel Àngel Patiño · CC BY-SA 4.0",
       "source": "https://commons.wikimedia.org/wiki/File:Cala_d%27Aiguablava,_Begur.jpg"
+    },
+    {
+      "id": "barcelona-arc-de-triomf",
+      "image": "backgrounds/barcelona-arc-de-triomf.webp",
+      "position": "center 40%",
+      "place": {
+        "fa": "طاق پیروزی",
+        "en": "Arc de Triomf"
+      },
+      "region": {
+        "fa": "بارسلونا، کاتالونیا، اسپانیا",
+        "en": "Barcelona, Catalonia, Spain"
+      },
+      "description": {
+        "fa": "دروازه‌ی آجری سرخی که در سال ۱۸۸۸ ورودی نمایشگاه جهانی بارسلونا بود.",
+        "en": "The red-brick gate that was the entrance to the Universal Exhibition of 1888."
+      },
+      "credit": "Photo: C messier · CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Arc_de_Triomf,_Barcelona_2716.jpg"
+    },
+    {
+      "id": "barcelona-cathedral-sunrise",
+      "image": "backgrounds/barcelona-cathedral-sunrise.webp",
+      "position": "center 55%",
+      "place": {
+        "fa": "کلیسای جامع بارسلونا",
+        "en": "Barcelona Cathedral"
+      },
+      "region": {
+        "fa": "بارسلونا، کاتالونیا، اسپانیا",
+        "en": "Barcelona, Catalonia, Spain"
+      },
+      "description": {
+        "fa": "نمای گوتیک کلیسای جامع صلیب مقدس و قدیسه اولالیا در طلوع آفتاب، در محله‌ی گوتیک.",
+        "en": "The Gothic façade of the Cathedral of the Holy Cross and Saint Eulalia at sunrise, in the Gothic Quarter."
+      },
+      "credit": "Photo: Jose María Ligero Loarte · CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Catedral_de_la_Santa_Cruz_y_Santa_Eulalia_--_2019_--_Barcelona,_Espa%C3%B1a.jpg"
+    },
+    {
+      "id": "barcelona-casa-batllo",
+      "image": "backgrounds/barcelona-casa-batllo.webp",
+      "position": "center 40%",
+      "place": {
+        "fa": "کاسا باتیو",
+        "en": "Casa Batlló"
+      },
+      "region": {
+        "fa": "بارسلونا، کاتالونیا، اسپانیا",
+        "en": "Barcelona, Catalonia, Spain"
+      },
+      "description": {
+        "fa": "بام کاسا باتیو، اثر گائودی در پاسیگ د گراسیا، با کاشی‌هایی شبیه پولک‌های اژدها.",
+        "en": "The roof of Gaudí's Casa Batlló on Passeig de Gràcia, with tiles like the scales of a dragon."
+      },
+      "credit": "Photo: Bernard Gagnon · CC BY-SA 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Casa_Batll%C3%B3_01.jpg"
+    },
+    {
+      "id": "barcelona-ciutadella-cascada",
+      "image": "backgrounds/barcelona-ciutadella-cascada.webp",
+      "position": "center 50%",
+      "place": {
+        "fa": "آبشار پارک سیوتادلا",
+        "en": "The Cascada, Parc de la Ciutadella"
+      },
+      "region": {
+        "fa": "بارسلونا، کاتالونیا، اسپانیا",
+        "en": "Barcelona, Catalonia, Spain"
+      },
+      "description": {
+        "fa": "فواره‌ی بزرگ آبشار در پارک سیوتادلا، که در قرن نوزدهم ساخته شد.",
+        "en": "The monumental Cascada fountain of the Parc de la Ciutadella, built in the 19th century."
+      },
+      "credit": "Photo: Isiwal · CC BY-SA 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Barcelona_Parc_Ciutadella_cascada.jpg"
+    },
+    {
+      "id": "barcelona-port-vell-night",
+      "image": "backgrounds/barcelona-port-vell-night.webp",
+      "position": "center 55%",
+      "place": {
+        "fa": "پورت ول در شب",
+        "en": "Port Vell at night"
+      },
+      "region": {
+        "fa": "بارسلونا، کاتالونیا، اسپانیا",
+        "en": "Barcelona, Catalonia, Spain"
+      },
+      "description": {
+        "fa": "بندر قدیمی بارسلونا و ماره‌مانیوم در شب، از اسکله‌ی موی د لا فوستا.",
+        "en": "The old harbour and the Maremàgnum at night, seen from the Moll de la Fusta."
+      },
+      "credit": "Photo: Enric · CC BY 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:614_Marem%C3%A0gnum_i_Port_Vell_(Barcelona),_des_del_moll_de_la_Fusta.jpg"
+    },
+    {
+      "id": "badalona-beach-anis-del-mono",
+      "image": "backgrounds/badalona-beach-anis-del-mono.webp",
+      "position": "center 50%",
+      "place": {
+        "fa": "ساحل بادالونا",
+        "en": "Badalona beach"
+      },
+      "region": {
+        "fa": "بادالونا، کاتالونیا، اسپانیا",
+        "en": "Badalona, Catalonia, Spain"
+      },
+      "description": {
+        "fa": "موج‌ها در ساحل بادالونا، و پشت آن کارخانه‌ی قدیمی آنیس دل مونو با دودکشش.",
+        "en": "Waves on the beach of Badalona, with the old Anís del Mono distillery and its chimney behind."
+      },
+      "credit": "Photo: Mirkaah · CC BY-SA 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Platja_de_Badalona.JPG"
+    },
+    {
+      "id": "badalona-platja-pont-del-petroli",
+      "image": "backgrounds/badalona-platja-pont-del-petroli.webp",
+      "position": "center 50%",
+      "place": {
+        "fa": "ساحل پونت دل پترولی",
+        "en": "Platja del Pont del Petroli"
+      },
+      "region": {
+        "fa": "بادالونا، کاتالونیا، اسپانیا",
+        "en": "Badalona, Catalonia, Spain"
+      },
+      "description": {
+        "fa": "ساحل کنار پونت دل پترولی در نور عصر، با اسکله‌ای که تا دل دریا می‌رود.",
+        "en": "The beach beside the Pont del Petroli in the evening light, with the pier reaching into the sea."
+      },
+      "credit": "Photo: Enric · CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:02_Platja_del_Pont_del_Petroli_(Badalona).jpg"
+    },
+    {
+      "id": "sitges-driftwood-sunset",
+      "image": "backgrounds/sitges-driftwood-sunset.webp",
+      "position": "center 50%",
+      "place": {
+        "fa": "ساحل سیتجس",
+        "en": "Sitges beach"
+      },
+      "region": {
+        "fa": "سیتجس، کاتالونیا، اسپانیا",
+        "en": "Sitges, Catalonia, Spain"
+      },
+      "description": {
+        "fa": "تنه‌ی درختی که دریا آورده، روی ساحل سنگی سیتجس هنگام غروب آفتاب.",
+        "en": "Driftwood on a stony beach of Sitges at sunset."
+      },
+      "credit": "Photo: Lauren Dickinson · CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Beach_Driftwood_Sitges_Spain_Sunset.jpg"
+    },
+    {
+      "id": "girona-onyar-eiffel-bridge",
+      "image": "backgrounds/girona-onyar-eiffel-bridge.webp",
+      "position": "center 50%",
+      "place": {
+        "fa": "رود اونیار و پل ایفل",
+        "en": "The Onyar and the Eiffel Bridge"
+      },
+      "region": {
+        "fa": "خیرونا، کاتالونیا، اسپانیا",
+        "en": "Girona, Catalonia, Spain"
+      },
+      "description": {
+        "fa": "خانه‌های رنگارنگ کنار رود اونیار و پل آهنی سرخی که شرکت گوستاو ایفل ساخت.",
+        "en": "The colourful houses on the river Onyar and the red iron bridge built by Gustave Eiffel's company."
+      },
+      "credit": "Photo: kallerna · CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Girona_Onyar_4.jpg"
+    },
+    {
+      "id": "montserrat-placa-santa-maria",
+      "image": "backgrounds/montserrat-placa-santa-maria.webp",
+      "position": "center 50%",
+      "place": {
+        "fa": "صومعه‌ی مونتسرات",
+        "en": "Montserrat Monastery"
+      },
+      "region": {
+        "fa": "مونتسرات، کاتالونیا، اسپانیا",
+        "en": "Montserrat, Catalonia, Spain"
+      },
+      "description": {
+        "fa": "میدان سانتا ماریا در صومعه‌ی بندیکتی، پای صخره‌های دندانه‌دار کوه مونتسرات.",
+        "en": "The Plaça de Santa Maria of the Benedictine monastery, under the jagged rocks of Montserrat."
+      },
+      "credit": "Photo: Kritzolina · CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Monastery_of_Montserrat,_Pla%C3%A7a_de_Santa_Maria_01.jpg"
     }
   ]
 }

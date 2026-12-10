@@ -50,6 +50,17 @@ body {
 
 /* The hero sits on the photo, so it is always light text. */
 .hero { padding-top: 12px; color: #fff; text-shadow: 0 2px 12px rgb(0 0 0 / 0.45); }
+/* The panel behind the clock and the dates, like the search box and the upcoming list. */
+.hero-panel {
+  width: fit-content;
+  max-width: 100%;
+  padding: 20px 24px;
+  border-radius: 16px;
+  background: rgb(20 16 28 / 0.5);
+  border: 1px solid rgb(255 255 255 / 0.12);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
 .clock { font-size: 80px; font-weight: 300; line-height: 1; letter-spacing: -1px; font-variant-numeric: tabular-nums; }
 .clock-tz { margin-top: 6px; font-size: 14px; opacity: 0.75; unicode-bidi: isolate; }
 html[dir="rtl"] .clock-tz { text-align: right; }

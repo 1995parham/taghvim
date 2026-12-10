@@ -14,14 +14,17 @@
   <div class="bg" aria-hidden="true"></div>
   <main class="layout">
     <section class="hero">
-      <div id="clock" class="clock"></div>
-      <div id="clock-tz" class="clock-tz" dir="ltr"></div>
-      <div id="hero-weekday" class="hero-weekday"></div>
-      <div id="hero-j" class="hero-j"></div>
-      <div id="hero-g" class="hero-g"></div>
-      <div id="hero-h" class="hero-g"></div>
-      <div id="hero-events" class="hero-events"></div>
-      <div id="hero-countdown" class="hero-countdown" hidden></div>
+      <!-- A frosted panel keeps the clock and the dates readable on a light photo. -->
+      <div class="hero-panel">
+        <div id="clock" class="clock"></div>
+        <div id="clock-tz" class="clock-tz" dir="ltr"></div>
+        <div id="hero-weekday" class="hero-weekday"></div>
+        <div id="hero-j" class="hero-j"></div>
+        <div id="hero-g" class="hero-g"></div>
+        <div id="hero-h" class="hero-g"></div>
+        <div id="hero-events" class="hero-events"></div>
+        <div id="hero-countdown" class="hero-countdown" hidden></div>
+      </div>
 
       <form id="search" class="search" role="search" hidden>
         <input id="q" type="search" autocomplete="off" enterkeyhint="search">

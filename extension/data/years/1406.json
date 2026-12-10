@@ -1,0 +1,240 @@
+{
+  "$schema": "../schema.json",
+  "year": 1406,
+  "events": [
+    {
+      "id": "imam-sadegh-martyrdom-1448",
+      "jalali": "1406-01-14",
+      "holiday": true,
+      "title": {
+        "fa": "شهادت امام جعفر صادق (ع)",
+        "en": "Martyrdom of Imam Ja'far al-Sadiq"
+      },
+      "description": {
+        "fa": "سالروز شهادت امام ششم شیعیان (۲۵ شوال ۱۴۴۸).",
+        "en": "The anniversary of the martyrdom of the sixth Shia Imam, 25 Shawwal 1448."
+      }
+    },
+    {
+      "id": "eid-al-adha-1448",
+      "jalali": "1406-02-27",
+      "holiday": true,
+      "title": {
+        "fa": "عید سعید قربان",
+        "en": "Eid al-Adha"
+      },
+      "description": {
+        "fa": "عید قربان، دهم ذی‌الحجه ۱۴۴۸.",
+        "en": "The Feast of the Sacrifice, 10 Dhu al-Hijjah 1448."
+      }
+    },
+    {
+      "id": "eid-al-ghadir-1448",
+      "jalali": "1406-03-04",
+      "holiday": true,
+      "title": {
+        "fa": "عید سعید غدیر خم",
+        "en": "Eid al-Ghadir"
+      },
+      "description": {
+        "fa": "عید غدیر خم (۱۸ ذی‌الحجه ۱۴۴۸).",
+        "en": "Eid al-Ghadir, 18 Dhu al-Hijjah 1448."
+      }
+    },
+    {
+      "id": "tasua-1449",
+      "jalali": "1406-03-24",
+      "holiday": true,
+      "title": {
+        "fa": "تاسوعای حسینی",
+        "en": "Tasua"
+      },
+      "description": {
+        "fa": "نهم محرم ۱۴۴۹، روز پیش از عاشورا.",
+        "en": "9 Muharram 1449, the day before Ashura."
+      }
+    },
+    {
+      "id": "ashura-1449",
+      "jalali": "1406-03-25",
+      "holiday": true,
+      "title": {
+        "fa": "عاشورای حسینی",
+        "en": "Ashura"
+      },
+      "description": {
+        "fa": "دهم محرم ۱۴۴۹، سالروز شهادت امام حسین (ع) در کربلا.",
+        "en": "10 Muharram 1449, the anniversary of the martyrdom of Imam Husayn at Karbala."
+      }
+    },
+    {
+      "id": "arbaeen-1449",
+      "jalali": "1406-05-03",
+      "holiday": true,
+      "title": {
+        "fa": "اربعین حسینی",
+        "en": "Arbaeen"
+      },
+      "description": {
+        "fa": "چهلمین روز پس از عاشورا (۲۰ صفر ۱۴۴۹).",
+        "en": "The fortieth day after Ashura, 20 Safar 1449."
+      }
+    },
+    {
+      "id": "prophet-death-imam-hasan-1449",
+      "jalali": "1406-05-11",
+      "holiday": true,
+      "title": {
+        "fa": "رحلت رسول اکرم (ص) و شهادت امام حسن مجتبی (ع)",
+        "en": "Death of the Prophet and martyrdom of Imam Hasan"
+      },
+      "description": {
+        "fa": "سالروز رحلت پیامبر اسلام و شهادت امام حسن (ع) (۲۸ صفر ۱۴۴۹).",
+        "en": "The anniversary of the death of the Prophet Muhammad and the martyrdom of Imam Hasan, 28 Safar 1449."
+      }
+    },
+    {
+      "id": "imam-reza-martyrdom-1449",
+      "jalali": "1406-05-12",
+      "holiday": true,
+      "title": {
+        "fa": "شهادت امام رضا (ع)",
+        "en": "Martyrdom of Imam Reza"
+      },
+      "description": {
+        "fa": "سالروز شهادت امام هشتم شیعیان (آخر صفر ۱۴۴۹).",
+        "en": "The anniversary of the martyrdom of the eighth Shia Imam, the last day of Safar 1449."
+      }
+    },
+    {
+      "id": "imam-hasan-askari-martyrdom-1449",
+      "jalali": "1406-05-20",
+      "holiday": true,
+      "title": {
+        "fa": "شهادت امام حسن عسکری (ع)",
+        "en": "Martyrdom of Imam Hasan al-Askari"
+      },
+      "description": {
+        "fa": "سالروز شهادت امام یازدهم شیعیان (۸ ربیع‌الاول ۱۴۴۹).",
+        "en": "The anniversary of the martyrdom of the eleventh Shia Imam, 8 Rabi al-Awwal 1449."
+      }
+    },
+    {
+      "id": "prophet-birthday-1449",
+      "jalali": "1406-05-29",
+      "holiday": true,
+      "title": {
+        "fa": "میلاد رسول اکرم (ص) و امام جعفر صادق (ع)",
+        "en": "Birthday of the Prophet and Imam Ja'far al-Sadiq"
+      },
+      "description": {
+        "fa": "سالروز میلاد پیامبر اسلام و امام صادق (ع) (۱۷ ربیع‌الاول ۱۴۴۹).",
+        "en": "The birthday of the Prophet Muhammad and Imam Ja'far al-Sadiq, 17 Rabi al-Awwal 1449."
+      }
+    },
+    {
+      "id": "fatimah-martyrdom-1449",
+      "jalali": "1406-08-11",
+      "holiday": true,
+      "title": {
+        "fa": "شهادت حضرت فاطمه زهرا (س)",
+        "en": "Martyrdom of Fatimah al-Zahra"
+      },
+      "description": {
+        "fa": "سالروز شهادت حضرت فاطمه (س) (۳ جمادی‌الثانی ۱۴۴۹).",
+        "en": "The anniversary of the martyrdom of Fatimah al-Zahra, 3 Jumada al-Thani 1449."
+      }
+    },
+    {
+      "id": "imam-ali-birthday-1449",
+      "jalali": "1406-09-21",
+      "holiday": true,
+      "title": {
+        "fa": "ولادت امام علی (ع) و روز پدر",
+        "en": "Birthday of Imam Ali and Father's Day"
+      },
+      "description": {
+        "fa": "سالروز ولادت امام علی (ع) و روز پدر (۱۳ رجب ۱۴۴۹).",
+        "en": "The birthday of Imam Ali and Father's Day in Iran, 13 Rajab 1449."
+      }
+    },
+    {
+      "id": "mabath-1449",
+      "jalali": "1406-10-05",
+      "holiday": true,
+      "title": {
+        "fa": "مبعث رسول اکرم (ص)",
+        "en": "Mab'ath"
+      },
+      "description": {
+        "fa": "سالروز بعثت پیامبر اسلام (۲۷ رجب ۱۴۴۹).",
+        "en": "The anniversary of the Prophet Muhammad's first revelation, 27 Rajab 1449."
+      }
+    },
+    {
+      "id": "mid-shaban-1449",
+      "jalali": "1406-10-23",
+      "holiday": true,
+      "title": {
+        "fa": "ولادت حضرت قائم (عج) و جشن نیمه شعبان",
+        "en": "Birthday of Imam Mahdi (Mid-Sha'ban)"
+      },
+      "description": {
+        "fa": "سالروز ولادت امام دوازدهم شیعیان و جشن نیمه شعبان (۱۵ شعبان ۱۴۴۹).",
+        "en": "The birthday of the twelfth Shia Imam and the Mid-Sha'ban celebration, 15 Sha'ban 1449."
+      }
+    },
+    {
+      "id": "imam-ali-martyrdom-1449",
+      "jalali": "1406-11-28",
+      "holiday": true,
+      "title": {
+        "fa": "شهادت حضرت علی (ع)",
+        "en": "Martyrdom of Imam Ali"
+      },
+      "description": {
+        "fa": "سالروز شهادت امام علی (ع) (۲۱ رمضان ۱۴۴۹).",
+        "en": "The anniversary of the martyrdom of Imam Ali, 21 Ramadan 1449."
+      }
+    },
+    {
+      "id": "eid-al-fitr-1449-1",
+      "jalali": "1406-12-08",
+      "holiday": true,
+      "title": {
+        "fa": "عید سعید فطر",
+        "en": "Eid al-Fitr"
+      },
+      "description": {
+        "fa": "پایان ماه رمضان و آغاز ماه شوال (۱ شوال ۱۴۴۹).",
+        "en": "The end of Ramadan, 1 Shawwal 1449."
+      }
+    },
+    {
+      "id": "eid-al-fitr-1449-2",
+      "jalali": "1406-12-09",
+      "holiday": true,
+      "title": {
+        "fa": "تعطیل به مناسبت عید سعید فطر",
+        "en": "Eid al-Fitr holiday"
+      },
+      "description": {
+        "fa": "دومین روز تعطیل عید فطر (۲ شوال ۱۴۴۹).",
+        "en": "The second day of the Eid al-Fitr holiday, 2 Shawwal 1449."
+      }
+    },
+    {
+      "id": "khamenei-commemoration-1406",
+      "jalali": "1406-12-09",
+      "holiday": false,
+      "title": {
+        "fa": "سالروز شهادت آیت‌الله سیدعلی حسینی خامنه‌ای",
+        "en": "Commemoration of Ayatollah Sayyid Ali Khamenei"
+      },
+      "description": {
+        "fa": "مناسبت تقویم رسمی ۱۴۰۶: یادبود آیت‌الله خامنه‌ای و جمعی دیگر که در یک حمله جان باختند.",
+        "en": "An occasion of the official calendar of 1406: the anniversary of the death of Ayatollah Khamenei and others in an attack."
+      }
+    }
+  ]
+}
