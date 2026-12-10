@@ -14,6 +14,10 @@ name: release
 #   DATA_REPOSITORY  owner/repo of the data (default 1995parham/taghvim-data)
 #   DATA_BRANCH      branch of the data (default main)
 # Repository secrets, optional: AMO_JWT_ISSUER and AMO_JWT_SECRET for addons.mozilla.org (AMO).
+# Repository variables, optional, for the Chrome Web Store (CWS): CWS_PUBLISHER_ID, CWS_ITEM_ID,
+# CWS_WORKLOAD_IDENTITY_PROVIDER and CWS_SERVICE_ACCOUNT. The workflow signs in to Google Cloud
+# with its GitHub OIDC token as the service account, so there is no secret to store or rotate.
+# Each code release goes to the store as <version>; data releases do not.
 #
 # Firefox has two channels, and AMO accepts one version number in one channel only:
 # - Listed (the public AMO page): each code release, as <version>, without update_url.
@@ -32,6 +36,7 @@ on:
 
 permissions:
   contents: write
+  id-token: write # the Google Cloud sign-in for the Chrome Web Store
 
 concurrency:
   group: release
@@ -45,6 +50,10 @@ jobs:
       DATA_BRANCH: ${{ vars.DATA_BRANCH || 'main' }}
       AMO_JWT_ISSUER: ${{ secrets.AMO_JWT_ISSUER }}
       AMO_JWT_SECRET: ${{ secrets.AMO_JWT_SECRET }}
+      CWS_PUBLISHER_ID: ${{ vars.CWS_PUBLISHER_ID }}
+      CWS_ITEM_ID: ${{ vars.CWS_ITEM_ID }}
+      CWS_WORKLOAD_IDENTITY_PROVIDER: ${{ vars.CWS_WORKLOAD_IDENTITY_PROVIDER }}
+      CWS_SERVICE_ACCOUNT: ${{ vars.CWS_SERVICE_ACCOUNT }}
       GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v7
@@ -197,6 +206,7 @@ jobs:
           cat dist/updates.json
 
       - name: Release
+        id: release
         if: steps.code.outputs.skip != 'true' && steps.version.outputs.skip != 'true'
         env:
           VERSION: ${{ steps.version.outputs.version }}
@@ -223,8 +233,8 @@ jobs:
             "$notes" "$DATA_REPOSITORY" "$short" "$data_link" "$DATA_COMMIT" > notes.md
           gh release edit "v${VERSION}" --notes-file notes.md
 
-      # Last, so that a problem on AMO does not stop the GitHub release. AMO reviews the
-      # version and publishes it on its page; the workflow does not wait for the review.
+      # The store steps are last, so that a problem in a store does not stop the GitHub release.
+      # Each store reviews the version and publishes it; the workflow does not wait for the review.
       - name: Submit to addons.mozilla.org (listed, code release only)
         if: steps.version.outputs.kind == 'code' && env.AMO_JWT_ISSUER != '' && env.AMO_JWT_SECRET != ''
         run: |
@@ -236,3 +246,49 @@ jobs:
             --api-key "$AMO_JWT_ISSUER" \
             --api-secret "$AMO_JWT_SECRET" \
             --artifacts-dir dist/listed
+
+      # Chrome Web Store API v2. The store refuses an upload while an older version waits for
+      # its review: cancel that submission in the dashboard, then run the release again.
+      - name: Sign in to Google Cloud for the Chrome Web Store (code release only)
+        id: cws_auth
+        if: >-
+          !cancelled() && steps.release.outcome == 'success' && steps.version.outputs.kind == 'code'
+          && env.CWS_PUBLISHER_ID != '' && env.CWS_ITEM_ID != ''
+          && env.CWS_WORKLOAD_IDENTITY_PROVIDER != '' && env.CWS_SERVICE_ACCOUNT != ''
+        uses: google-github-actions/auth@v3
+        with:
+          workload_identity_provider: ${{ env.CWS_WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: ${{ env.CWS_SERVICE_ACCOUNT }}
+          token_format: access_token
+          access_token_scopes: https://www.googleapis.com/auth/chromewebstore
+          create_credentials_file: false
+
+      - name: Submit to the Chrome Web Store (code release only)
+        if: steps.cws_auth.outcome == 'success'
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+          TOKEN: ${{ steps.cws_auth.outputs.access_token }}
+        run: |
+          api="https://chromewebstore.googleapis.com"
+          item="publishers/${CWS_PUBLISHER_ID}/items/${CWS_ITEM_ID}"
+
+          upload=$(curl -sS -H "Authorization: Bearer ${TOKEN}" -X POST \
+            -T "dist/taghvim-chrome-${VERSION}.zip" "${api}/upload/v2/${item}:upload")
+          echo "$upload"
+          state=$(jq -r .uploadState <<<"$upload")
+          # The upload can finish later: ask for its state for at most 5 minutes.
+          for _ in $(seq 30); do
+            [ "$state" = "IN_PROGRESS" ] || break
+            sleep 10
+            state=$(curl -sS -H "Authorization: Bearer ${TOKEN}" \
+              "${api}/v2/${item}:fetchStatus" | jq -r .lastAsyncUploadState)
+          done
+          if [ "$state" != "SUCCEEDED" ]; then
+            echo "::error::The Chrome Web Store upload of ${VERSION} ended in the state ${state}."
+            exit 1
+          fi
+
+          publish=$(curl -sS --fail-with-body -H "Authorization: Bearer ${TOKEN}" -X POST \
+            "${api}/v2/${item}:publish")
+          echo "$publish"
+          echo "::notice::Chrome Web Store: ${VERSION} is $(jq -r .state <<<"$publish")."

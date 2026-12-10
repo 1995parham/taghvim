@@ -71,6 +71,10 @@ The steps below install the files of a GitHub release.
 
 <br>
 
+**From the Chrome Web Store**: install Taghvim from its page in the Chrome Web Store, and Chrome updates it from the store. Google reviews each code release, so the newest code release can come some days later than on GitHub. Data releases are not in the store, because the extension downloads new holidays and photos from GitHub itself.
+
+The steps below install the files of a GitHub release.
+
 1. Unzip `taghvim-chrome-<version>.zip` to a folder that you keep. Chrome loads the extension from this folder each time.
 2. Open `chrome://extensions` and turn on "Developer mode".
 3. Click "Load unpacked" and select the folder.
@@ -216,6 +220,19 @@ The workflow needs the secrets `AMO_JWT_ISSUER` and `AMO_JWT_SECRET` (API keys f
 
 - **Listed** (the public page on addons.mozilla.org): each code release goes there as `<version>`. The package has no `update_url`, because addons.mozilla.org updates these installs. `amo-metadata.json` holds the listing (summary, description, categories, homepage, license), and each code release sends it again. The workflow does not wait for the review of Mozilla. Look for the result in the [Developer Hub](https://addons.mozilla.org/developers/addons).
 - **Unlisted** (the GitHub release): each release gets `taghvim-<signed version>-signed.xpi`, which all Firefox versions can install permanently. A data release signs `<version>`. A code release signs `<version>.<run number>`, for example `1.10.0.57`, because `<version>` is already on the listed channel. `updates.json` points to this file.
+
+### Chrome Web Store
+
+Each code release goes to the Chrome Web Store as `<version>` with the [Chrome Web Store API](https://developer.chrome.com/docs/webstore/using-api) (v2), and the workflow submits it for review. Data releases do not go to the store. The workflow does not wait for the review of Google. The workflow signs in to Google Cloud with its GitHub OIDC token as a service account ([Workload Identity Federation](https://github.com/google-github-actions/auth#workload-identity-federation-through-a-service-account)), so no secret is stored. The step needs these repository variables; without them, the workflow skips it.
+
+| Variable | Value |
+| --- | --- |
+| `CWS_PUBLISHER_ID` | The publisher ID in the Developer Dashboard → Account |
+| `CWS_ITEM_ID` | The 32-character ID of the item, on its Package page |
+| `CWS_WORKLOAD_IDENTITY_PROVIDER` | `projects/<project number>/locations/global/workloadIdentityPools/<pool>/providers/<provider>`; its attribute condition must allow this repository |
+| `CWS_SERVICE_ACCOUNT` | The email of the service account. This repository needs `roles/iam.workloadIdentityUser` on it, and the Developer Dashboard → Account must list it for API access |
+
+The store refuses an upload while an older version waits for its review. Cancel that submission in the [Developer Dashboard](https://chrome.google.com/webstore/devconsole), then run the failed job again. The listing text, the icon and the screenshots stay in the dashboard; the API changes only the package.
 
 ## 📄 License
 
