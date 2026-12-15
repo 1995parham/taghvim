@@ -96,21 +96,3 @@ export function isValidGregorian(gy, gm, gd) {
   const d = new Date(Date.UTC(gy, gm - 1, gd));
   return d.getUTCFullYear() === gy && d.getUTCMonth() === gm - 1 && d.getUTCDate() === gd;
 }
-
-/** Day of week with Saturday = 0 ... Friday = 6 (the Iranian week). */
-export function weekdaySat(gy, gm, gd) {
-  return (new Date(Date.UTC(gy, gm - 1, gd)).getUTCDay() + 1) % 7;
-}
-
-export function todayJalali(now = new Date()) {
-  return toJalali(now.getFullYear(), now.getMonth() + 1, now.getDate());
-}
-
-/** The number of days from Jalali date a to Jalali date b (negative if b is before a). */
-export function daysBetween(a, b) {
-  const ga = toGregorian(a.jy, a.jm, a.jd);
-  const gb = toGregorian(b.jy, b.jm, b.jd);
-  return Math.round((Date.UTC(gb.gy, gb.gm - 1, gb.gd) - Date.UTC(ga.gy, ga.gm - 1, ga.gd)) / 86400000);
-}
-
-export const jKey = (jy, jm, jd) => `${jy}-${jm}-${jd}`;

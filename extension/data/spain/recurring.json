@@ -1,0 +1,184 @@
+{
+  "$schema": "../schema.json",
+  "events": [
+    {
+      "id": "new-year",
+      "gregorian": "01-01",
+      "holiday": true,
+      "title": { "fa": "آغاز سال نو میلادی", "en": "New Year's Day", "es": "Año Nuevo" },
+      "description": {
+        "fa": "نخستین روز سال میلادی؛ تعطیل رسمی در سراسر اسپانیا.",
+        "en": "The first day of the year. A public holiday in all of Spain.",
+        "es": "El primer día del año. Festivo en toda España."
+      },
+      "image": "images/new-year.svg"
+    },
+    {
+      "id": "reyes",
+      "gregorian": "01-06",
+      "holiday": true,
+      "title": { "fa": "روز سه مُغ (عید ظهور)", "en": "Epiphany (Three Kings Day)", "es": "Día de Reyes" },
+      "description": {
+        "fa": "کودکان صبح هدیه‌های سه مُغ را باز می‌کنند. شب پیش از آن، رژه‌ی سه مُغ در شهر برگزار می‌شود.",
+        "en": "Children open the gifts of the Three Kings. The evening before, the Kings parade through the city.",
+        "es": "Los niños abren los regalos de los Reyes Magos. La tarde anterior, la cabalgata recorre la ciudad."
+      }
+    },
+    {
+      "id": "dia-del-padre",
+      "gregorian": "03-19",
+      "holiday": false,
+      "title": { "fa": "روز پدر در اسپانیا", "en": "Father's Day in Spain", "es": "Día del Padre" },
+      "description": {
+        "fa": "روز سن خوزه (یوسف قدیس)؛ در اسپانیا روز پدر است.",
+        "en": "Saint Joseph's Day, which is Father's Day in Spain.",
+        "es": "San José, Día del Padre en España."
+      }
+    },
+    {
+      "id": "sant-jordi",
+      "gregorian": "04-23",
+      "holiday": false,
+      "title": {
+        "fa": "سنت جوردی (روز کتاب و گل سرخ)",
+        "en": "Sant Jordi (Day of the Book and the Rose)",
+        "es": "Sant Jordi (Día del Libro y la Rosa)"
+      },
+      "description": {
+        "fa": "روز حامی کاتالونیا؛ مردم به هم کتاب و گل سرخ هدیه می‌دهند و خیابان‌های بارسلونا پر از غرفه است.",
+        "en": "The day of the patron saint of Catalonia. People give each other books and roses, and stalls fill the streets.",
+        "es": "El día del patrón de Cataluña. La gente regala libros y rosas, y las calles se llenan de paradas."
+      },
+      "image": "images/sant-jordi.svg"
+    },
+    {
+      "id": "labour-day",
+      "gregorian": "05-01",
+      "holiday": true,
+      "title": { "fa": "روز جهانی کارگر", "en": "Labour Day", "es": "Fiesta del Trabajo" },
+      "description": {
+        "fa": "روز جهانی کارگر؛ تعطیل رسمی در سراسر اسپانیا.",
+        "en": "International Workers' Day. A public holiday in all of Spain.",
+        "es": "Día Internacional de los Trabajadores. Festivo en toda España."
+      }
+    },
+    {
+      "id": "revetlla-sant-joan",
+      "gregorian": "06-23",
+      "holiday": false,
+      "title": { "fa": "شب سنت ژوان", "en": "Sant Joan Eve", "es": "Verbena de Sant Joan" },
+      "description": {
+        "fa": "کوتاه‌ترین شب سال با آتش، ترقه و کوکا؛ مردم تا صبح در ساحل و خیابان جشن می‌گیرند.",
+        "en": "The short summer night of bonfires, firecrackers, and coca cake. People celebrate on the beach until morning.",
+        "es": "La noche de hogueras, petardos y coca. La gente celebra en la playa y en la calle hasta el amanecer."
+      },
+      "image": "images/sant-joan.svg"
+    },
+    {
+      "id": "sant-joan",
+      "gregorian": "06-24",
+      "holiday": true,
+      "title": { "fa": "سنت ژوان", "en": "Sant Joan (Saint John)", "es": "Sant Joan" },
+      "description": {
+        "fa": "روز یحیای تعمیددهنده؛ تعطیل رسمی در کاتالونیا.",
+        "en": "The day of Saint John the Baptist. A public holiday in Catalonia.",
+        "es": "San Juan Bautista. Festivo en Cataluña."
+      },
+      "image": "images/sant-joan.svg"
+    },
+    {
+      "id": "diada",
+      "gregorian": "09-11",
+      "holiday": true,
+      "title": {
+        "fa": "دیادا، روز ملی کاتالونیا",
+        "en": "La Diada, National Day of Catalonia",
+        "es": "Diada Nacional de Cataluña"
+      },
+      "description": {
+        "fa": "یادبود سقوط بارسلونا در سال ۱۷۱۴؛ روز پرچم‌ها و راهپیمایی‌ها.",
+        "en": "It remembers the fall of Barcelona in 1714. A day of flags and marches.",
+        "es": "Recuerda la caída de Barcelona en 1714. Un día de banderas y manifestaciones."
+      },
+      "image": "images/diada.svg"
+    },
+    {
+      "id": "hispanidad",
+      "gregorian": "10-12",
+      "holiday": true,
+      "title": { "fa": "روز ملی اسپانیا", "en": "National Day of Spain", "es": "Fiesta Nacional de España" },
+      "description": {
+        "fa": "روز ملی اسپانیا (روز هیسپانیداد)، به یاد رسیدن کلمب به قاره‌ی آمریکا در سال ۱۴۹۲.",
+        "en": "Spain's national day (Hispanic Day), on the date Columbus reached the Americas in 1492.",
+        "es": "Día de la Hispanidad, en recuerdo de la llegada de Colón a América en 1492."
+      }
+    },
+    {
+      "id": "castanyada",
+      "gregorian": "10-31",
+      "holiday": false,
+      "title": { "fa": "کاستانیادا (جشن شاه‌بلوط)", "en": "La Castanyada", "es": "La Castanyada" },
+      "description": {
+        "fa": "شب پیش از روز همه‌ی مقدسان؛ کاتالان‌ها شاه‌بلوط برشته، سیب‌زمینی شیرین و پانلت می‌خورند.",
+        "en": "The eve of All Saints. Catalans eat roasted chestnuts, sweet potatoes, and panellets.",
+        "es": "La víspera de Todos los Santos. Se comen castañas asadas, boniatos y panellets."
+      }
+    },
+    {
+      "id": "inmaculada",
+      "gregorian": "12-08",
+      "holiday": true,
+      "title": { "fa": "عید لقاح مطهر", "en": "Immaculate Conception", "es": "Inmaculada Concepción" },
+      "description": {
+        "fa": "جشن کاتولیکی لقاح مطهر مریم؛ تعطیل رسمی در سراسر اسپانیا.",
+        "en": "The Catholic feast of the Immaculate Conception of Mary. A public holiday in all of Spain.",
+        "es": "Fiesta católica de la Inmaculada Concepción. Festivo en toda España."
+      }
+    },
+    {
+      "id": "nochebuena",
+      "gregorian": "12-24",
+      "holiday": false,
+      "title": { "fa": "شب کریسمس", "en": "Christmas Eve", "es": "Nochebuena" },
+      "description": {
+        "fa": "شام خانوادگی شب کریسمس؛ بسیاری از مغازه‌ها زودتر می‌بندند.",
+        "en": "The family dinner on the night before Christmas. Many shops close early.",
+        "es": "La cena familiar de la víspera de Navidad. Muchas tiendas cierran antes."
+      }
+    },
+    {
+      "id": "christmas",
+      "gregorian": "12-25",
+      "holiday": true,
+      "title": { "fa": "کریسمس", "en": "Christmas Day", "es": "Navidad" },
+      "description": {
+        "fa": "جشن میلاد مسیح؛ تعطیل رسمی در سراسر اسپانیا.",
+        "en": "The Christian celebration of the birth of Jesus. A public holiday in all of Spain.",
+        "es": "La fiesta cristiana del nacimiento de Jesús. Festivo en toda España."
+      },
+      "image": "images/christmas.svg"
+    },
+    {
+      "id": "inocentes",
+      "gregorian": "12-28",
+      "holiday": false,
+      "title": { "fa": "روز بی‌گناهان مقدس", "en": "Holy Innocents Day", "es": "Día de los Santos Inocentes" },
+      "description": {
+        "fa": "روز شوخی در اسپانیا، مانند اول آوریل؛ روزنامه‌ها هم خبرهای ساختگی می‌نویسند.",
+        "en": "Spain's day of pranks, like April Fools' Day. Even newspapers print fake news.",
+        "es": "El día de las bromas en España. Hasta los periódicos publican noticias falsas."
+      }
+    },
+    {
+      "id": "nochevieja",
+      "gregorian": "12-31",
+      "holiday": false,
+      "title": { "fa": "شب سال نو", "en": "New Year's Eve", "es": "Nochevieja" },
+      "description": {
+        "fa": "با هر ضربه‌ی ساعت نیمه‌شب یک دانه انگور می‌خورند: دوازده انگور برای دوازده ماه.",
+        "en": "At midnight people eat one grape with each chime of the clock: twelve grapes for twelve months.",
+        "es": "Las doce uvas, una con cada campanada de medianoche, para tener suerte en el año nuevo."
+      }
+    }
+  ]
+}

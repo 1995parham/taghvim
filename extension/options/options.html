@@ -27,6 +27,7 @@
         <div class="seg" role="radiogroup">
           <label><input type="radio" name="lang" value="fa"><span>فارسی</span></label>
           <label><input type="radio" name="lang" value="en"><span>English</span></label>
+          <label><input type="radio" name="lang" value="es"><span>Español</span></label>
         </div>
       </div>
       <div class="field">
@@ -48,18 +49,37 @@
 
     <section class="panel">
       <h2><span class="ico" aria-hidden="true">🗓️</span><span data-i18n="calendars"></span></h2>
+      <div class="field stack">
+        <div class="label"><span data-i18n="main"></span><small data-i18n="mainHint"></small></div>
+        <div class="seg" role="radiogroup">
+          <label><input type="radio" name="calendar" value="auto"><span data-i18n="auto"></span></label>
+          <label><input type="radio" name="calendar" value="jalali"><span data-i18n="jalaliShort"></span></label>
+          <label><input type="radio" name="calendar" value="gregorian"><span data-i18n="gregorianShort"></span></label>
+          <label><input type="radio" name="calendar" value="hijri"><span data-i18n="hijriShort"></span></label>
+        </div>
+      </div>
+      <!-- options.js turns off the switch of the main calendar: the page always shows it. -->
       <label class="field switch">
-        <div class="label"><span data-i18n="jalali"></span><small data-i18n="jalaliHint"></small></div>
-        <input type="checkbox" checked disabled>
+        <div class="label"><span data-i18n="jalali"></span></div>
+        <input type="checkbox" name="showJalali" data-calendar="jalali">
       </label>
       <label class="field switch">
         <div class="label"><span data-i18n="gregorian"></span></div>
-        <input type="checkbox" name="showGregorian">
+        <input type="checkbox" name="showGregorian" data-calendar="gregorian">
       </label>
       <label class="field switch">
         <div class="label"><span data-i18n="hijri"></span></div>
-        <input type="checkbox" name="showHijri">
+        <input type="checkbox" name="showHijri" data-calendar="hijri">
       </label>
+      <div class="field stack">
+        <div class="label"><span data-i18n="events"></span><small data-i18n="eventsHint"></small></div>
+        <div class="seg" role="radiogroup">
+          <label><input type="radio" name="events" value="auto"><span data-i18n="auto"></span></label>
+          <label><input type="radio" name="events" value="iran"><span data-i18n="iran"></span></label>
+          <label><input type="radio" name="events" value="spain"><span data-i18n="spain"></span></label>
+          <label><input type="radio" name="events" value="both"><span data-i18n="both"></span></label>
+        </div>
+      </div>
     </section>
 
     <section class="panel">

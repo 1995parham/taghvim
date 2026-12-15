@@ -1,0 +1,176 @@
+{
+  "$schema": "../../schema.json",
+  "year": 2026,
+  "events": [
+    {
+      "id": "dijous-gras",
+      "gregorian": "2026-02-12",
+      "holiday": false,
+      "title": {
+        "fa": "دیژوس گراس (آغاز کارناوال)",
+        "en": "Dijous Gras (start of Carnival)",
+        "es": "Dijous Gras (Jueves Lardero)"
+      },
+      "description": {
+        "fa": "آغاز کارناوال در کاتالونیا؛ روز خوردن بوتیفارا (سوسیس کاتالانی) و تخم‌مرغ.",
+        "en": "The start of Carnival in Catalonia. People eat botifarra sausage and omelette.",
+        "es": "Empieza el Carnaval en Cataluña. Es el día de la butifarra de huevo y la tortilla."
+      }
+    },
+    {
+      "id": "carnaval",
+      "gregorian": "2026-02-17",
+      "holiday": false,
+      "title": { "fa": "سه‌شنبه‌ی کارناوال", "en": "Carnival Tuesday", "es": "Martes de Carnaval" },
+      "description": {
+        "fa": "آخرین روز کارناوال پیش از روزه‌ی چهل‌روزه؛ در سیتجس و محله‌های بارسلونا رژه برگزار می‌شود.",
+        "en": "The last day of Carnival before Lent, with parades in Sitges and in the districts of Barcelona.",
+        "es": "El último día de Carnaval antes de la Cuaresma, con desfiles en Sitges y en los barrios de Barcelona."
+      }
+    },
+    {
+      "id": "domingo-de-ramos",
+      "gregorian": "2026-03-29",
+      "holiday": false,
+      "title": { "fa": "یکشنبه‌ی نخل", "en": "Palm Sunday", "es": "Domingo de Ramos" },
+      "description": {
+        "fa": "آغاز هفته‌ی مقدس؛ کودکان با برگ نخل و پالمون به کلیسا می‌روند.",
+        "en": "The start of Holy Week. Children take palm leaves and palmons to church.",
+        "es": "Empieza la Semana Santa. Los niños llevan palmas y palmones a bendecir."
+      }
+    },
+    {
+      "id": "summer-time",
+      "gregorian": "2026-03-29",
+      "holiday": false,
+      "title": { "fa": "آغاز ساعت تابستانی", "en": "Summer time starts", "es": "Cambio al horario de verano" },
+      "description": {
+        "fa": "ساعت ۲ بامداد، ساعت‌ها یک ساعت جلو کشیده می‌شوند.",
+        "en": "At 2:00, the clocks go forward one hour.",
+        "es": "A las 2:00 los relojes se adelantan una hora."
+      }
+    },
+    {
+      "id": "viernes-santo",
+      "gregorian": "2026-04-03",
+      "holiday": true,
+      "title": { "fa": "جمعه‌ی مقدس", "en": "Good Friday", "es": "Viernes Santo" },
+      "description": {
+        "fa": "یادبود به صلیب کشیدن مسیح؛ تعطیل رسمی در سراسر اسپانیا.",
+        "en": "The day of the crucifixion of Jesus. A public holiday in all of Spain.",
+        "es": "Recuerda la crucifixión de Jesús. Festivo en toda España."
+      }
+    },
+    {
+      "id": "domingo-de-pascua",
+      "gregorian": "2026-04-05",
+      "holiday": false,
+      "title": { "fa": "عید پاک", "en": "Easter Sunday", "es": "Domingo de Pascua" },
+      "description": {
+        "fa": "جشن رستاخیز مسیح.",
+        "en": "The celebration of the resurrection of Jesus.",
+        "es": "La celebración de la resurrección de Jesús."
+      }
+    },
+    {
+      "id": "lunes-de-pascua",
+      "gregorian": "2026-04-06",
+      "holiday": true,
+      "title": { "fa": "دوشنبه‌ی عید پاک", "en": "Easter Monday", "es": "Lunes de Pascua" },
+      "description": {
+        "fa": "تعطیل رسمی در کاتالونیا؛ پدرخوانده‌ها و مادرخوانده‌ها به کودکان کیک «مونا» هدیه می‌دهند.",
+        "en": "A public holiday in Catalonia. Godparents give children a mona, a decorated Easter cake.",
+        "es": "Festivo en Cataluña. Los padrinos regalan la mona de Pascua a sus ahijados."
+      }
+    },
+    {
+      "id": "dia-de-la-madre",
+      "gregorian": "2026-05-03",
+      "holiday": false,
+      "title": { "fa": "روز مادر در اسپانیا", "en": "Mother's Day in Spain", "es": "Día de la Madre" },
+      "description": {
+        "fa": "نخستین یکشنبه‌ی ماه مه.",
+        "en": "The first Sunday of May.",
+        "es": "El primer domingo de mayo."
+      }
+    },
+    {
+      "id": "segunda-pascua",
+      "gregorian": "2026-05-25",
+      "holiday": true,
+      "title": { "fa": "دوشنبه‌ی پنطیکاست", "en": "Whit Monday", "es": "Lunes de Pascua Granada" },
+      "description": {
+        "fa": "دوشنبه‌ی پس از پنطیکاست (سگونا پاسکوا)؛ تعطیل محلی بارسلونا.",
+        "en": "The Monday after Pentecost (Segona Pasqua). A local holiday in Barcelona.",
+        "es": "La Segunda Pascua, el lunes después de Pentecostés. Fiesta local en Barcelona."
+      }
+    },
+    {
+      "id": "asuncion",
+      "gregorian": "2026-08-15",
+      "holiday": true,
+      "title": { "fa": "عید عروج مریم", "en": "Assumption of Mary", "es": "Asunción de la Virgen" },
+      "description": {
+        "fa": "عروج مریم به آسمان؛ تعطیل رسمی در سراسر اسپانیا.",
+        "en": "The Assumption of Mary into heaven. A public holiday in all of Spain.",
+        "es": "La Asunción de la Virgen María. Festivo en toda España."
+      }
+    },
+    {
+      "id": "la-merce",
+      "gregorian": "2026-09-24",
+      "holiday": true,
+      "title": { "fa": "لا مرسه", "en": "La Mercè", "es": "La Mercè" },
+      "description": {
+        "fa": "روز بانوی مرسه، حامی بارسلونا؛ تعطیل محلی با کاستیه‌ها، غول‌ها و آتش‌بازی.",
+        "en": "The day of Our Lady of Mercy, patron saint of Barcelona. A local holiday with castells, giants, and fireworks.",
+        "es": "La Virgen de la Merced, patrona de Barcelona. Fiesta local con castells, gigantes y fuegos artificiales."
+      },
+      "image": "images/la-merce.svg"
+    },
+    {
+      "id": "winter-time",
+      "gregorian": "2026-10-25",
+      "holiday": false,
+      "title": { "fa": "پایان ساعت تابستانی", "en": "Winter time starts", "es": "Cambio al horario de invierno" },
+      "description": {
+        "fa": "ساعت ۳ بامداد، ساعت‌ها یک ساعت عقب کشیده می‌شوند.",
+        "en": "At 3:00, the clocks go back one hour.",
+        "es": "A las 3:00 los relojes se retrasan una hora."
+      }
+    },
+    {
+      "id": "todos-los-santos",
+      "gregorian": "2026-11-01",
+      "holiday": false,
+      "title": { "fa": "روز همه‌ی مقدسان", "en": "All Saints' Day", "es": "Todos los Santos" },
+      "description": {
+        "fa": "امسال به یکشنبه افتاده و در کاتالونیا به روز دیگری منتقل نشده است.",
+        "en": "It falls on a Sunday this year. Catalonia does not move it to another day.",
+        "es": "Este año cae en domingo y Cataluña no lo traslada a otro día."
+      }
+    },
+    {
+      "id": "constitucion",
+      "gregorian": "2026-12-06",
+      "holiday": false,
+      "title": { "fa": "روز قانون اساسی اسپانیا", "en": "Constitution Day", "es": "Día de la Constitución" },
+      "description": {
+        "fa": "سالروز همه‌پرسی قانون اساسی ۱۹۷۸. امسال به یکشنبه افتاده و جابه‌جا نشده است.",
+        "en": "The anniversary of the 1978 referendum. It falls on a Sunday this year and does not move.",
+        "es": "Aniversario del referéndum de 1978. Este año cae en domingo y no se traslada."
+      }
+    },
+    {
+      "id": "sant-esteve",
+      "gregorian": "2026-12-26",
+      "holiday": true,
+      "title": { "fa": "سنت استوه", "en": "Sant Esteve (Saint Stephen's Day)", "es": "Sant Esteve (San Esteban)" },
+      "description": {
+        "fa": "روز پس از کریسمس؛ تعطیل رسمی در کاتالونیا و روز خوردن کانلونی.",
+        "en": "The day after Christmas. A public holiday in Catalonia, and the day of canelons.",
+        "es": "El día después de Navidad. Festivo en Cataluña y día de canelones."
+      }
+    }
+  ]
+}

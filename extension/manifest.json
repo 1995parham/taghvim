@@ -3,7 +3,7 @@
   "name": "Taghvim — Jalali & Gregorian New Tab",
   "short_name": "Taghvim",
   "version": "1.10.0",
-  "description": "Jalali, Gregorian and Hijri calendars on the new tab page, with holidays, a date converter and a daily photo. Works offline.",
+  "description": "Jalali, Gregorian and Hijri calendars in the new tab, with Iranian or Spanish holidays, a date converter and a daily photo. Offline.",
   "permissions": [
     "storage"
   ],

@@ -1,4 +1,4 @@
 dist/
-data-repo/
+data-repo
 node_modules/
 .DS_Store

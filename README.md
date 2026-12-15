@@ -4,7 +4,7 @@
 
 # Taghvim · تقویم
 
-**A new tab page with the Jalali, Gregorian and Hijri calendars, holidays and a daily photo. Fast, and it works offline.**
+**A new tab page with the Jalali, Gregorian and Hijri calendars, the holidays of Iran or Spain, and a daily photo. In Persian, English and Spanish. Fast, and it works offline.**
 
 [![ci](https://github.com/1995parham/taghvim/actions/workflows/ci.yml/badge.svg)](https://github.com/1995parham/taghvim/actions/workflows/ci.yml)
 [![release](https://github.com/1995parham/taghvim/actions/workflows/release.yml/badge.svg)](https://github.com/1995parham/taghvim/actions/workflows/release.yml)
@@ -22,19 +22,20 @@
 | :---: | :---: |
 | ![Taghvim in Persian](docs/screenshot-fa.jpg) | ![Taghvim in English](docs/screenshot-en.jpg) |
 
-Taghvim replaces the new tab page of Chrome, Edge, Firefox and Safari. It shows the Jalali (Solar Hijri), Gregorian and Hijri (lunar) dates together. The holidays, their short descriptions and images, and the daily photos come from a public GitHub repository, [1995parham/taghvim-data](https://github.com/1995parham/taghvim-data), so anyone can correct a holiday or add a photo with a pull request.
+Taghvim replaces the new tab page of Chrome, Edge, Firefox and Safari. It shows the Jalali (Solar Hijri), Gregorian and Hijri (lunar) dates together, with the holidays of Iran, of Spain (with Catalonia and Barcelona), or of both. The holidays, their short descriptions and images, and the daily photos come from a public GitHub repository, [1995parham/taghvim-data](https://github.com/1995parham/taghvim-data), so anyone can correct a holiday or add a photo with a pull request.
 
 ## ✨ Features
 
-- 🗓️ **Three calendars at once**: a clock with the system time zone, today's Jalali, Gregorian and Hijri date, the events of today, the number of days to the next holiday, and the events of the next 60 days.
-- 📅 **A Jalali month view** where each day also shows its Gregorian day number. The week starts on Saturday, and Fridays and holidays show in red.
-- 🔎 **A details panel** with the full Jalali and Gregorian date, the number of days from today, and the events of the selected day. Each event has a title, a description of one or two lines, and an optional image.
+- 🗓️ **Three calendars at once**: a clock with the system time zone, today's date in the main calendar and in the other two, the events of today, the number of days to the next holiday, and the events of the next 60 days.
+- 🔀 **A main calendar of your choice**: Jalali, Gregorian or Hijri. The month view and today's date use it, and each day of the month view also shows its day number in the next calendar. By default, the main calendar is Jalali in Persian and Gregorian in English and Spanish.
+- 🇮🇷 🇪🇸 **The events of Iran, of Spain, or of both**: the Iranian set has the official holidays of Iran; the Spanish set has the national holidays of Spain, the holidays of Catalonia and the local holidays of Barcelona. By default, the Spanish interface shows the Spanish set, and Persian and English show the Iranian set. The Iranian week starts on Saturday with Friday in red; the Spanish week starts on Monday with Sunday in red. Holidays show in red too.
+- 🔎 **A details panel** with the full date in each calendar, the number of days from today, and the events of the selected day. Each event has a title, a description of one or two lines, and an optional image.
 - 🔁 **A date converter**: click ⇄ under the calendar, select Jalali, Gregorian or Hijri, and type a date such as 1405/09/16 (Persian digits also work). It shows the same day in the other two calendars, with the weekday, and "Go to this day" opens it in the month view.
 - 🏞️ **A different photo each day**, with its location and a short description written over it. The ‹ › buttons change the photo, and the choice stays for the rest of the day.
 - ⚡ **Offline first**: each build contains all the data and all the photos, so the page renders from the computer in less than 0.1 s and never waits for the network. After the first render, it checks GitHub (at most once in 10 minutes, with an 8-second time limit) and renders again if the data changed. A photo that was added after the build fades in when its download completes. The ⟳ button checks GitHub immediately.
 - 🔍 **A search box** (Google, DuckDuckGo, Bing, or hidden) and, if you turn it on, your most visited sites.
-- 🌐 **Persian (RTL) and English** user interfaces.
-- 🎨 **Display options**: a 24-hour or 12-hour clock, Persian or Latin digits, the Gregorian and the Hijri dates on or off, and the daily photo or a plain gradient. The settings page saves each change at once, and open new tabs show the change immediately.
+- 🌐 **Persian (RTL), English and Spanish** user interfaces.
+- 🎨 **Display options**: a 24-hour or 12-hour clock, Persian or Latin digits, the calendars beside the main calendar on or off, and the daily photo or a plain gradient. The settings page saves each change at once, and open new tabs show the change immediately.
 - 🪶 **No external libraries and no build step.** ESLint is the only development tool. The Jalali conversion is in `extension/lib/jalali.js`, and a test compares it with the ICU Persian calendar for each day from 1950 to 2100.
 
 ## 📦 Install
@@ -107,6 +108,8 @@ Install Xcode, run `./scripts/build.sh safari`, open the project in `dist/safari
 
 The holidays, the Hijri corrections and the photos are in a separate public repository, [1995parham/taghvim-data](https://github.com/1995parham/taghvim-data). Its [README](https://github.com/1995parham/taghvim-data#readme) describes the file format, and its [CONTRIBUTING.md](https://github.com/1995parham/taghvim-data/blob/main/CONTRIBUTING.md) tells you how to change the data. A push to its `main` branch makes a new [data release](#data-release) of the extension.
 
+Each event set has a folder: `iran/` and `spain/`. A folder has `recurring.json`, the events on the same day each year, and `years/<year>.json`, the events of one year. The year of `iran/years/` is a Jalali year, and the year of `spain/years/` is a Gregorian year. The photos, `hijri.json` and the event images are shared, at the root of the repository.
+
 The extension reads the files from `https://raw.githubusercontent.com/<owner>/<repo>/<branch>/`. To use a different repository, set the owner, the repository and the branch on the settings page, or change `DEFAULTS` in `extension/lib/settings.js`. A build can also set its own default; see [Use another data repository](#use-another-data-repository).
 
 `extension/data/` is a copy of the data repository, photos included, and it is committed to this repository. Thus a build without the data repository still works offline. `scripts/sync-data.sh` refreshes it from `data-repo/`, and `scripts/build.sh` runs it when `data-repo/` exists.
@@ -134,7 +137,7 @@ Taghvim collects no personal data. The [privacy policy](PRIVACY.md) says what st
 ```bash
 git clone git@github.com:1995parham/taghvim.git
 cd taghvim
-git clone git@github.com:1995parham/taghvim-data.git data-repo   # optional, for local data
+git clone git@github.com:1995parham/taghvim-data.git data-repo   # optional, for local data (a symlink to a clone also works)
 
 npm ci                             # ESLint, the only development tool
 npm run lint                       # ESLint
@@ -144,7 +147,7 @@ python3 -m http.server 8000        # then open the preview below
 
 The tools need Node.js 20.19 or later. CI uses the version in `.nvmrc` (Node.js 26 LTS).
 
-Open `http://localhost:8000/tests/preview.html?lang=fa&date=2026-03-21` to see the new tab page without a browser install. The preview reads the data from the local `data-repo/` folder. Add `&lang=en` for English, any `&date=` to see another day, and `&offline=1` to make the GitHub requests fail. Other parameters set a setting, for example `&clock=12&digits=latin&showHijri=false&showPhoto=false`. Open `http://localhost:8000/tests/options-preview.html?lang=en` to see the settings page.
+Open `http://localhost:8000/tests/preview.html?lang=fa&date=2026-03-21` to see the new tab page without a browser install. The preview reads the data from the local `data-repo/` folder. Add `&lang=en` for English, `&lang=es` for Spanish, any `&date=` to see another day, and `&offline=1` to make the GitHub requests fail. Other parameters set a setting, for example `&clock=12&digits=latin&calendar=hijri&events=both&showHijri=false&showPhoto=false`. Open `http://localhost:8000/tests/options-preview.html?lang=en` to see the settings page.
 
 ### Layout
 
@@ -152,8 +155,8 @@ Open `http://localhost:8000/tests/preview.html?lang=fa&date=2026-03-21` to see t
 extension/              the WebExtension (Manifest V3), the same code for all browsers
 ├── manifest.json
 ├── newtab/             the new tab page: calendar.js (the calendar card), converter.js (the date converter), countdown.js (the next holiday), newtab.js (clock, today, upcoming, photo)
-├── options/            the settings page (language, display options, search engine, most visited sites, data repository)
-├── lib/                jalali.js, hijri.js, backgrounds.js, data.js, i18n.js, search.js, settings.js
+├── options/            the settings page (language, main calendar, event set, display options, search engine, most visited sites, data repository)
+├── lib/                calendars.js (the three calendars), jalali.js, hijri.js, backgrounds.js, data.js, i18n.js, search.js, settings.js
 ├── icons/
 └── data/               the committed copy of the data repository, with the photos
 data-repo/              a local clone of taghvim-data (git-ignored)

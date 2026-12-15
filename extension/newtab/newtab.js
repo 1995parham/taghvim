@@ -1,16 +1,17 @@
 // Extra parts of the new tab page. calendar.js renders the calendar card.
-import { api, loadSettings } from '../lib/settings.js';
+import { api, loadSettings, mainCalendar, otherCalendars } from '../lib/settings.js';
 import { ENGINES, searchUrl } from '../lib/search.js';
-import { todayJalali, toGregorian, toJalali, weekdaySat, jKey } from '../lib/jalali.js';
-import { loadYearIndex, loadHijri, loadBackgroundList, syncFromGitHub, filesFor, imageUrl, bundledUrl, pick } from '../lib/data.js';
-import { toHijri } from '../lib/hijri.js';
+import { todayG, addDays, fromG, weekday, gKey } from '../lib/calendars.js';
+import { loadIndex, loadHijri, loadBackgroundList, syncFromGitHub, filesFor, imageUrl, bundledUrl, pick } from '../lib/data.js';
 import { BUILTIN, localBackground, photoAt, prefetchBackgrounds, dayNumber, loadChoice, saveChoice } from '../lib/backgrounds.js';
-import { num, t, setDigits, hijriLabel, relativeDays, JALALI_MONTHS, GREGORIAN_MONTHS, WEEKDAYS } from '../lib/i18n.js';
+import { num, t, setDigits, dateLabel, dayMonthLabel, relativeDays, weekdayName } from '../lib/i18n.js';
 import { renderCountdown } from './countdown.js';
 
 const $ = (id) => document.getElementById(id);
 const UPCOMING_DAYS = 60;
 const UPCOMING_MAX = 6;
+// The index covers a year: the countdown looks that far for the next holiday.
+const INDEX_DAYS = 366;
 
 function tickClock(s) {
   const { lang } = s;
@@ -39,25 +40,17 @@ function timeZoneLabel(now, lang) {
   return num([zone.replaceAll('_', ' '), utc].filter(Boolean).join(' · '), lang);
 }
 
-async function indexes(s, years) {
-  const out = new Map();
-  for (const y of years) {
-    try {
-      for (const [k, v] of await loadYearIndex(s, y)) out.set(k, v);
-    } catch {
-      // calendar.js shows the load error.
-    }
-  }
-  return out;
-}
-
-function renderHero(s, j, events, hijri) {
+function renderHero(s, g, events, hijri) {
   const { lang } = s;
-  const g = toGregorian(j.jy, j.jm, j.jd);
-  $('hero-weekday').textContent = WEEKDAYS[lang][weekdaySat(g.gy, g.gm, g.gd)];
-  $('hero-j').textContent = `${num(j.jd, lang)} ${JALALI_MONTHS[lang][j.jm - 1]} ${num(j.jy, lang)}`;
-  $('hero-g').textContent = `${num(g.gd, lang)} ${GREGORIAN_MONTHS[lang][g.gm - 1]} ${num(g.gy, lang)}`;
-  $('hero-h').textContent = hijriLabel(toHijri(g.gy, g.gm, g.gd, hijri), lang);
+  const main = mainCalendar(s);
+  $('hero-weekday').textContent = weekdayName(weekday(g), lang);
+  $('hero-main').textContent = dateLabel(main, fromG(main, g, hijri), lang);
+  const others = otherCalendars(s);
+  ['hero-2', 'hero-3'].forEach((id, i) => {
+    const cal = others[i];
+    $(id).hidden = !cal;
+    $(id).textContent = cal ? dateLabel(cal, fromG(cal, g, hijri), lang) : '';
+  });
   $('hero-events').replaceChildren(...events.map((ev) => {
     const chip = document.createElement('span');
     chip.className = ev.holiday ? 'chip holiday' : 'chip';
@@ -67,18 +60,18 @@ function renderHero(s, j, events, hijri) {
   }));
 }
 
-function renderUpcoming(s, j, index) {
+function renderUpcoming(s, today, index, hijri) {
   const { lang } = s;
-  $('upcoming-title').textContent = lang === 'fa' ? 'رویدادهای پیش رو' : 'Upcoming';
+  const main = mainCalendar(s);
+  const [second] = otherCalendars(s);
+  $('upcoming-title').textContent = t(lang, 'upcoming');
   const list = $('upcoming');
   list.replaceChildren();
 
-  const start = toGregorian(j.jy, j.jm, j.jd);
-  const base = Date.UTC(start.gy, start.gm - 1, start.gd);
   for (let i = 1; i <= UPCOMING_DAYS && list.children.length < UPCOMING_MAX; i += 1) {
-    const d = new Date(base + i * 86400000);
-    const dj = toJalali(d.getUTCFullYear(), d.getUTCMonth() + 1, d.getUTCDate());
-    for (const ev of index.get(jKey(dj.jy, dj.jm, dj.jd)) ?? []) {
+    const g = addDays(today, i);
+    const day = fromG(main, g, hijri);
+    for (const ev of index.get(gKey(g)) ?? []) {
       if (list.children.length >= UPCOMING_MAX) break;
       const li = document.createElement('li');
 
@@ -98,7 +91,7 @@ function renderUpcoming(s, j, index) {
       } else {
         thumb = document.createElement('div');
         thumb.className = 'ph';
-        thumb.textContent = num(dj.jd, lang);
+        thumb.textContent = num(day.d, lang);
       }
 
       const info = document.createElement('div');
@@ -108,9 +101,8 @@ function renderUpcoming(s, j, index) {
       name.textContent = pick(ev.title, lang);
       const when = document.createElement('div');
       when.className = 'when';
-      when.textContent = `${WEEKDAYS[lang][weekdaySat(d.getUTCFullYear(), d.getUTCMonth() + 1, d.getUTCDate())]} `
-        + `${num(dj.jd, lang)} ${JALALI_MONTHS[lang][dj.jm - 1]}`
-        + (s.showGregorian ? ` · ${num(d.getUTCDate(), lang)} ${GREGORIAN_MONTHS[lang][d.getUTCMonth()]}` : '');
+      when.textContent = `${weekdayName(weekday(g), lang)} ${dayMonthLabel(main, day, lang)}`
+        + (second ? ` · ${dayMonthLabel(second, fromG(second, g, hijri), lang)}` : '');
       info.append(name, when);
 
       const left = document.createElement('div');
@@ -125,7 +117,7 @@ function renderUpcoming(s, j, index) {
 
   if (!list.children.length) {
     const li = document.createElement('li');
-    li.textContent = lang === 'fa' ? 'رویدادی در ۶۰ روز آینده ثبت نشده است.' : 'No events in the next 60 days.';
+    li.textContent = t(lang, 'noUpcoming');
     list.append(li);
   }
 }
@@ -182,12 +174,17 @@ function showPhoto(s, entry, src) {
   box.append(img);
 }
 
-async function renderData(s, j) {
-  // The next 60 days can cross into the next Jalali year.
-  const [index, hijri] = await Promise.all([indexes(s, [j.jy, j.jy + 1]), loadHijri(s)]);
-  renderHero(s, j, index.get(jKey(j.jy, j.jm, j.jd)) ?? [], hijri);
-  renderUpcoming(s, j, index);
-  await renderCountdown(s, j, index);
+async function renderData(s, g) {
+  let index = new Map();
+  const hijri = await loadHijri(s);
+  try {
+    index = await loadIndex(s, g, addDays(g, INDEX_DAYS));
+  } catch {
+    // calendar.js shows the load error.
+  }
+  renderHero(s, g, index.get(gKey(g)) ?? [], hijri);
+  renderUpcoming(s, g, index, hijri);
+  await renderCountdown(s, g, index);
 }
 
 function renderSearch(s) {
@@ -276,7 +273,7 @@ function setupPhotoButtons(s, getList, day, photo) {
 async function main() {
   const s = await loadSettings();
   setDigits(s.digits);
-  document.title = s.lang === 'fa' ? 'زبانه جدید' : 'New Tab';
+  document.title = t(s.lang, 'newTab');
   tickClock(s);
   setInterval(() => tickClock(s), 1000);
   // Show a change of the settings at once (for example from the settings page in another tab).
@@ -284,7 +281,7 @@ async function main() {
     if (area === 'sync') location.reload();
   });
 
-  const j = todayJalali();
+  const today = todayG();
   const day = dayNumber();
 
   // 1. Render at once from the computer. Nothing here waits for the network.
@@ -298,13 +295,13 @@ async function main() {
     setupPhotoButtons(s, () => list, day, photo);
   }
   renderSearch(s);
-  await renderData(s, j);
+  await renderData(s, today);
   renderTopSites(s);
   document.documentElement.dataset.renderedMs = String(Math.round(performance.now()));
 
   // 2. Then check GitHub, and render again only if the data changed.
-  if (await syncFromGitHub(s, filesFor([j.jy, j.jy + 1]))) {
-    await renderData(s, j);
+  if (await syncFromGitHub(s, filesFor(s, today, addDays(today, INDEX_DAYS)))) {
+    await renderData(s, today);
     window.dispatchEvent(new CustomEvent('taghvim:data-changed'));
     if (s.showPhoto) list = await loadBackgroundList(s);
   }
@@ -313,8 +310,8 @@ async function main() {
   // 3. Fade in the photo of today if it was not on the computer (unless the user chose one),
   //    then save the photos of the next days.
   if (!first.isToday && !photo.chosen) {
-    const today = await photoAt(s, list, day + photo.offset);
-    if (today && !photo.chosen) showPhoto(s, today.entry, today.src);
+    const todays = await photoAt(s, list, day + photo.offset);
+    if (todays && !photo.chosen) showPhoto(s, todays.entry, todays.src);
   }
   await prefetchBackgrounds(s, list, day + photo.offset);
 }

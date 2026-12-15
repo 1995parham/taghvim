@@ -1,100 +1,112 @@
-import { api, loadSettings } from '../lib/settings.js';
-import { todayJalali, toGregorian, jalaliMonthLength, weekdaySat, daysBetween, jKey } from '../lib/jalali.js';
-import { loadYearIndex, loadHijri, syncFromGitHub, filesFor, imageUrl, bundledUrl, repoUrl, pick } from '../lib/data.js';
-import { toHijri } from '../lib/hijri.js';
+import { api, loadSettings, mainCalendar, otherCalendars, weekOf } from '../lib/settings.js';
+import { todayG, addDays, fromG, toG, monthLength, shiftMonth, dayDiff, weekday, gKey } from '../lib/calendars.js';
+import { loadIndex, loadHijri, syncFromGitHub, filesFor, eventFiles, imageUrl, bundledUrl, repoUrl, pick } from '../lib/data.js';
 import { setupConverter } from './converter.js';
-import { t, num, setDigits, hijriLabel, gregorianLabel, relativeDays, JALALI_MONTHS, GREGORIAN_MONTHS, HIJRI_MONTHS, WEEKDAYS, WEEKDAYS_SHORT } from '../lib/i18n.js';
+import { t, num, setDigits, isRtl, capitalize, dateLabel, monthLabel, monthRangeLabel, relativeDays, weekdayName } from '../lib/i18n.js';
 
 const $ = (id) => document.getElementById(id);
 
+// newtab.js checks GitHub for the files of the next year; the month view checks other months itself.
+const NEAR_DAYS = 366;
+
 const state = {
   settings: null,
-  today: todayJalali(),
-  view: null, // { jy, jm }
-  selected: null, // { jy, jm, jd }
+  main: 'jalali', // the main calendar
+  others: [], // the calendars shown beside it
+  week: null, // { first, rest } from weekOf()
+  today: todayG(),
+  view: null, // { y, m } in the main calendar
+  selected: null, // a Gregorian day
   index: new Map(),
   hijri: null, // hijri.json from the repo, or null
-  indexYear: null,
+  indexMonth: null,
   error: null,
   token: 0,
 };
 
-async function ensureIndex(jy, force = false) {
-  if (!force && state.indexYear === jy) return;
+/** The first and the last day of the month in view, as Gregorian days. */
+function monthDays() {
+  const { y, m } = state.view;
+  const first = toG(state.main, y, m, 1, state.hijri);
+  return { first, last: addDays(first, monthLength(state.main, y, m, state.hijri) - 1) };
+}
+
+async function ensureIndex(force = false) {
+  const key = `${state.view.y}-${state.view.m}`;
+  if (!force && state.indexMonth === key) return;
+  const { first, last } = monthDays();
   try {
-    state.index = await loadYearIndex(state.settings, jy);
+    state.index = await loadIndex(state.settings, first, last);
     state.error = null;
   } catch (err) {
     state.index = new Map();
     state.error = err.message;
   }
-  state.indexYear = jy;
+  state.indexMonth = key;
 
-  // A year far from today (the user moved the calendar): check GitHub for it in the background.
-  if (jy !== state.today.jy && jy !== state.today.jy + 1) {
-    syncFromGitHub(state.settings, [`years/${jy}.json`]).then((changed) => {
-      if (changed && state.view.jy === jy) render(true);
+  // A month far from today (the user moved the calendar): check GitHub for its files in the background.
+  const near = new Set(eventFiles(state.settings, state.today, addDays(state.today, NEAR_DAYS)));
+  const far = eventFiles(state.settings, first, last).filter((f) => !near.has(f));
+  if (far.length) {
+    syncFromGitHub(state.settings, far).then((changed) => {
+      if (changed && state.indexMonth === key) render(true);
     });
   }
 }
 
 function renderHeader() {
   const { lang } = state.settings;
-  const { jy, jm } = state.view;
-  $('month-j').textContent = `${JALALI_MONTHS[lang][jm - 1]} ${num(jy, lang)}`;
-
-  const first = toGregorian(jy, jm, 1);
-  const last = toGregorian(jy, jm, jalaliMonthLength(jy, jm));
-  const m1 = GREGORIAN_MONTHS[lang][first.gm - 1];
-  const m2 = GREGORIAN_MONTHS[lang][last.gm - 1];
-  $('month-g').textContent = first.gy === last.gy
-    ? `${m1} – ${m2} ${num(last.gy, lang)}`
-    : `${m1} ${num(first.gy, lang)} – ${m2} ${num(last.gy, lang)}`;
-
-  const h1 = toHijri(first.gy, first.gm, first.gd, state.hijri);
-  const h2 = toHijri(last.gy, last.gm, last.gd, state.hijri);
-  const hm1 = HIJRI_MONTHS[lang][h1.hm - 1];
-  const hm2 = HIJRI_MONTHS[lang][h2.hm - 1];
-  $('month-h').textContent = h1.hy === h2.hy
-    ? `${hm1} – ${hm2} ${num(h2.hy, lang)}`
-    : `${hm1} ${num(h1.hy, lang)} – ${hm2} ${num(h2.hy, lang)}`;
+  const { y, m } = state.view;
+  $('month-main').textContent = capitalize(monthLabel(state.main, y, m, lang));
+  const { first, last } = monthDays();
+  ['month-2', 'month-3'].forEach((id, i) => {
+    const cal = state.others[i];
+    $(id).hidden = !cal;
+    $(id).textContent = cal ? monthRangeLabel(cal, fromG(cal, first, state.hijri), fromG(cal, last, state.hijri), lang) : '';
+  });
 }
 
 function renderGrid() {
   const { lang } = state.settings;
-  const { jy, jm } = state.view;
+  const [second] = state.others;
   const days = $('days');
   days.replaceChildren();
 
-  const first = toGregorian(jy, jm, 1);
-  for (let i = 0; i < weekdaySat(first.gy, first.gm, first.gd); i += 1) {
+  const { first } = monthDays();
+  for (let i = 0; i < (weekday(first) - state.week.first + 7) % 7; i += 1) {
     days.append(document.createElement('div'));
   }
 
-  for (let jd = 1; jd <= jalaliMonthLength(jy, jm); jd += 1) {
-    const g = toGregorian(jy, jm, jd);
-    const events = state.index.get(jKey(jy, jm, jd)) ?? [];
+  const length = monthLength(state.main, state.view.y, state.view.m, state.hijri);
+  for (let d = 1; d <= length; d += 1) {
+    const g = addDays(first, d - 1);
+    const events = state.index.get(gKey(g)) ?? [];
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'day';
-    if (weekdaySat(g.gy, g.gm, g.gd) === 6) btn.classList.add('friday');
+    if (weekday(g) === state.week.rest) btn.classList.add('rest');
     if (events.some((e) => e.holiday)) btn.classList.add('holiday');
     if (events.length) btn.classList.add('has-event');
-    if (jy === state.today.jy && jm === state.today.jm && jd === state.today.jd) btn.classList.add('today');
-    const sel = state.selected;
-    if (sel && sel.jy === jy && sel.jm === jm && sel.jd === jd) btn.classList.add('selected');
+    if (dayDiff(state.today, g) === 0) btn.classList.add('today');
+    if (dayDiff(state.selected, g) === 0) btn.classList.add('selected');
 
-    const jSpan = document.createElement('span');
-    jSpan.className = 'j';
-    jSpan.textContent = num(jd, lang);
-    const gSpan = document.createElement('span');
-    gSpan.className = 'g';
-    gSpan.textContent = num(g.gd, lang);
-    btn.append(jSpan, gSpan);
+    const mainSpan = document.createElement('span');
+    mainSpan.className = 'main';
+    mainSpan.textContent = num(d, lang);
+    btn.append(mainSpan);
+    if (second) {
+      const subSpan = document.createElement('span');
+      subSpan.className = 'sub';
+      subSpan.textContent = num(fromG(second, g, state.hijri).d, lang);
+      btn.append(subSpan);
+    }
 
-    btn.title = [gregorianLabel(g, lang), ...events.map((e) => pick(e.title, lang))].join('\n');
+    btn.title = [
+      ...state.others.map((cal) => dateLabel(cal, fromG(cal, g, state.hijri), lang)),
+      ...events.map((e) => pick(e.title, lang)),
+    ].join('\n');
     btn.addEventListener('click', () => {
-      state.selected = { jy, jm, jd };
+      state.selected = g;
       renderGrid();
       renderDetails();
     });
@@ -104,22 +116,21 @@ function renderGrid() {
 
 function renderDetails() {
   const { lang } = state.settings;
-  const { jy, jm, jd } = state.selected;
-  const g = toGregorian(jy, jm, jd);
-  const wd = weekdaySat(g.gy, g.gm, g.gd);
+  const g = state.selected;
 
-  $('sel-j').textContent = `${WEEKDAYS[lang][wd]} ${num(jd, lang)} ${JALALI_MONTHS[lang][jm - 1]} ${num(jy, lang)}`;
-  $('sel-g').textContent = new Intl.DateTimeFormat(lang === 'fa' ? 'en-GB' : 'en-US', {
-    weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC',
-  }).format(new Date(Date.UTC(g.gy, g.gm - 1, g.gd)));
-  $('sel-h').textContent = hijriLabel(toHijri(g.gy, g.gm, g.gd, state.hijri), lang);
-  const diff = daysBetween(state.today, state.selected);
+  $('sel-main').textContent = `${weekdayName(weekday(g), lang)} ${dateLabel(state.main, fromG(state.main, g, state.hijri), lang)}`;
+  ['sel-2', 'sel-3'].forEach((id, i) => {
+    const cal = state.others[i];
+    $(id).hidden = !cal;
+    $(id).textContent = cal ? dateLabel(cal, fromG(cal, g, state.hijri), lang) : '';
+  });
+  const diff = dayDiff(state.today, g);
   $('sel-rel').hidden = diff === 0;
   $('sel-rel').textContent = diff === 0 ? '' : relativeDays(diff, lang);
 
   const box = $('events');
   box.replaceChildren();
-  const events = state.index.get(jKey(jy, jm, jd)) ?? [];
+  const events = state.index.get(gKey(g)) ?? [];
   if (!events.length) {
     const p = document.createElement('p');
     p.className = 'empty';
@@ -165,7 +176,7 @@ function renderError() {
 
 async function render(force = false) {
   const token = ++state.token;
-  await ensureIndex(state.view.jy, force);
+  await ensureIndex(force);
   if (token !== state.token) return; // a newer render started
   renderHeader();
   renderGrid();
@@ -173,34 +184,28 @@ async function render(force = false) {
   renderError();
 }
 
-function shiftMonth(delta) {
-  let { jy, jm } = state.view;
-  jm += delta;
-  if (jm < 1) { jm = 12; jy -= 1; }
-  if (jm > 12) { jm = 1; jy += 1; }
-  state.view = { jy, jm };
-  state.selected = { jy, jm, jd: 1 };
+function moveMonth(delta) {
+  state.view = shiftMonth(state.view, delta);
+  state.selected = toG(state.main, state.view.y, state.view.m, 1, state.hijri);
   render();
 }
 
-/** Shows the Jalali day j in the month view and selects it. */
-function showDay(j) {
-  state.view = { jy: j.jy, jm: j.jm };
-  state.selected = { jy: j.jy, jm: j.jm, jd: j.jd };
+/** Shows the Gregorian day g in the month view and selects it. */
+function showDay(g) {
+  const { y, m } = fromG(state.main, g, state.hijri);
+  state.view = { y, m };
+  state.selected = g;
   render();
 }
 
 function applyLanguage() {
-  const { lang, showGregorian, showHijri } = state.settings;
+  const { lang } = state.settings;
   const root = document.documentElement;
   root.lang = lang;
-  root.dir = lang === 'fa' ? 'rtl' : 'ltr';
-  // The display options: newtab.css hides the dates of a calendar that is turned off.
-  root.classList.toggle('hide-gregorian', !showGregorian);
-  root.classList.toggle('hide-hijri', !showHijri);
-  $('weekdays').replaceChildren(...WEEKDAYS_SHORT[lang].map((d) => {
+  root.dir = isRtl(lang) ? 'rtl' : 'ltr';
+  $('weekdays').replaceChildren(...Array.from({ length: 7 }, (_, i) => {
     const el = document.createElement('div');
-    el.textContent = d;
+    el.textContent = weekdayName((state.week.first + i) % 7, lang, true);
     return el;
   }));
   $('today').textContent = t(lang, 'today');
@@ -217,26 +222,35 @@ function applyLanguage() {
 async function main() {
   state.settings = await loadSettings();
   setDigits(state.settings.digits);
+  state.main = mainCalendar(state.settings);
+  state.others = otherCalendars(state.settings);
+  state.week = weekOf(state.settings);
   state.hijri = await loadHijri(state.settings);
-  state.view = { jy: state.today.jy, jm: state.today.jm };
-  state.selected = { ...state.today };
+  const { y, m } = fromG(state.main, state.today, state.hijri);
+  state.view = { y, m };
+  state.selected = state.today;
   applyLanguage();
 
   // In RTL the "previous" button sits on the right, so its arrow points right.
-  $('prev').addEventListener('click', () => shiftMonth(-1));
-  $('next').addEventListener('click', () => shiftMonth(1));
+  $('prev').addEventListener('click', () => moveMonth(-1));
+  $('next').addEventListener('click', () => moveMonth(1));
   $('today').addEventListener('click', () => showDay(state.today));
   setupConverter({
     lang: state.settings.lang,
+    main: state.main,
     getHijri: () => state.hijri,
-    getToday: () => state.today,
+    today: state.today,
     onGo: showDay,
   });
   $('refresh').addEventListener('click', async () => {
     const btn = $('refresh');
     btn.disabled = true;
-    const years = new Set([state.today.jy, state.today.jy + 1, state.view.jy]);
-    await syncFromGitHub(state.settings, filesFor([...years]), { force: true });
+    const { first, last } = monthDays();
+    const files = new Set([
+      ...filesFor(state.settings, state.today, addDays(state.today, NEAR_DAYS)),
+      ...eventFiles(state.settings, first, last),
+    ]);
+    await syncFromGitHub(state.settings, [...files], { force: true });
     location.reload(); // newtab.js renders its parts again too
   });
   $('settings').addEventListener('click', () => api.runtime.openOptionsPage());

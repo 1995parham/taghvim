@@ -64,13 +64,13 @@ button.icon { font-size: 18px; line-height: 1; width: 32px; height: 32px; paddin
   padding: 0;
   border: 1px solid transparent;
 }
-.day .j { font-size: 15px; font-weight: 600; }
-.day .g { font-size: 10px; color: var(--muted); }
-.day.friday .j, .day.holiday .j { color: var(--holiday); }
+.day .main { font-size: 15px; font-weight: 600; }
+.day .sub { font-size: 10px; color: var(--muted); }
+.day.rest .main, .day.holiday .main { color: var(--holiday); }
 .day.holiday { background: var(--holiday-bg); }
 .day.today { border-color: var(--accent); }
 .day.selected { background: var(--accent); }
-.day.selected .j, .day.selected .g { color: var(--bg); }
+.day.selected .main, .day.selected .sub { color: var(--bg); }
 .day.has-event::after {
   content: "";
   position: absolute;

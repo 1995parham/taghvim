@@ -32,18 +32,13 @@
   };
   // Synchronous fetch, so the page renders before the load event (headless screenshots).
   const syncGet = (u) => { const x = new XMLHttpRequest(); x.open('GET', u, false); x.send(); return x; };
-  const files = {};
-  for (const f of ['recurring.json', 'hijri.json', 'backgrounds.json', 'years/1404.json', 'years/1405.json', 'years/1406.json']) {
-    const x = syncGet('/data-repo/' + f);
-    files['/data-repo/' + f] = x;
-  }
   const realFetch = window.fetch.bind(window);
   window.fetch = async (u, o) => {
     const local = toLocal(u);
     if (local.startsWith('/extension/')) return realFetch(local, o); // the copy inside the extension
     if (local.endsWith('.json')) {
       if (q.get('offline')) throw new TypeError('NetworkError (simulated offline)');
-      const x = files[local] ?? { status: 404 };
+      const x = syncGet(local);
       return { ok: x.status === 200, status: x.status, json: async () => JSON.parse(x.responseText) };
     }
     if (q.get('offline')) throw new TypeError('NetworkError (simulated offline)');

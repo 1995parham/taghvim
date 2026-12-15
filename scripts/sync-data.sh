@@ -11,9 +11,14 @@ cd "$(dirname "$0")/.."
 src=data-repo
 dst=extension/data
 rm -rf "$dst"
-mkdir -p "$dst/years"
-cp "$src/recurring.json" "$src/hijri.json" "$src/backgrounds.json" "$dst/"
-cp "$src"/years/*.json "$dst/years/"
+mkdir -p "$dst"
+cp "$src/hijri.json" "$src/backgrounds.json" "$dst/"
+# The event sets: <set>/recurring.json and <set>/years/<year>.json.
+for set in iran spain; do
+  mkdir -p "$dst/$set/years"
+  cp "$src/$set/recurring.json" "$dst/$set/"
+  cp "$src/$set"/years/*.json "$dst/$set/years/"
+done
 cp -R "$src/images" "$dst/images"
 cp -R "$src/backgrounds" "$dst/backgrounds"
 remote=$(git -C "$src" remote get-url origin 2>/dev/null || true)

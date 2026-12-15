@@ -5,17 +5,16 @@
       "id": "badalona-pont-del-petroli-sunset",
       "image": "backgrounds/badalona-pont-del-petroli-sunset.webp",
       "position": "center 40%",
-      "place": {
-        "fa": "پونت دل پترولی (اسکله نفت)",
-        "en": "Pont del Petroli"
-      },
+      "place": { "fa": "پونت دل پترولی (اسکله نفت)", "en": "Pont del Petroli", "es": "Pont del Petroli" },
       "region": {
         "fa": "بادالونا، کاتالونیا، اسپانیا",
-        "en": "Badalona, Catalonia, Spain"
+        "en": "Badalona, Catalonia, Spain",
+        "es": "Badalona, Cataluña, España"
       },
       "description": {
         "fa": "غروب ساحل استاسیون بادالونا؛ اسکله‌ی قدیمی بارگیری نفت امروز گذرگاهی برای قدم زدن روی دریاست.",
-        "en": "Sunset at Platja de l'Estació. The old oil-loading pier is now a walkway over the sea."
+        "en": "Sunset at Platja de l'Estació. The old oil-loading pier is now a walkway over the sea.",
+        "es": "Atardecer en la playa de l'Estació. El antiguo muelle de carga de petróleo es hoy un paseo sobre el mar."
       },
       "credit": "Photo: Enric · CC BY-SA 4.0",
       "source": "https://commons.wikimedia.org/wiki/File:01_Platja_de_l%27Estaci%C3%B3_al_capvespre_(Badalona),_al_fons_el_pont_del_Petroli.jpg"
@@ -24,17 +23,16 @@
       "id": "barcelona-sagrada-familia",
       "image": "backgrounds/barcelona-sagrada-familia.webp",
       "position": "center 25%",
-      "place": {
-        "fa": "ساگرادا فامیلیا",
-        "en": "Sagrada Família"
-      },
+      "place": { "fa": "ساگرادا فامیلیا", "en": "Sagrada Família", "es": "Sagrada Familia" },
       "region": {
         "fa": "بارسلونا، کاتالونیا، اسپانیا",
-        "en": "Barcelona, Catalonia, Spain"
+        "en": "Barcelona, Catalonia, Spain",
+        "es": "Barcelona, Cataluña, España"
       },
       "description": {
         "fa": "برج‌های ساگرادا فامیلیا، اثر گائودی، که بیش از یک قرن پس از آغاز ساخت هنوز کامل نشده است.",
-        "en": "The towers of Gaudí's Sagrada Família, still unfinished more than a century after work began."
+        "en": "The towers of Gaudí's Sagrada Família, still unfinished more than a century after work began.",
+        "es": "Las torres de la Sagrada Familia de Gaudí, aún sin terminar más de un siglo después del inicio de las obras."
       },
       "credit": "Photo: kallerna · CC BY-SA 4.0",
       "source": "https://commons.wikimedia.org/wiki/File:Sagrada_Familia_Barcelona_2.jpg"
@@ -45,15 +43,18 @@
       "position": "center 45%",
       "place": {
         "fa": "ویلا ویا، شهر قدیم توسا",
-        "en": "Vila Vella, the old town of Tossa"
+        "en": "Vila Vella, the old town of Tossa",
+        "es": "Vila Vella, el casco antiguo de Tossa"
       },
       "region": {
         "fa": "توسا د مار، کاتالونیا، اسپانیا",
-        "en": "Tossa de Mar, Catalonia, Spain"
+        "en": "Tossa de Mar, Catalonia, Spain",
+        "es": "Tossa de Mar, Cataluña, España"
       },
       "description": {
         "fa": "ساحل پلاتجا گران و خلیج توسا د مار، از فراز دیوارهای قرون وسطایی ویلا ویا.",
-        "en": "Platja Gran and the bay of Tossa de Mar, seen from the medieval walls of the Vila Vella."
+        "en": "Platja Gran and the bay of Tossa de Mar, seen from the medieval walls of the Vila Vella.",
+        "es": "La Platja Gran y la bahía de Tossa de Mar, vistas desde las murallas medievales de la Vila Vella."
       },
       "credit": "Photo: Txllxt TxllxT · CC BY-SA 4.0",
       "source": "https://commons.wikimedia.org/wiki/File:Costa_Brava_-_Tossa_de_Mar_-_La_Vila_Vella_-_Old_Town_Fortifications_-_View_NNE_on_Platja_Gran_%26_Mediterranean_Sea_Coast.jpg"
@@ -62,17 +63,16 @@
       "id": "badalona-seafront",
       "image": "backgrounds/badalona-seafront.webp",
       "position": "center 40%",
-      "place": {
-        "fa": "ساحل بادالونا",
-        "en": "Badalona seafront"
-      },
+      "place": { "fa": "ساحل بادالونا", "en": "Badalona seafront", "es": "Paseo marítimo de Badalona" },
       "region": {
         "fa": "بادالونا، کاتالونیا، اسپانیا",
-        "en": "Badalona, Catalonia, Spain"
+        "en": "Badalona, Catalonia, Spain",
+        "es": "Badalona, Cataluña, España"
       },
       "description": {
         "fa": "ساحل شنی و پهن بادالونا و گردشگاه ساحلی پر از نخل در یک روز آفتابی.",
-        "en": "The wide sandy beach of Badalona and its palm-lined seafront on a sunny day."
+        "en": "The wide sandy beach of Badalona and its palm-lined seafront on a sunny day.",
+        "es": "La amplia playa de arena de Badalona y su paseo marítimo con palmeras en un día de sol."
       },
       "credit": "Photo: Joan Garcia · CC BY-SA 4.0",
       "source": "https://commons.wikimedia.org/wiki/File:Litoral_Badalona-2.jpg"
@@ -81,17 +81,16 @@
       "id": "cadaques-waterfront",
       "image": "backgrounds/cadaques-waterfront.webp",
       "position": "center 40%",
-      "place": {
-        "fa": "کرانه‌ی کاداکس",
-        "en": "Cadaqués waterfront"
-      },
+      "place": { "fa": "کرانه‌ی کاداکس", "en": "Cadaqués waterfront", "es": "Frente marítimo de Cadaqués" },
       "region": {
         "fa": "کاداکس، کاتالونیا، اسپانیا",
-        "en": "Cadaqués, Catalonia, Spain"
+        "en": "Cadaqués, Catalonia, Spain",
+        "es": "Cadaqués, Cataluña, España"
       },
       "description": {
         "fa": "خانه‌های سفید کرانه‌ی کاداکس، دهکده‌ای ماهیگیری در دماغه‌ی کاپ د کروس.",
-        "en": "Whitewashed houses on the waterfront of Cadaqués, a fishing village on Cap de Creus."
+        "en": "Whitewashed houses on the waterfront of Cadaqués, a fishing village on Cap de Creus.",
+        "es": "Casas encaladas frente al mar en Cadaqués, un pueblo de pescadores del Cap de Creus."
       },
       "credit": "Photo: Berthold Werner · CC BY-SA 4.0",
       "source": "https://commons.wikimedia.org/wiki/File:Cadaqu%C3%A9s_BW_2019-10-08_11-08-02.jpg"
@@ -100,17 +99,16 @@
       "id": "barcelona-park-guell",
       "image": "backgrounds/barcelona-park-guell.webp",
       "position": "center 60%",
-      "place": {
-        "fa": "پارک گوئل",
-        "en": "Park Güell"
-      },
+      "place": { "fa": "پارک گوئل", "en": "Park Güell", "es": "Park Güell" },
       "region": {
         "fa": "بارسلونا، کاتالونیا، اسپانیا",
-        "en": "Barcelona, Catalonia, Spain"
+        "en": "Barcelona, Catalonia, Spain",
+        "es": "Barcelona, Cataluña, España"
       },
       "description": {
         "fa": "تراس اصلی پارک گوئل، اثر گائودی، با منظره‌ی شهر بارسلونا و دریا در دوردست.",
-        "en": "The main terrace of Gaudí's Park Güell, with the city of Barcelona and the sea beyond."
+        "en": "The main terrace of Gaudí's Park Güell, with the city of Barcelona and the sea beyond.",
+        "es": "La gran plaza del Park Güell de Gaudí, con la ciudad de Barcelona y el mar al fondo."
       },
       "credit": "Photo: Isiwal · CC BY-SA 3.0",
       "source": "https://commons.wikimedia.org/wiki/File:Barcelona_parc_G%C3%BCell_la_placa_2013_04.jpg"
@@ -121,15 +119,18 @@
       "position": "center 35%",
       "place": {
         "fa": "جشن یکسالگی پرهام و الهه",
-        "en": "Parham & Elaheh's first anniversary"
+        "en": "Parham & Elaheh's first anniversary",
+        "es": "Primer aniversario de Parham y Elaheh"
       },
       "region": {
         "fa": "مهرآباد، رودهن، استان تهران، ایران",
-        "en": "Mehrabad, Roudehen, Tehran Province, Iran"
+        "en": "Mehrabad, Roudehen, Tehran Province, Iran",
+        "es": "Mehrabad, Rudehén, provincia de Teherán, Irán"
       },
       "description": {
         "fa": "الهه در جشن یکسالگی ازدواجمان، پنجشنبه ۲۲ خرداد ۱۴۰۴، در فولکس قورباغه‌ای صورتی که با گل آراسته شده بود.",
-        "en": "Elaheh at our first wedding anniversary party on Thursday, 12 June 2025, in a pink VW Beetle decorated with flowers."
+        "en": "Elaheh at our first wedding anniversary party on Thursday, 12 June 2025, in a pink VW Beetle decorated with flowers.",
+        "es": "Elaheh en la fiesta de nuestro primer aniversario de boda, el jueves 12 de junio de 2025, en un Escarabajo rosa con flores."
       },
       "credit": "Photo: Parham & Elaheh's collection · Unlicense",
       "source": "https://github.com/parham-alvani/browser-wallpapers/blob/main/chrome/elahe.jpg"
@@ -140,15 +141,18 @@
       "position": "center 55%",
       "place": {
         "fa": "ساحل اصلی یورت د مار",
-        "en": "Lloret de Mar main beach"
+        "en": "Lloret de Mar main beach",
+        "es": "Playa principal de Lloret de Mar"
       },
       "region": {
         "fa": "یورت د مار، کاتالونیا، اسپانیا",
-        "en": "Lloret de Mar, Catalonia, Spain"
+        "en": "Lloret de Mar, Catalonia, Spain",
+        "es": "Lloret de Mar, Cataluña, España"
       },
       "description": {
         "fa": "ساحل اصلی یورت د مار، از پشت صخره‌های گرانیتی خلیج.",
-        "en": "The main beach of Lloret de Mar, seen across the granite rocks of the bay."
+        "en": "The main beach of Lloret de Mar, seen across the granite rocks of the bay.",
+        "es": "La playa principal de Lloret de Mar, vista desde las rocas de granito de la bahía."
       },
       "credit": "Photo: Victor Gleim · CC BY-SA 4.0",
       "source": "https://commons.wikimedia.org/wiki/File:Lloret_de_Mar_-_Panorama_of_main_beach.jpg"
@@ -157,17 +161,16 @@
       "id": "sagaro-cami-de-ronda",
       "image": "backgrounds/sagaro-cami-de-ronda.webp",
       "position": "center",
-      "place": {
-        "fa": "کامی د روندا",
-        "en": "Camí de Ronda"
-      },
+      "place": { "fa": "کامی د روندا", "en": "Camí de Ronda", "es": "Camí de Ronda" },
       "region": {
         "fa": "ساگارو، کاتالونیا، اسپانیا",
-        "en": "S'Agaró, Catalonia, Spain"
+        "en": "S'Agaró, Catalonia, Spain",
+        "es": "S'Agaró, Cataluña, España"
       },
       "description": {
         "fa": "مسیر ساحلی کامی د روندا در ساگارو، میان کاج‌ها و صخره‌ها بر فراز دریا.",
-        "en": "The Camí de Ronda coastal path winds between pines and rocks above the sea at S'Agaró."
+        "en": "The Camí de Ronda coastal path winds between pines and rocks above the sea at S'Agaró.",
+        "es": "El Camí de Ronda serpentea entre pinos y rocas sobre el mar en S'Agaró."
       },
       "credit": "Photo: Jlmartir · CC BY-SA 4.0",
       "source": "https://commons.wikimedia.org/wiki/File:Camino_de_ronda_s%27Agar%C3%B3.JPG"
@@ -176,17 +179,16 @@
       "id": "badalona-pont-del-petroli-clouds",
       "image": "backgrounds/badalona-pont-del-petroli-clouds.webp",
       "position": "center 45%",
-      "place": {
-        "fa": "پونت دل پترولی (اسکله نفت)",
-        "en": "Pont del Petroli"
-      },
+      "place": { "fa": "پونت دل پترولی (اسکله نفت)", "en": "Pont del Petroli", "es": "Pont del Petroli" },
       "region": {
         "fa": "بادالونا، کاتالونیا، اسپانیا",
-        "en": "Badalona, Catalonia, Spain"
+        "en": "Badalona, Catalonia, Spain",
+        "es": "Badalona, Cataluña, España"
       },
       "description": {
         "fa": "خورشید از پشت ابرها بر اسکله‌ی پونت دل پترولی و موج‌های دریای مدیترانه می‌تابد.",
-        "en": "The sun breaks through the clouds over the Pont del Petroli and the waves of the Mediterranean."
+        "en": "The sun breaks through the clouds over the Pont del Petroli and the waves of the Mediterranean.",
+        "es": "El sol asoma entre las nubes sobre el Pont del Petroli y las olas del Mediterráneo."
       },
       "credit": "Photo: Carquinyol · CC BY-SA 2.0",
       "source": "https://commons.wikimedia.org/wiki/File:N%C3%BAvols,_mar_i_pont_(32212714692).jpg"
@@ -195,17 +197,16 @@
       "id": "calella-de-palafrugell",
       "image": "backgrounds/calella-de-palafrugell.webp",
       "position": "center 45%",
-      "place": {
-        "fa": "کالیا د پالافروژل",
-        "en": "Calella de Palafrugell"
-      },
+      "place": { "fa": "کالیا د پالافروژل", "en": "Calella de Palafrugell", "es": "Calella de Palafrugell" },
       "region": {
         "fa": "پالافروژل، کاتالونیا، اسپانیا",
-        "en": "Palafrugell, Catalonia, Spain"
+        "en": "Palafrugell, Catalonia, Spain",
+        "es": "Palafrugell, Cataluña, España"
       },
       "description": {
         "fa": "خانه‌های سفید دهکده‌ی ماهیگیری کالیا د پالافروژل بر کرانه‌ی خلیجی صخره‌ای.",
-        "en": "The white houses of the fishing village of Calella de Palafrugell above a rocky bay."
+        "en": "The white houses of the fishing village of Calella de Palafrugell above a rocky bay.",
+        "es": "Las casas blancas del pueblo de pescadores de Calella de Palafrugell sobre una cala rocosa."
       },
       "credit": "Photo: Jorge Franganillo · CC BY 2.0",
       "source": "https://commons.wikimedia.org/wiki/File:Calella_de_Palafrugell_-_53619347398.jpg"
@@ -214,17 +215,16 @@
       "id": "barcelona-barceloneta",
       "image": "backgrounds/barcelona-barceloneta.webp",
       "position": "center 60%",
-      "place": {
-        "fa": "ساحل بارسلونتا",
-        "en": "Barceloneta Beach"
-      },
+      "place": { "fa": "ساحل بارسلونتا", "en": "Barceloneta Beach", "es": "Playa de la Barceloneta" },
       "region": {
         "fa": "بارسلونا، کاتالونیا، اسپانیا",
-        "en": "Barcelona, Catalonia, Spain"
+        "en": "Barcelona, Catalonia, Spain",
+        "es": "Barcelona, Cataluña, España"
       },
       "description": {
         "fa": "صبحی مه‌آلود در گردشگاه ساحل بارسلونتا، با هتل W در دوردست.",
-        "en": "A misty morning on the promenade of Barceloneta Beach, with the W Hotel in the distance."
+        "en": "A misty morning on the promenade of Barceloneta Beach, with the W Hotel in the distance.",
+        "es": "Una mañana de bruma en el paseo de la playa de la Barceloneta, con el Hotel W al fondo."
       },
       "credit": "Photo: DimiTalen · CC0",
       "source": "https://commons.wikimedia.org/wiki/File:Promenade_and_beach,_Platja_de_la_Barceloneta,_Barcelona,_2015.jpg"
@@ -233,17 +233,12 @@
       "id": "begur-aiguablava",
       "image": "backgrounds/begur-aiguablava.webp",
       "position": "center 55%",
-      "place": {
-        "fa": "خلیجک آیگوابلاوا",
-        "en": "Cala d'Aiguablava"
-      },
-      "region": {
-        "fa": "بگور، کاتالونیا، اسپانیا",
-        "en": "Begur, Catalonia, Spain"
-      },
+      "place": { "fa": "خلیجک آیگوابلاوا", "en": "Cala d'Aiguablava", "es": "Cala d'Aiguablava" },
+      "region": { "fa": "بگور، کاتالونیا، اسپانیا", "en": "Begur, Catalonia, Spain", "es": "Begur, Cataluña, España" },
       "description": {
         "fa": "آب فیروزه‌ای و زلال خلیجک آیگوابلاوا در میان صخره‌های پوشیده از کاج.",
-        "en": "The clear turquoise water of the Aiguablava cove, framed by pine-covered cliffs."
+        "en": "The clear turquoise water of the Aiguablava cove, framed by pine-covered cliffs.",
+        "es": "El agua turquesa y transparente de la cala d'Aiguablava, entre acantilados cubiertos de pinos."
       },
       "credit": "Photo: Miquel Àngel Patiño · CC BY-SA 4.0",
       "source": "https://commons.wikimedia.org/wiki/File:Cala_d%27Aiguablava,_Begur.jpg"
@@ -252,17 +247,16 @@
       "id": "barcelona-arc-de-triomf",
       "image": "backgrounds/barcelona-arc-de-triomf.webp",
       "position": "center 40%",
-      "place": {
-        "fa": "طاق پیروزی",
-        "en": "Arc de Triomf"
-      },
+      "place": { "fa": "طاق پیروزی", "en": "Arc de Triomf", "es": "Arc de Triomf" },
       "region": {
         "fa": "بارسلونا، کاتالونیا، اسپانیا",
-        "en": "Barcelona, Catalonia, Spain"
+        "en": "Barcelona, Catalonia, Spain",
+        "es": "Barcelona, Cataluña, España"
       },
       "description": {
         "fa": "دروازه‌ی آجری سرخی که در سال ۱۸۸۸ ورودی نمایشگاه جهانی بارسلونا بود.",
-        "en": "The red-brick gate that was the entrance to the Universal Exhibition of 1888."
+        "en": "The red-brick gate that was the entrance to the Universal Exhibition of 1888.",
+        "es": "El arco de ladrillo rojo que fue la entrada de la Exposición Universal de 1888."
       },
       "credit": "Photo: C messier · CC BY-SA 4.0",
       "source": "https://commons.wikimedia.org/wiki/File:Arc_de_Triomf,_Barcelona_2716.jpg"
@@ -271,17 +265,16 @@
       "id": "barcelona-cathedral-sunrise",
       "image": "backgrounds/barcelona-cathedral-sunrise.webp",
       "position": "center 55%",
-      "place": {
-        "fa": "کلیسای جامع بارسلونا",
-        "en": "Barcelona Cathedral"
-      },
+      "place": { "fa": "کلیسای جامع بارسلونا", "en": "Barcelona Cathedral", "es": "Catedral de Barcelona" },
       "region": {
         "fa": "بارسلونا، کاتالونیا، اسپانیا",
-        "en": "Barcelona, Catalonia, Spain"
+        "en": "Barcelona, Catalonia, Spain",
+        "es": "Barcelona, Cataluña, España"
       },
       "description": {
         "fa": "نمای گوتیک کلیسای جامع صلیب مقدس و قدیسه اولالیا در طلوع آفتاب، در محله‌ی گوتیک.",
-        "en": "The Gothic façade of the Cathedral of the Holy Cross and Saint Eulalia at sunrise, in the Gothic Quarter."
+        "en": "The Gothic façade of the Cathedral of the Holy Cross and Saint Eulalia at sunrise, in the Gothic Quarter.",
+        "es": "La fachada gótica de la catedral de la Santa Cruz y Santa Eulalia al amanecer, en el Barrio Gótico."
       },
       "credit": "Photo: Jose María Ligero Loarte · CC BY-SA 4.0",
       "source": "https://commons.wikimedia.org/wiki/File:Catedral_de_la_Santa_Cruz_y_Santa_Eulalia_--_2019_--_Barcelona,_Espa%C3%B1a.jpg"
@@ -290,17 +283,16 @@
       "id": "barcelona-casa-batllo",
       "image": "backgrounds/barcelona-casa-batllo.webp",
       "position": "center 40%",
-      "place": {
-        "fa": "کاسا باتیو",
-        "en": "Casa Batlló"
-      },
+      "place": { "fa": "کاسا باتیو", "en": "Casa Batlló", "es": "Casa Batlló" },
       "region": {
         "fa": "بارسلونا، کاتالونیا، اسپانیا",
-        "en": "Barcelona, Catalonia, Spain"
+        "en": "Barcelona, Catalonia, Spain",
+        "es": "Barcelona, Cataluña, España"
       },
       "description": {
         "fa": "بام کاسا باتیو، اثر گائودی در پاسیگ د گراسیا، با کاشی‌هایی شبیه پولک‌های اژدها.",
-        "en": "The roof of Gaudí's Casa Batlló on Passeig de Gràcia, with tiles like the scales of a dragon."
+        "en": "The roof of Gaudí's Casa Batlló on Passeig de Gràcia, with tiles like the scales of a dragon.",
+        "es": "El tejado de la Casa Batlló de Gaudí en el Passeig de Gràcia, con tejas como escamas de dragón."
       },
       "credit": "Photo: Bernard Gagnon · CC BY-SA 3.0",
       "source": "https://commons.wikimedia.org/wiki/File:Casa_Batll%C3%B3_01.jpg"
@@ -311,15 +303,18 @@
       "position": "center 50%",
       "place": {
         "fa": "آبشار پارک سیوتادلا",
-        "en": "The Cascada, Parc de la Ciutadella"
+        "en": "The Cascada, Parc de la Ciutadella",
+        "es": "La Cascada del Parc de la Ciutadella"
       },
       "region": {
         "fa": "بارسلونا، کاتالونیا، اسپانیا",
-        "en": "Barcelona, Catalonia, Spain"
+        "en": "Barcelona, Catalonia, Spain",
+        "es": "Barcelona, Cataluña, España"
       },
       "description": {
         "fa": "فواره‌ی بزرگ آبشار در پارک سیوتادلا، که در قرن نوزدهم ساخته شد.",
-        "en": "The monumental Cascada fountain of the Parc de la Ciutadella, built in the 19th century."
+        "en": "The monumental Cascada fountain of the Parc de la Ciutadella, built in the 19th century.",
+        "es": "La monumental fuente de la Cascada del Parc de la Ciutadella, construida en el siglo XIX."
       },
       "credit": "Photo: Isiwal · CC BY-SA 3.0",
       "source": "https://commons.wikimedia.org/wiki/File:Barcelona_Parc_Ciutadella_cascada.jpg"
@@ -328,17 +323,16 @@
       "id": "barcelona-port-vell-night",
       "image": "backgrounds/barcelona-port-vell-night.webp",
       "position": "center 55%",
-      "place": {
-        "fa": "پورت ول در شب",
-        "en": "Port Vell at night"
-      },
+      "place": { "fa": "پورت ول در شب", "en": "Port Vell at night", "es": "El Port Vell de noche" },
       "region": {
         "fa": "بارسلونا، کاتالونیا، اسپانیا",
-        "en": "Barcelona, Catalonia, Spain"
+        "en": "Barcelona, Catalonia, Spain",
+        "es": "Barcelona, Cataluña, España"
       },
       "description": {
         "fa": "بندر قدیمی بارسلونا و ماره‌مانیوم در شب، از اسکله‌ی موی د لا فوستا.",
-        "en": "The old harbour and the Maremàgnum at night, seen from the Moll de la Fusta."
+        "en": "The old harbour and the Maremàgnum at night, seen from the Moll de la Fusta.",
+        "es": "El puerto viejo y el Maremàgnum de noche, vistos desde el Moll de la Fusta."
       },
       "credit": "Photo: Enric · CC BY 4.0",
       "source": "https://commons.wikimedia.org/wiki/File:614_Marem%C3%A0gnum_i_Port_Vell_(Barcelona),_des_del_moll_de_la_Fusta.jpg"
@@ -347,17 +341,16 @@
       "id": "badalona-beach-anis-del-mono",
       "image": "backgrounds/badalona-beach-anis-del-mono.webp",
       "position": "center 50%",
-      "place": {
-        "fa": "ساحل بادالونا",
-        "en": "Badalona beach"
-      },
+      "place": { "fa": "ساحل بادالونا", "en": "Badalona beach", "es": "Playa de Badalona" },
       "region": {
         "fa": "بادالونا، کاتالونیا، اسپانیا",
-        "en": "Badalona, Catalonia, Spain"
+        "en": "Badalona, Catalonia, Spain",
+        "es": "Badalona, Cataluña, España"
       },
       "description": {
         "fa": "موج‌ها در ساحل بادالونا، و پشت آن کارخانه‌ی قدیمی آنیس دل مونو با دودکشش.",
-        "en": "Waves on the beach of Badalona, with the old Anís del Mono distillery and its chimney behind."
+        "en": "Waves on the beach of Badalona, with the old Anís del Mono distillery and its chimney behind.",
+        "es": "Olas en la playa de Badalona, con la antigua fábrica de Anís del Mono y su chimenea detrás."
       },
       "credit": "Photo: Mirkaah · CC BY-SA 3.0",
       "source": "https://commons.wikimedia.org/wiki/File:Platja_de_Badalona.JPG"
@@ -366,17 +359,16 @@
       "id": "badalona-platja-pont-del-petroli",
       "image": "backgrounds/badalona-platja-pont-del-petroli.webp",
       "position": "center 50%",
-      "place": {
-        "fa": "ساحل پونت دل پترولی",
-        "en": "Platja del Pont del Petroli"
-      },
+      "place": { "fa": "ساحل پونت دل پترولی", "en": "Platja del Pont del Petroli", "es": "Playa del Pont del Petroli" },
       "region": {
         "fa": "بادالونا، کاتالونیا، اسپانیا",
-        "en": "Badalona, Catalonia, Spain"
+        "en": "Badalona, Catalonia, Spain",
+        "es": "Badalona, Cataluña, España"
       },
       "description": {
         "fa": "ساحل کنار پونت دل پترولی در نور عصر، با اسکله‌ای که تا دل دریا می‌رود.",
-        "en": "The beach beside the Pont del Petroli in the evening light, with the pier reaching into the sea."
+        "en": "The beach beside the Pont del Petroli in the evening light, with the pier reaching into the sea.",
+        "es": "La playa junto al Pont del Petroli con la luz de la tarde y el muelle que se adentra en el mar."
       },
       "credit": "Photo: Enric · CC BY-SA 4.0",
       "source": "https://commons.wikimedia.org/wiki/File:02_Platja_del_Pont_del_Petroli_(Badalona).jpg"
@@ -385,17 +377,16 @@
       "id": "sitges-driftwood-sunset",
       "image": "backgrounds/sitges-driftwood-sunset.webp",
       "position": "center 50%",
-      "place": {
-        "fa": "ساحل سیتجس",
-        "en": "Sitges beach"
-      },
+      "place": { "fa": "ساحل سیتجس", "en": "Sitges beach", "es": "Playa de Sitges" },
       "region": {
         "fa": "سیتجس، کاتالونیا، اسپانیا",
-        "en": "Sitges, Catalonia, Spain"
+        "en": "Sitges, Catalonia, Spain",
+        "es": "Sitges, Cataluña, España"
       },
       "description": {
         "fa": "تنه‌ی درختی که دریا آورده، روی ساحل سنگی سیتجس هنگام غروب آفتاب.",
-        "en": "Driftwood on a stony beach of Sitges at sunset."
+        "en": "Driftwood on a stony beach of Sitges at sunset.",
+        "es": "Madera a la deriva en una playa de piedras de Sitges al atardecer."
       },
       "credit": "Photo: Lauren Dickinson · CC BY-SA 4.0",
       "source": "https://commons.wikimedia.org/wiki/File:Beach_Driftwood_Sitges_Spain_Sunset.jpg"
@@ -406,15 +397,18 @@
       "position": "center 50%",
       "place": {
         "fa": "رود اونیار و پل ایفل",
-        "en": "The Onyar and the Eiffel Bridge"
+        "en": "The Onyar and the Eiffel Bridge",
+        "es": "El Onyar y el puente de Eiffel"
       },
       "region": {
         "fa": "خیرونا، کاتالونیا، اسپانیا",
-        "en": "Girona, Catalonia, Spain"
+        "en": "Girona, Catalonia, Spain",
+        "es": "Girona, Cataluña, España"
       },
       "description": {
         "fa": "خانه‌های رنگارنگ کنار رود اونیار و پل آهنی سرخی که شرکت گوستاو ایفل ساخت.",
-        "en": "The colourful houses on the river Onyar and the red iron bridge built by Gustave Eiffel's company."
+        "en": "The colourful houses on the river Onyar and the red iron bridge built by Gustave Eiffel's company.",
+        "es": "Las casas de colores sobre el río Onyar y el puente rojo de hierro de la empresa de Gustave Eiffel."
       },
       "credit": "Photo: kallerna · CC BY-SA 4.0",
       "source": "https://commons.wikimedia.org/wiki/File:Girona_Onyar_4.jpg"
@@ -423,17 +417,16 @@
       "id": "montserrat-placa-santa-maria",
       "image": "backgrounds/montserrat-placa-santa-maria.webp",
       "position": "center 50%",
-      "place": {
-        "fa": "صومعه‌ی مونتسرات",
-        "en": "Montserrat Monastery"
-      },
+      "place": { "fa": "صومعه‌ی مونتسرات", "en": "Montserrat Monastery", "es": "Monasterio de Montserrat" },
       "region": {
         "fa": "مونتسرات، کاتالونیا، اسپانیا",
-        "en": "Montserrat, Catalonia, Spain"
+        "en": "Montserrat, Catalonia, Spain",
+        "es": "Montserrat, Cataluña, España"
       },
       "description": {
         "fa": "میدان سانتا ماریا در صومعه‌ی بندیکتی، پای صخره‌های دندانه‌دار کوه مونتسرات.",
-        "en": "The Plaça de Santa Maria of the Benedictine monastery, under the jagged rocks of Montserrat."
+        "en": "The Plaça de Santa Maria of the Benedictine monastery, under the jagged rocks of Montserrat.",
+        "es": "La plaza de Santa María del monasterio benedictino, bajo las rocas escarpadas de Montserrat."
       },
       "credit": "Photo: Kritzolina · CC BY-SA 4.0",
       "source": "https://commons.wikimedia.org/wiki/File:Monastery_of_Montserrat,_Pla%C3%A7a_de_Santa_Maria_01.jpg"

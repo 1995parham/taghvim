@@ -1,12 +1,21 @@
-// Loads holiday data from a public GitHub repository.
+// Loads the events and the photos from a public GitHub repository.
 //
 // Repository layout:
-//   recurring.json        events that repeat every year (fixed Jalali or Gregorian day)
-//   years/<jalali>.json   events for one Jalali year (lunar holidays, one-off events)
-//   images/...            pictures referenced by events
+//   <set>/recurring.json     events that repeat every year (fixed Jalali or Gregorian day)
+//   <set>/years/<year>.json  events of one year: a Jalali year in iran/, a Gregorian year in spain/
+//   hijri.json               the official Hijri month starts
+//   backgrounds.json         the daily photos (in backgrounds/)
+//   images/...               pictures referenced by events
 
-import { api } from './settings.js';
-import { toJalali, toGregorian, isValidJalali, isValidGregorian, jKey } from './jalali.js';
+import { api, eventSets } from './settings.js';
+import { toGregorian, isValidJalali, isValidGregorian } from './jalali.js';
+import { fromG, toG, dayIndex, gKey } from './calendars.js';
+
+// The event sets: a folder of the data repository, and the calendar of its year files.
+export const EVENT_SETS = {
+  iran: { calendar: 'jalali' },
+  spain: { calendar: 'gregorian' },
+};
 
 // The page never waits for GitHub. It renders from the local copy, then checks GitHub
 // (at most once in CHECK_INTERVAL_MS), and renders again if the data changed.
@@ -102,9 +111,24 @@ export async function syncFromGitHub(s, paths, { force = false } = {}) {
   return results.some(Boolean);
 }
 
-/** The files that the new tab page uses for the Jalali years in the list. */
-export function filesFor(years) {
-  return ['recurring.json', 'hijri.json', 'backgrounds.json', ...years.map((y) => `years/${y}.json`)];
+/** The years of the calendar cal (jalali or gregorian) that the days from a to b touch. */
+function yearsOf(cal, a, b) {
+  const years = [];
+  for (let y = fromG(cal, a).y; y <= fromG(cal, b).y; y += 1) years.push(y);
+  return years;
+}
+
+/** The event files of the sets of s for the days from a to b (Gregorian days). */
+export function eventFiles(s, a, b) {
+  return eventSets(s).flatMap((set) => [
+    `${set}/recurring.json`,
+    ...yearsOf(EVENT_SETS[set].calendar, a, b).map((y) => `${set}/years/${y}.json`),
+  ]);
+}
+
+/** The files that the new tab page uses for the days from a to b. */
+export function filesFor(s, a, b) {
+  return ['hijri.json', 'backgrounds.json', ...eventFiles(s, a, b)];
 }
 
 /** Removes the saved JSON data (the copy inside the extension stays). Saved photos also stay. */
@@ -131,65 +155,78 @@ export async function loadBackgroundList(s) {
   return Array.isArray(data?.backgrounds) ? data.backgrounds : [];
 }
 
-/** True if years/<jy>.json is on the computer (saved from GitHub or inside the extension). */
-export async function hasYearData(s, jy) {
-  return (await readLocal(s, `years/${jy}.json`)) != null;
+/**
+ * The last day (a dayIndex) up to which each event set has its year files, from the day a and at
+ * most one year after the year of a; null if the year file of a is missing. Without a year file,
+ * the lunar holidays and the Easter holidays of that year are unknown.
+ */
+export async function dataUntil(s, a) {
+  let end = Infinity;
+  for (const set of eventSets(s)) {
+    const cal = EVENT_SETS[set].calendar;
+    const first = fromG(cal, a).y;
+    let last = null;
+    for (const y of [first, first + 1]) {
+      if ((await readLocal(s, `${set}/years/${y}.json`)) == null) break;
+      last = y;
+    }
+    if (last == null) return null;
+    end = Math.min(end, dayIndex(toG(cal, last + 1, 1, 1)) - 1);
+  }
+  return end;
 }
 
 /**
- * Builds a Map of "jy-jm-jd" -> [event] for one Jalali year.
- * It reads only the local copy; call syncFromGitHub() to update it.
+ * Builds a Map of gKey(day) -> [event] for the Gregorian days from a to b, from the event sets
+ * of s. It reads only the local copy; call syncFromGitHub() to update it. An event of the second
+ * set with the id of an event on the same day replaces it only if it is a holiday (Christmas is
+ * a holiday in Spain, not in Iran).
  */
-export async function loadYearIndex(s, jy) {
-  const [recurring, year] = await Promise.all([
-    readLocal(s, 'recurring.json'),
-    readLocal(s, `years/${jy}.json`),
-  ]);
-
+export async function loadIndex(s, a, b) {
+  const lo = dayIndex(a);
+  const hi = dayIndex(b);
   const index = new Map();
-  const add = (y, m, d, ev) => {
-    if (y !== jy || !isValidJalali(y, m, d)) return;
-    const k = jKey(y, m, d);
-    if (!index.has(k)) index.set(k, []);
-    index.get(k).push(ev);
+  const add = (g, ev) => {
+    const n = dayIndex(g);
+    if (n < lo || n > hi) return;
+    const k = gKey(g);
+    const list = index.get(k) ?? [];
+    const i = list.findIndex((x) => x.id === ev.id);
+    if (i < 0) list.push(ev);
+    else if (ev.holiday && !list[i].holiday) list[i] = ev;
+    index.set(k, list);
+  };
+  // A date of an event: MM-DD in recurring.json (each year of the range), YYYY-MM-DD in a year file.
+  const place = (ev, recurring) => {
+    for (const cal of ['jalali', 'gregorian']) {
+      if (!ev[cal]) continue;
+      const parts = parseParts(ev[cal]);
+      const dates = recurring ? yearsOf(cal, a, b).map((y) => [y, ...parts]) : [parts];
+      for (const [y, m, d] of dates) {
+        if (cal === 'jalali' && isValidJalali(y, m, d)) add(toGregorian(y, m, d), ev);
+        if (cal === 'gregorian' && isValidGregorian(y, m, d)) add({ gy: y, gm: m, gd: d }, ev);
+      }
+      return;
+    }
   };
 
-  for (const ev of recurring?.events ?? []) {
-    if (ev.jalali) {
-      const [m, d] = parseParts(ev.jalali);
-      add(jy, m, d, ev);
-    } else if (ev.gregorian) {
-      const [m, d] = parseParts(ev.gregorian);
-      // A Jalali year covers parts of two Gregorian years.
-      for (const gy of [jy + 621, jy + 622]) {
-        if (!isValidGregorian(gy, m, d)) continue;
-        const j = toJalali(gy, m, d);
-        add(j.jy, j.jm, j.jd, ev);
-      }
-    }
+  for (const set of eventSets(s)) {
+    const years = yearsOf(EVENT_SETS[set].calendar, a, b);
+    const [recurring, ...files] = await Promise.all([
+      readLocal(s, `${set}/recurring.json`),
+      ...years.map((y) => readLocal(s, `${set}/years/${y}.json`)),
+    ]);
+    for (const ev of recurring?.events ?? []) place(ev, true);
+    for (const file of files) for (const ev of file?.events ?? []) place(ev, false);
   }
 
-  for (const ev of year?.events ?? []) {
-    if (ev.jalali) {
-      const [y, m, d] = parseParts(ev.jalali);
-      add(y, m, d, ev);
-    } else if (ev.gregorian) {
-      const [gy, gm, gd] = parseParts(ev.gregorian);
-      if (!isValidGregorian(gy, gm, gd)) continue;
-      const j = toJalali(gy, gm, gd);
-      add(j.jy, j.jm, j.jd, ev);
-    }
-  }
-
-  for (const list of index.values()) list.sort((a, b) => Number(!!b.holiday) - Number(!!a.holiday));
+  for (const list of index.values()) list.sort((x, y) => Number(!!y.holiday) - Number(!!x.holiday));
   return index;
 }
 
-/** Picks the text for the language from a string or a { fa, en } object. */
+/** Picks the text for the language from a string or a { fa, en, es } object; else English, else Persian. */
 export function pick(value, lang) {
   if (value == null) return '';
   if (typeof value === 'string') return value;
-  return value[lang] ?? value.fa ?? value.en ?? '';
+  return value[lang] ?? value.en ?? value.fa ?? '';
 }
-
-export { toGregorian };
