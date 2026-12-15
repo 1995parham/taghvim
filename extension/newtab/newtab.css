@@ -66,6 +66,7 @@ body {
 html[dir="rtl"] .clock-tz { text-align: right; }
 .hero-weekday { margin-top: 20px; font-size: 20px; opacity: 0.85; }
 .hero-j { font-size: 44px; font-weight: 800; line-height: 1.3; }
+.hero-j.long { font-size: 32px; }
 .hero-g { font-size: 18px; opacity: 0.85; }
 
 .hero-events { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }

@@ -44,7 +44,10 @@ function renderHero(s, g, events, hijri) {
   const { lang } = s;
   const main = mainCalendar(s);
   $('hero-weekday').textContent = weekdayName(weekday(g), lang);
-  $('hero-main').textContent = dateLabel(main, fromG(main, g, hijri), lang);
+  const label = dateLabel(main, fromG(main, g, hijri), lang);
+  $('hero-main').textContent = label;
+  // A long date ("15 de diciembre de 2026", a long Hijri month) gets a smaller font to stay on one line.
+  $('hero-main').classList.toggle('long', label.length > 20);
   const others = otherCalendars(s);
   ['hero-2', 'hero-3'].forEach((id, i) => {
     const cal = others[i];
