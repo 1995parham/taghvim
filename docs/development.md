@@ -6,6 +6,8 @@ How Taghvim is built, tested and released. For what the extension does and how t
 
 The extension reads the data repository, [1995parham/taghvim-data](https://github.com/1995parham/taghvim-data), from `https://raw.githubusercontent.com/<owner>/<repo>/<branch>/`. Each event set has a folder, `iran/` and `spain/`, with `recurring.json` (the events on the same day each year) and `years/<year>.json` (the events of one year). The year of `iran/years/` is a Jalali year, and the year of `spain/years/` is a Gregorian year. The photos, `hijri.json` and the event images are at the root of the repository. The data repository's README describes the file format.
 
+The extension does not trust the data from GitHub. It saves a file only if the file has the shape that the page reads (`isValidData` in `extension/lib/data.js`), and it keeps the saved copy otherwise. An image must be a path in the data repository: the extension does not load an `https://` URL of another host. The content security policy in `manifest.json` lets the pages load images and data only from the extension and `raw.githubusercontent.com`.
+
 `extension/data/` is a copy of the data repository, photos included, and it is committed to this repository, so a build without the data repository still works offline. `scripts/sync-data.sh` refreshes it from `data-repo/`, and `scripts/build.sh` runs it when `data-repo/` exists. Set `DATA_BRANCH=main` when `data-repo/` is on another branch, because the build writes the branch into `extension/data/source.json` as the default of the extension.
 
 If no photo list is available, the page shows the Pont del Petroli in Badalona at sunset: [01 Platja de l'Estació al capvespre (Badalona), al fons el pont del Petroli](https://commons.wikimedia.org/wiki/File:01_Platja_de_l%27Estaci%C3%B3_al_capvespre_(Badalona),_al_fons_el_pont_del_Petroli.jpg) by Enric, licensed [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
@@ -17,7 +19,7 @@ git clone git@github.com:1995parham/taghvim.git
 cd taghvim
 git clone git@github.com:1995parham/taghvim-data.git data-repo   # optional, for local data (a symlink to a clone also works)
 
-npm ci                             # ESLint, the only development tool
+npm ci --ignore-scripts            # the development tools: ESLint and web-ext
 npm run lint                       # ESLint
 npm test                           # the tests
 python3 -m http.server 8000        # then open the preview below
@@ -71,6 +73,8 @@ There are two kinds of release. Both are on the [releases page](https://github.c
 2. Run `git tag -m "Taghvim 1.7.0" v1.7.0` and `git push origin main v1.7.0`. The tags are annotated, with the message `Taghvim <version>`.
 
 The `release` workflow stops if the tag and the manifest version are not the same. It runs the tests, builds the code of the tag with the latest data, and makes the release.
+
+The workflow has two jobs. The `data` job checks out the latest data and runs `scripts/validate.mjs` of the data repository. That script is code from another repository, so this job can only read and gets no secret. The `release` job builds the data commit that the `data` job checked and never runs code from the data repository. It gives each store key only to the step that uses it. The actions are pinned to a commit, which Dependabot updates, and `web-ext` comes from `package-lock.json`. The build stops if the data or `extension/` contains a symlink, because `zip` follows a symlink and could put a file of the build machine into the package.
 
 ### Data release
 

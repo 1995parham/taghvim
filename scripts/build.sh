@@ -16,6 +16,14 @@ else
   echo "data-repo/ not found: using the existing extension/data/"
 fi
 
+# zip follows symlinks: a symlink would put a file from outside extension/ into the package.
+links=$(find extension -type l)
+if [[ -n "$links" ]]; then
+  echo "extension/ has symlinks; the packages must not contain them:" >&2
+  echo "$links" >&2
+  exit 1
+fi
+
 # Chrome / Edge / Opera.
 (cd extension && zip -qr "../dist/taghvim-chrome-${version}.zip" . -x '.*')
 

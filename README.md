@@ -103,7 +103,7 @@ npm ci && npm run lint && npm test
 python3 -m http.server 8000
 ```
 
-Then open `http://localhost:8000/tests/preview.html?lang=es&date=2026-09-11` to see the page without an install. There are no libraries and no build step for the code; ESLint is the only development tool, and it needs Node.js 20.19 or later.
+Then open `http://localhost:8000/tests/preview.html?lang=es&date=2026-09-11` to see the page without an install. There are no libraries and no build step for the code. The development tools are ESLint and web-ext, and they need Node.js 20.19 or later.
 
 [docs/development.md](docs/development.md) describes the layout, the preview options, the build, and the code and data releases to the three stores.
 
