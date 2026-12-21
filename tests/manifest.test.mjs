@@ -14,6 +14,17 @@ test('the name fits the Chrome Web Store limit of 75 characters', () => {
   assert.ok(manifest.name.length <= 75, `${manifest.name.length} characters`);
 });
 
+test('the pages load images and data only from the extension and the data repository', () => {
+  const csp = Object.fromEntries(manifest.content_security_policy.extension_pages.split(';')
+    .map((d) => d.trim().split(/\s+/)).filter((d) => d[0]).map(([name, ...values]) => [name, values]));
+  assert.deepEqual(csp['script-src'], ["'self'"]);
+  assert.deepEqual(csp['object-src'], ["'none'"]);
+  for (const name of ['img-src', 'connect-src']) {
+    const hosts = csp[name].filter((v) => /^https?:/.test(v) || v.includes('*'));
+    assert.deepEqual(hosts, ['https://raw.githubusercontent.com'], name);
+  }
+});
+
 // The AMO listing (amo-metadata.json), which the release workflow sends with each code release.
 const amo = JSON.parse(readFileSync(new URL('../amo-metadata.json', import.meta.url), 'utf8'));
 

@@ -24,9 +24,11 @@ export function toHijri(gy, gm, gd, data = null) {
 
   // An official month start wins if the date is in the first 30 days after it.
   let best = null;
-  for (const m of data?.months ?? []) {
+  for (const m of Array.isArray(data?.months) ? data.months : []) {
+    if (m == null || typeof m !== 'object') continue;
     const [hy, hm] = String(m.month).split('-').map(Number);
     const [sy, sm, sd] = String(m.start).split('-').map(Number);
+    if (![hy, hm, sy, sm, sd].every(Number.isInteger)) continue;
     const start = Date.UTC(sy, sm - 1, sd);
     const diff = Math.round((t - start) / DAY_MS);
     if (diff >= 0 && diff < 30 && (!best || start > best.start)) best = { start, hy, hm, hd: diff + 1 };

@@ -22,20 +22,50 @@ export const EVENT_SETS = {
 const CHECK_INTERVAL_MS = 10 * 60 * 1000;
 const FETCH_TIMEOUT_MS = 8000;
 
+// Each part of the URL is encoded, so a value cannot add a query, a fragment or another path.
+const encodePath = (path) => String(path).split('/').filter(Boolean).map(encodeURIComponent).join('/');
+
 export function rawUrl(s, path) {
-  const clean = String(path).replace(/^\/+/, '');
-  return `https://raw.githubusercontent.com/${s.owner}/${s.repo}/${s.branch}/${clean}`;
+  return `https://raw.githubusercontent.com/${encodePath(`${s.owner}/${s.repo}/${s.branch}`)}/${encodePath(path)}`;
 }
 
 export function repoUrl(s) {
   return `https://github.com/${s.owner}/${s.repo}`;
 }
 
+/** A path in the data repository -> its URL on GitHub. Other hosts are refused (see PRIVACY.md). */
 export function imageUrl(s, image) {
-  if (!image) return null;
-  if (/^https:\/\//i.test(image)) return image;
-  if (/^[a-z]+:/i.test(image)) return null; // only https or repo-relative paths
+  if (!isRepoPath(image)) return null;
   return rawUrl(s, image);
+}
+
+/** A relative path inside the data repository: no scheme, no "..", no "." part. */
+function isRepoPath(path) {
+  if (typeof path !== 'string' || !path || /^[a-z][a-z0-9+.-]*:/i.test(path) || path.startsWith('//')) return false;
+  return path.split('/').every((part) => part !== '..' && part !== '.');
+}
+
+const isObject = (v) => v != null && typeof v === 'object' && !Array.isArray(v);
+
+/**
+ * True if data has the shape that the page reads for the file at path. A file from GitHub is not
+ * checked by the data repository's validate.mjs before the page reads it, and a file of the wrong
+ * shape must not stop the page. null (a file that does not exist) is valid.
+ */
+export function isValidData(path, data) {
+  if (data === null) return true;
+  if (!isObject(data)) return false;
+  if (path === 'hijri.json') {
+    return (data.adjust == null || Number.isInteger(data.adjust))
+      && (data.months == null || (Array.isArray(data.months) && data.months.every(
+        (m) => isObject(m) && typeof m.month === 'string' && typeof m.start === 'string',
+      )));
+  }
+  if (path === 'backgrounds.json') {
+    return Array.isArray(data.backgrounds)
+      && data.backgrounds.every((b) => isObject(b) && typeof b.image === 'string');
+  }
+  return Array.isArray(data.events) && data.events.every(isObject);
 }
 
 async function fetchJson(url, optional) {
@@ -55,7 +85,7 @@ async function fetchJson(url, optional) {
 
 /** Repo-relative path -> URL of the copy inside the extension (extension/data/), or null. */
 export function bundledUrl(path) {
-  if (!path || /^[a-z]+:/i.test(path) || !api?.runtime?.getURL) return null;
+  if (!isRepoPath(path) || !api?.runtime?.getURL) return null;
   return api.runtime.getURL(`data/${String(path).replace(/^\/+/, '')}`);
 }
 
@@ -70,7 +100,8 @@ async function bundledJson(path) {
   if (!url) return null;
   try {
     const res = await fetch(url);
-    return res.ok ? await res.json() : null;
+    const data = res.ok ? await res.json() : null;
+    return isValidData(path, data) ? data : null;
   } catch {
     return null;
   }
@@ -85,28 +116,29 @@ const keyOf = (s, path) => `v2:${prefixOf(s)}:${path}`;
 async function readLocal(s, path) {
   const key = keyOf(s, path);
   const hit = (await api.storage.local.get(key))[key];
-  if (hit?.data != null) return hit.data;
+  // A copy saved by an older version is not checked yet: check it here too.
+  if (hit?.data != null && isValidData(path, hit.data)) return hit.data;
   return bundledJson(path);
 }
 
 /**
  * Downloads files from GitHub and saves them. Files checked less than CHECK_INTERVAL_MS ago
- * are skipped, unless force is true. Errors (offline, timeout) keep the saved copy.
- * Returns true if a saved file changed, so the page can render again.
+ * are skipped, unless force is true. Errors (offline, timeout, a file of the wrong shape, a full
+ * storage) keep the saved copy. Returns true if a saved file changed, so the page can render again.
  */
 export async function syncFromGitHub(s, paths, { force = false } = {}) {
   const results = await Promise.all(paths.map(async (path) => {
     const key = keyOf(s, path);
     const hit = (await api.storage.local.get(key))[key];
     if (!force && hit && Date.now() - hit.at < CHECK_INTERVAL_MS) return false;
-    let data;
     try {
-      data = await fetchJson(rawUrl(s, path), true);
+      const data = await fetchJson(rawUrl(s, path), true);
+      if (!isValidData(path, data)) return false;
+      await api.storage.local.set({ [key]: { at: Date.now(), data } });
+      return JSON.stringify(data) !== JSON.stringify(hit?.data ?? null);
     } catch {
       return false;
     }
-    await api.storage.local.set({ [key]: { at: Date.now(), data } });
-    return JSON.stringify(data) !== JSON.stringify(hit?.data ?? null);
   }));
   return results.some(Boolean);
 }

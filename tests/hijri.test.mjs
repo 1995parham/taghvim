@@ -11,6 +11,12 @@ test('adjust moves the date', () => {
   assert.deepEqual(toHijri(2026, 11, 7, { adjust: -1 }), { hy: 1448, hm: 5, hd: 26 });
 });
 
+test('a hijri.json of the wrong shape is ignored', () => {
+  const base = toHijri(2026, 11, 7);
+  assert.deepEqual(toHijri(2026, 11, 7, { months: {} }), base);
+  assert.deepEqual(toHijri(2026, 11, 7, { months: [null, { month: 'x', start: 'y' }] }), base);
+});
+
 test('official month start wins', () => {
   const data = { months: [{ month: '1448-06', start: '2026-11-11' }, { month: '1448-07', start: '2026-12-10' }] };
   assert.deepEqual(toHijri(2026, 11, 11, data), { hy: 1448, hm: 6, hd: 1 });

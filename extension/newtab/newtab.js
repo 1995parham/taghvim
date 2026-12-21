@@ -298,13 +298,14 @@ async function main() {
     setupPhotoButtons(s, () => list, day, photo);
   }
   renderSearch(s);
-  await renderData(s, today);
+  // An error here must not stop step 2: the next data from GitHub can correct it.
+  await renderData(s, today).catch((err) => console.error(err));
   renderTopSites(s);
   document.documentElement.dataset.renderedMs = String(Math.round(performance.now()));
 
   // 2. Then check GitHub, and render again only if the data changed.
   if (await syncFromGitHub(s, filesFor(s, today, addDays(today, INDEX_DAYS)))) {
-    await renderData(s, today);
+    await renderData(s, today).catch((err) => console.error(err));
     window.dispatchEvent(new CustomEvent('taghvim:data-changed'));
     if (s.showPhoto) list = await loadBackgroundList(s);
   }

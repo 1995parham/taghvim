@@ -28,7 +28,7 @@ globalThis.fetch = async (url) => {
   return { ok: true, status: 200, json: async () => JSON.parse(readFileSync(path, 'utf8')) };
 };
 
-const { loadIndex, dataUntil, syncFromGitHub, imageUrl, clearCache } = await import('../extension/lib/data.js');
+const { loadIndex, dataUntil, syncFromGitHub, imageUrl, rawUrl, isValidData, clearCache, loadHijri } = await import('../extension/lib/data.js');
 const { toGregorian } = await import('../extension/lib/jalali.js');
 const { dayIndex } = await import('../extension/lib/calendars.js');
 
@@ -84,9 +84,33 @@ test('next holiday: within the years that have data', async () => {
   assert.equal(nextHoliday(index, j(1405, 12, 29), end1406).days, 1);
 });
 
-test('image urls', () => {
+test('image urls: only paths in the data repository', () => {
   assert.equal(imageUrl(s, 'images/a.svg'), 'https://raw.githubusercontent.com/o/r/main/images/a.svg');
   assert.equal(imageUrl(s, 'javascript:alert(1)'), null);
+  assert.equal(imageUrl(s, 'https://tracker.example/pixel.gif'), null); // another host (PRIVACY.md)
+  assert.equal(imageUrl(s, '//tracker.example/pixel.gif'), null);
+  assert.equal(imageUrl(s, '../../other/repo/main/a.svg'), null);
+  assert.equal(imageUrl(s, { src: 'a.svg' }), null);
+});
+
+test('raw urls encode each part', () => {
+  assert.equal(rawUrl({ ...s, branch: 'feature/x' }, 'iran/recurring.json'),
+    'https://raw.githubusercontent.com/o/r/feature/x/iran/recurring.json');
+  assert.equal(rawUrl({ ...s, branch: 'a?b#c' }, 'hijri.json'),
+    'https://raw.githubusercontent.com/o/r/a%3Fb%23c/hijri.json');
+});
+
+test('the shape of the data files', () => {
+  assert.ok(isValidData('hijri.json', { adjust: 0, months: [{ month: '1448-06', start: '2026-11-22' }] }));
+  assert.ok(isValidData('hijri.json', null)); // the file does not exist
+  assert.ok(!isValidData('hijri.json', { months: {} }));
+  assert.ok(!isValidData('hijri.json', { adjust: 'x' }));
+  assert.ok(!isValidData('hijri.json', { months: [null] }));
+  assert.ok(isValidData('backgrounds.json', { backgrounds: [{ image: 'backgrounds/a.webp' }] }));
+  assert.ok(!isValidData('backgrounds.json', { backgrounds: [{}] }));
+  assert.ok(isValidData('iran/recurring.json', { events: [] }));
+  assert.ok(!isValidData('iran/recurring.json', { events: {} }));
+  assert.ok(!isValidData('iran/recurring.json', []));
 });
 
 test('loadIndex never uses the network', async () => {
@@ -117,6 +141,39 @@ test('sync saves GitHub data, then skips files checked recently', async () => {
   assert.equal(fetches, before);
   assert.equal(await syncFromGitHub(s, ['iran/recurring.json'], { force: true }), false); // same data
   assert.equal(fetches, before + 1);
+});
+
+test('sync keeps the saved copy when GitHub sends a file of the wrong shape', async () => {
+  await clearCache();
+  const realFetch = globalThis.fetch;
+  globalThis.fetch = async (url) => (url.startsWith('bundle:') ? realFetch(url)
+    : { ok: true, status: 200, json: async () => ({ months: {} }) });
+  try {
+    assert.equal(await syncFromGitHub(s, ['hijri.json']), false);
+    assert.equal(Object.keys(store).some((k) => k.endsWith(':hijri.json')), false);
+  } finally {
+    globalThis.fetch = realFetch;
+  }
+});
+
+test('a saved copy of the wrong shape: the copy inside the extension is used', async () => {
+  await clearCache();
+  await syncFromGitHub(s, ['hijri.json']);
+  const storeKey = Object.keys(store).find((k) => k.endsWith(':hijri.json'));
+  store[storeKey] = { at: Date.now(), data: { months: {} } }; // saved by an older version
+  const hijri = await loadHijri(s);
+  assert.ok(Array.isArray(hijri.months));
+});
+
+test('a full storage: sync fails quietly', async () => {
+  await clearCache();
+  const set = globalThis.chrome.storage.local.set;
+  globalThis.chrome.storage.local.set = async () => { throw new Error('QUOTA_BYTES quota exceeded'); };
+  try {
+    assert.equal(await syncFromGitHub(s, ['iran/recurring.json']), false);
+  } finally {
+    globalThis.chrome.storage.local.set = set;
+  }
 });
 
 test('the saved copy wins over the copy inside the extension', async () => {
