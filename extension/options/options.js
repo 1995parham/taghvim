@@ -1,4 +1,4 @@
-import { api, DEFAULTS, loadDefaults, loadSettings, saveSettings, mainCalendar } from '../lib/settings.js';
+import { api, DEFAULTS, loadDefaults, loadSettings, saveSettings, mainCalendar, isValidSource } from '../lib/settings.js';
 import { rawUrl, clearCache, eventFiles } from '../lib/data.js';
 import { todayG, addDays } from '../lib/calendars.js';
 import { LANGS, isRtl } from '../lib/i18n.js';
@@ -223,11 +223,23 @@ async function saveDisplay() {
 
 // The most visited sites need the optional topSites permission. Ask for it when the box
 // is checked (this must happen in the click handler). In Safari, which has no topSites API,
-// the request fails and the box stays unchecked.
+// the request fails and the box stays unchecked. When the box is unchecked, give the permission back.
 const topSitesBox = form.elements.topSites;
 if (!api.permissions?.request) $('top-sites').hidden = true;
+
+async function removeTopSites() {
+  try {
+    await api.permissions?.remove?.({ permissions: ['topSites'] });
+  } catch {
+    // Not granted, or no permissions API: nothing to remove.
+  }
+}
+
 topSitesBox.addEventListener('change', async (e) => {
-  if (!topSitesBox.checked) return;
+  if (!topSitesBox.checked) {
+    await removeTopSites(); // the form's change handler then saves the setting
+    return;
+  }
   e.stopImmediatePropagation(); // save after the answer of the browser
   try {
     topSitesBox.checked = await api.permissions.request({ permissions: ['topSites'] });
@@ -247,7 +259,7 @@ form.addEventListener('change', async (e) => {
 
 form.addEventListener('submit', async (e) => {
   e.preventDefault();
-  if (!SOURCE.every((k) => form.elements[k].checkValidity())) {
+  if (!SOURCE.every((k) => form.elements[k].checkValidity()) || !isValidSource(read())) {
     form.reportValidity();
     toast(text('invalid'), false);
     return;
@@ -260,6 +272,7 @@ form.addEventListener('submit', async (e) => {
 $('reset').addEventListener('click', async () => {
   fill(await loadDefaults());
   topSitesBox.checked = false;
+  await removeTopSites();
   applyLanguage();
   await saveSettings(read());
   await clearCache();

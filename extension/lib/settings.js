@@ -29,17 +29,32 @@ export async function loadDefaults() {
     const res = await fetch(api.runtime.getURL('data/source.json'));
     const src = await res.json();
     const [owner, repo] = String(src.repository).split('/');
-    if (owner && repo) Object.assign(defaults, { owner, repo, branch: src.branch || 'main' });
+    const source = { owner, repo, branch: src.branch || 'main' };
+    if (isValidSource(source)) Object.assign(defaults, source);
   } catch {
     // No source.json: keep DEFAULTS.
   }
   return defaults;
 }
 
+// The data source. The settings page uses the same patterns (the pattern attributes in options.html).
+// A branch can have "/" but no "." or ".." part.
+const NAME = /^[A-Za-z0-9_.-]+$/;
+const BRANCH = /^(?!.*(?:^|\/)\.{1,2}(?:\/|$))[A-Za-z0-9_./-]+$/;
+
+/** True if owner, repo and branch are valid names for a GitHub URL. */
+export function isValidSource({ owner, repo, branch }) {
+  return [owner, repo].every((v) => NAME.test(v ?? '') && v !== '.' && v !== '..')
+    && BRANCH.test(branch ?? '');
+}
+
 export async function loadSettings() {
   const base = await loadDefaults();
   const stored = await api.storage.sync.get(Object.keys(DEFAULTS));
-  return { ...base, ...stored };
+  const s = { ...base, ...stored };
+  // A data source that is not valid (an old version saved the branch without a check): use the default.
+  if (!isValidSource(s)) Object.assign(s, { owner: base.owner, repo: base.repo, branch: base.branch });
+  return s;
 }
 
 export async function saveSettings(values) {

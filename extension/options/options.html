@@ -107,9 +107,9 @@
       <summary><h2><span class="ico" aria-hidden="true">🛠️</span><span data-i18n="source"></span></h2></summary>
       <p class="hint" data-i18n="sourceHint"></p>
       <div class="grid">
-        <label class="text"><span data-i18n="owner"></span><input name="owner" dir="ltr" required pattern="[A-Za-z0-9_.\-]+" spellcheck="false"></label>
-        <label class="text"><span data-i18n="repo"></span><input name="repo" dir="ltr" required pattern="[A-Za-z0-9_.\-]+" spellcheck="false"></label>
-        <label class="text"><span data-i18n="branch"></span><input name="branch" dir="ltr" required spellcheck="false"></label>
+        <label class="text"><span data-i18n="owner"></span><input name="owner" dir="ltr" required pattern="(?!\.{1,2}$)[A-Za-z0-9_.\-]+" spellcheck="false"></label>
+        <label class="text"><span data-i18n="repo"></span><input name="repo" dir="ltr" required pattern="(?!\.{1,2}$)[A-Za-z0-9_.\-]+" spellcheck="false"></label>
+        <label class="text"><span data-i18n="branch"></span><input name="branch" dir="ltr" required pattern="(?!.*(?:^|\/)\.{1,2}(?:\/|$))[A-Za-z0-9_.\/\-]+" spellcheck="false"></label>
       </div>
       <div class="actions">
         <button class="primary" type="submit" data-i18n="save"></button>
