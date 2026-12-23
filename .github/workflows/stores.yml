@@ -1,0 +1,228 @@
+name: stores
+
+# Sends the packages of a code release to the stores. Each store reviews the version and publishes
+# it; the workflow does not wait for the review. It starts in these ways:
+#   - release.yml calls it after it made the GitHub release of a tag,
+#   - by hand, to send a release to one store again: Actions > stores > Run workflow, and select
+#     the TAG of the release (not main) under "Use workflow from". Or:
+#       gh workflow run stores.yml --ref v<version> -f store=chrome
+#
+# A store refuses a version while an older one waits for its review. Wait for that review, or cancel
+# it in the dashboard of the store. Then use "Re-run failed jobs" on the run, or start it by hand.
+#
+# The "approve" job waits for an approval in the environment "stores". The other jobs do not name
+# the environment, because that changes the "sub" claim of the token that Google Cloud checks.
+# Google Cloud accepts only a run of a tag v*.
+#
+# All of these are optional: without its settings, a store is skipped.
+#   AMO     secrets AMO_JWT_ISSUER and AMO_JWT_SECRET
+#   Chrome  variables CWS_PUBLISHER_ID, CWS_ITEM_ID, CWS_WORKLOAD_IDENTITY_PROVIDER and
+#           CWS_SERVICE_ACCOUNT. The sign-in uses the GitHub OIDC token, so there is no secret.
+#   Edge    secrets EDGE_CLIENT_ID and EDGE_API_KEY, variables EDGE_PRODUCT_ID and
+#           EDGE_API_KEY_EXPIRES (YYYY-MM-DD; edge-key.yml gives a warning before that date)
+on:
+  workflow_call:
+  workflow_dispatch:
+    inputs:
+      store:
+        description: The store that gets the release
+        type: choice
+        options: [all, amo, chrome, edge]
+        default: all
+
+permissions: {}
+
+env:
+  GH_REPO: ${{ github.repository }}
+  STORE: ${{ inputs.store || 'all' }}
+
+jobs:
+  approve:
+    runs-on: ubuntu-latest
+    environment: stores
+    steps:
+      - name: Check the tag
+        run: |
+          if [ "$GITHUB_REF_TYPE" != "tag" ] || ! grep -qE '^v[0-9]+\.[0-9]+\.[0-9]+$' <<<"$GITHUB_REF_NAME"; then
+            echo "::error::Run this workflow from the tag of a code release, not from ${GITHUB_REF_NAME}."
+            exit 1
+          fi
+          echo "Sending ${GITHUB_REF_NAME} to: ${STORE}."
+
+  amo:
+    name: addons.mozilla.org (listed)
+    needs: approve
+    if: contains(fromJSON('["all", "amo"]'), inputs.store || 'all')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+
+      - name: Install the tools
+        run: npm ci --ignore-scripts
+
+      - name: Prepare the package
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download "$GITHUB_REF_NAME" --pattern "taghvim-firefox-${GITHUB_REF_NAME#v}.zip" --output amo.zip
+          unzip -q amo.zip -d amo-listed
+          # AMO does not accept update_url in a listed version: AMO updates these installs.
+          node -e '
+            const fs = require("fs");
+            const m = JSON.parse(fs.readFileSync("amo-listed/manifest.json", "utf8"));
+            delete m.browser_specific_settings.gecko.update_url;
+            fs.writeFileSync("amo-listed/manifest.json", JSON.stringify(m, null, 2) + "\n");
+          '
+
+      - name: Submit
+        env:
+          AMO_JWT_ISSUER: ${{ secrets.AMO_JWT_ISSUER }}
+          AMO_JWT_SECRET: ${{ secrets.AMO_JWT_SECRET }}
+        run: |
+          if [ -z "$AMO_JWT_ISSUER" ] || [ -z "$AMO_JWT_SECRET" ]; then
+            echo "::notice::No AMO key: addons.mozilla.org is skipped."
+            exit 0
+          fi
+          npx --no-install web-ext sign \
+            --source-dir amo-listed \
+            --channel listed \
+            --amo-metadata amo-metadata.json \
+            --approval-timeout 0 \
+            --api-key "$AMO_JWT_ISSUER" \
+            --api-secret "$AMO_JWT_SECRET" \
+            --artifacts-dir dist/listed
+
+  # Chrome Web Store API v2.
+  chrome:
+    name: Chrome Web Store
+    needs: approve
+    if: >-
+      contains(fromJSON('["all", "chrome"]'), inputs.store || 'all')
+      && vars.CWS_PUBLISHER_ID != '' && vars.CWS_ITEM_ID != ''
+      && vars.CWS_WORKLOAD_IDENTITY_PROVIDER != '' && vars.CWS_SERVICE_ACCOUNT != ''
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write # the Google Cloud sign-in
+    env:
+      CWS_PUBLISHER_ID: ${{ vars.CWS_PUBLISHER_ID }}
+      CWS_ITEM_ID: ${{ vars.CWS_ITEM_ID }}
+    steps:
+      - name: Get the package
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release download "$GITHUB_REF_NAME" --pattern "taghvim-chrome-${GITHUB_REF_NAME#v}.zip" --dir dist
+
+      - name: Sign in to Google Cloud
+        id: auth
+        uses: google-github-actions/auth@9f7340860df7cdfaba9f643d21e26ff0024a5e77 # v3.1.0
+        with:
+          workload_identity_provider: ${{ vars.CWS_WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: ${{ vars.CWS_SERVICE_ACCOUNT }}
+          token_format: access_token
+          access_token_scopes: https://www.googleapis.com/auth/chromewebstore
+          create_credentials_file: false
+
+      - name: Submit
+        env:
+          TOKEN: ${{ steps.auth.outputs.access_token }}
+        run: |
+          VERSION=${GITHUB_REF_NAME#v}
+          api="https://chromewebstore.googleapis.com"
+          item="publishers/${CWS_PUBLISHER_ID}/items/${CWS_ITEM_ID}"
+
+          upload=$(curl -sS -H "Authorization: Bearer ${TOKEN}" -X POST \
+            -T "dist/taghvim-chrome-${VERSION}.zip" "${api}/upload/v2/${item}:upload")
+          echo "$upload"
+          state=$(jq -r .uploadState <<<"$upload")
+          # The upload can finish later: ask for its state for at most 5 minutes.
+          for _ in $(seq 30); do
+            [ "$state" = "IN_PROGRESS" ] || break
+            sleep 10
+            state=$(curl -sS -H "Authorization: Bearer ${TOKEN}" \
+              "${api}/v2/${item}:fetchStatus" | jq -r .lastAsyncUploadState)
+          done
+          if [ "$state" != "SUCCEEDED" ]; then
+            echo "::error::The Chrome Web Store upload of ${VERSION} ended in the state ${state}."
+            exit 1
+          fi
+
+          publish=$(curl -sS --fail-with-body -H "Authorization: Bearer ${TOKEN}" -X POST \
+            "${api}/v2/${item}:publish")
+          echo "$publish"
+          echo "::notice::Chrome Web Store: ${VERSION} is $(jq -r .state <<<"$publish")."
+
+  # Microsoft Edge Add-ons API v1.1.
+  edge:
+    name: Microsoft Edge Add-ons
+    needs: approve
+    if: contains(fromJSON('["all", "edge"]'), inputs.store || 'all') && vars.EDGE_PRODUCT_ID != ''
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    env:
+      EDGE_PRODUCT_ID: ${{ vars.EDGE_PRODUCT_ID }}
+    steps:
+      - name: Get the package
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release download "$GITHUB_REF_NAME" --pattern "taghvim-chrome-${GITHUB_REF_NAME#v}.zip" --dir dist
+
+      - name: Submit
+        env:
+          EDGE_CLIENT_ID: ${{ secrets.EDGE_CLIENT_ID }}
+          EDGE_API_KEY: ${{ secrets.EDGE_API_KEY }}
+        run: |
+          if [ -z "$EDGE_CLIENT_ID" ] || [ -z "$EDGE_API_KEY" ]; then
+            echo "::notice::No Edge key: Microsoft Edge Add-ons is skipped."
+            exit 0
+          fi
+          VERSION=${GITHUB_REF_NAME#v}
+          api="https://api.addons.microsoftedge.microsoft.com/v1/products/${EDGE_PRODUCT_ID}/submissions"
+          auth=(-H "Authorization: ApiKey ${EDGE_API_KEY}" -H "X-ClientID: ${EDGE_CLIENT_ID}")
+
+          # Waits for an operation; $1 is its URL. Prints its final JSON, and fails unless it succeeded.
+          wait_for() {
+            local body status
+            for _ in $(seq 60); do
+              body=$(curl -sS --fail-with-body "${auth[@]}" "$1")
+              status=$(jq -r .status <<<"$body")
+              [ "$status" = "InProgress" ] || break
+              sleep 10
+            done
+            echo "$body"
+            [ "$status" = "Succeeded" ]
+          }
+          # Sends a request that starts an operation, and prints the operation ID from the Location
+          # header of the 202 response. Prints the body and fails for any other response.
+          start() {
+            local code
+            code=$(curl -sS -D headers.txt -o body.txt -w '%{http_code}' "${auth[@]}" -X POST "$@")
+            if [ "$code" != "202" ]; then
+              echo "HTTP ${code}: $(cat body.txt)" >&2
+              return 1
+            fi
+            tr -d '\r' <headers.txt | sed -n 's/^location: *//Ip' | sed 's|.*/||'
+          }
+
+          op=$(start -H "Content-Type: application/zip" -T "dist/taghvim-chrome-${VERSION}.zip" "${api}/draft/package")
+          if ! wait_for "${api}/draft/package/operations/${op}"; then
+            echo "::error::The Edge upload of ${VERSION} failed."
+            exit 1
+          fi
+
+          notes=$(jq -n --arg v "$VERSION" '{notes: "Taghvim \($v), built by the release workflow of github.com/1995parham/taghvim."}')
+          op=$(start -H "Content-Type: application/json" -d "$notes" "$api")
+          if ! wait_for "${api}/operations/${op}"; then
+            echo "::error::The Edge submission of ${VERSION} failed."
+            exit 1
+          fi
+          echo "::notice::Microsoft Edge Add-ons: ${VERSION} is submitted for review."

@@ -1,0 +1,37 @@
+name: edge-key
+
+# The API key of Microsoft Edge Add-ons expires, and only Partner Center shows the date. This
+# workflow opens one issue when the date in the variable EDGE_API_KEY_EXPIRES is near.
+on:
+  schedule:
+    - cron: "41 6 * * 1"
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  check:
+    if: vars.EDGE_API_KEY_EXPIRES != ''
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+    steps:
+      - name: Check the date
+        env:
+          EXPIRES: ${{ vars.EDGE_API_KEY_EXPIRES }}
+          GH_REPO: ${{ github.repository }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          end=$(date -u -d "$EXPIRES" +%s)
+          days=$(( (end - $(date -u +%s)) / 86400 ))
+          echo "The Edge API key expires on ${EXPIRES}, in ${days} days."
+          [ "$days" -le 30 ] || exit 0
+
+          title="Renew the Edge Add-ons API key before ${EXPIRES}"
+          open=$(gh issue list --state open --limit 200 --json title -q '.[].title')
+          if grep -qxF "$title" <<<"$open"; then
+            echo "The issue is already open."
+            exit 0
+          fi
+          gh issue create --title "$title" --assignee "$GITHUB_REPOSITORY_OWNER" --body \
+            "Make a new key in Partner Center > Microsoft Edge > Publish API. Then set the secret \`EDGE_API_KEY\` and the variable \`EDGE_API_KEY_EXPIRES\` (YYYY-MM-DD) of this repository."
