@@ -1,7 +1,9 @@
 // Prints the release notes of a code release: the commits since the code release before it.
-//   node scripts/release-notes.mjs v1.12.0
+//   gh release list --json tagName -q '.[].tagName' | node scripts/release-notes.mjs v1.12.0
+// It reads the released tags from stdin: the changes of a tag that failed belong to the next one.
 // GitHub's own generated notes list only pull requests, and most changes here are direct commits.
 import { execFileSync } from 'node:child_process';
+import { readFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 
 const SECTIONS = [['feat', 'New'], ['fix', 'Fixed'], ['other', 'Other changes']];
@@ -30,9 +32,10 @@ export function formatNotes(commits) {
 
 if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
   const tag = process.argv[2];
-  const git = (...args) => execFileSync('git', args, { encoding: 'utf8' }).split('\n').filter(Boolean);
-  const previous = previousTag(tag, git('tag', '--list', 'v*'));
-  const log = git('log', '--no-merges', '--format=%H %s', previous ? `${previous}..${tag}` : tag);
+  const lines = (text) => text.split('\n').filter(Boolean);
+  const previous = previousTag(tag, lines(readFileSync(0, 'utf8')));
+  const range = previous ? `${previous}..${tag}` : tag;
+  const log = lines(execFileSync('git', ['log', '--no-merges', '--format=%H %s', range], { encoding: 'utf8' }));
   console.log(formatNotes(log.map((line) => ({ hash: line.slice(0, 40), subject: line.slice(41) }))));
   if (previous) {
     const repository = process.env.GITHUB_REPOSITORY ?? '1995parham/taghvim';

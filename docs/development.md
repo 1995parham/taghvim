@@ -72,7 +72,6 @@ There are two kinds of release. Both are on the [releases page](https://github.c
 
 1. Change `version` in `extension/manifest.json`, for example to `1.7.0`, and commit the change.
 2. Run `git tag -m "Taghvim 1.7.0" v1.7.0` and `git push origin main v1.7.0`. The tags are annotated, with the message `Taghvim <version>`.
-
 3. When the run waits for you, approve the `stores` environment (Actions → the run → Review deployments). The GitHub release is ready before this point; the approval only sends it to the stores.
 
 The `release` workflow stops if the tag and the manifest version are not the same, if the commit of the tag is not on `main`, or if a check of the `ci` workflow fails. It builds the code of the tag with the latest data, and makes the release. `scripts/release-notes.mjs` writes the notes from the subjects of the commits since the last code release: `feat` is "New", `fix` is "Fixed", and the rest is "Other changes". Then the `stores` workflow sends the packages of the release to the stores.
@@ -91,7 +90,7 @@ A data release starts in one of these ways:
 - ⏰ A daily check at 03:17 UTC makes a release if the data changed since the last release.
 - 🖐️ By hand: Actions → release → "Run workflow".
 
-A code release builds with the data on `main` of the data repository, and a data release builds the latest code release. When a change needs new code and new data together (for example a new folder layout), push the data to `main` first and tag the code release at once. In the other order, the code release fails on the old data.
+A code release builds with the data on `main` of the data repository, and a data release builds the latest code release that has a GitHub release, so a tag that failed its checks is never built. When a change needs new code and new data together (for example a new folder layout), push the data to `main` first and tag the code release at once. In the other order, the code release fails on the old data.
 
 The notes of each release contain the data commit (`<!-- data-commit: … -->`). The workflow compares it to find changes.
 

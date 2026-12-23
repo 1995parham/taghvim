@@ -83,7 +83,7 @@ jobs:
 
   release:
     needs: [data, checks]
-    # A data release skips "checks": its code passed them at its code release.
+    # A data release skips "checks": it builds a tag with a GitHub release, which passed them.
     if: >-
       !cancelled() && needs.data.result == 'success'
       && (needs.checks.result == 'success' || github.ref_type != 'tag')
@@ -139,8 +139,12 @@ jobs:
       - name: Use the code of the latest code release (data release only)
         id: code
         if: github.ref_type != 'tag'
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          tag=$(git tag --list 'v*' | grep -E '^v[0-9]+\.[0-9]+\.[0-9]+$' | sort -V | tail -1)
+          # Only a tag with a GitHub release: a tag whose checks failed, or still run, has none.
+          released=$(gh release list --exclude-drafts --limit 1000 --json tagName -q '.[].tagName')
+          tag=$(grep -E '^v[0-9]+\.[0-9]+\.[0-9]+$' <<<"$released" | sort -V | tail -1)
           if [ -z "$tag" ]; then
             echo "::notice::No code release yet. Push a tag v<version> first."
             echo "skip=true" >> "$GITHUB_OUTPUT"
@@ -281,7 +285,8 @@ jobs:
           if [ "$KIND" = "code" ]; then
             title="Taghvim ${VERSION}"
             target=(--verify-tag)
-            node scripts/release-notes.mjs "$GITHUB_REF_NAME" > notes.md
+            released=$(gh release list --exclude-drafts --limit 1000 --json tagName -q '.[].tagName')
+            node scripts/release-notes.mjs "$GITHUB_REF_NAME" <<<"$released" > notes.md
           else
             # The new tag points at the commit this run started from (main), not at CODE_TAG:
             # the GITHUB_TOKEN may not create a ref whose workflow files differ from main's
