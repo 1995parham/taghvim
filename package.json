@@ -10,10 +10,15 @@
   "devDependencies": {
     "@eslint/js": "^10.0.1",
     "eslint": "^10.17.0",
-    "globals": "^17.15.0",
+    "globals": "^17.15.1",
     "web-ext": "^10.10.0"
   },
   "engines": {
     "node": ">=20.19"
+  },
+  "overrides": {
+    "multimatch": {
+      "minimatch": "^11.0.8"
+    }
   }
 }
