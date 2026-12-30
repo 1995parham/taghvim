@@ -121,8 +121,10 @@ jobs:
           # From the commit of this workflow, not from the code tag that a data release builds:
           # an older tag can have no web-ext in its package-lock.json.
           tools="$RUNNER_TEMP/tools"
-          mkdir -p "$tools"
+          mkdir -p "$tools/tools"
           cp package.json package-lock.json "$tools/"
+          # package.json and package-lock.json link to this local package.
+          cp -R tools/domutils "$tools/tools/"
           npm ci --ignore-scripts --prefix "$tools"
           echo "$tools/node_modules/.bin" >> "$GITHUB_PATH"
 

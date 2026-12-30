@@ -9,6 +9,7 @@
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
+    "domutils": "file:tools/domutils",
     "eslint": "^10.17.0",
     "globals": "^17.15.1",
     "web-ext": "^10.10.0"
@@ -21,6 +22,7 @@
       "minimatch": "^11.0.8"
     },
     "css-what": "^8.1.0",
-    "parse5": "^8.1.1"
+    "parse5": "^8.1.1",
+    "domutils": "$domutils"
   }
 }

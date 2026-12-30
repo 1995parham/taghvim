@@ -45,6 +45,7 @@ scripts/
 ├── sync-data.sh        copies data-repo/ into extension/data/
 ├── release-notes.mjs   prints the notes of a code release, from the commits
 └── make-icons.mjs
+tools/domutils/         a small local package that web-ext needs until cheerio moves to domutils 4 (index.js says why)
 tests/                  npm test; preview.html and options-preview.html show the pages without a browser install
 docs/                   this document and the README screenshots
 amo-metadata.json       the listing on addons.mozilla.org, sent with each code release
