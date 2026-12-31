@@ -2,6 +2,8 @@ import { api, loadSettings, mainCalendar, otherCalendars, weekOf } from '../lib/
 import { todayG, addDays, fromG, toG, monthLength, shiftMonth, dayDiff, weekday, gKey } from '../lib/calendars.js';
 import { loadIndex, loadHijri, syncFromGitHub, filesFor, eventFiles, imageUrl, bundledUrl, repoUrl, pick } from '../lib/data.js';
 import { setupConverter } from './converter.js';
+import { setupCopy } from './copy.js';
+import { dayForKey } from './keys.js';
 import { t, num, setDigits, isRtl, capitalize, dateLabel, monthLabel, monthRangeLabel, relativeDays, weekdayName } from '../lib/i18n.js';
 
 const $ = (id) => document.getElementById(id);
@@ -87,8 +89,19 @@ function renderGrid() {
     if (weekday(g) === state.week.rest) btn.classList.add('rest');
     if (events.some((e) => e.holiday)) btn.classList.add('holiday');
     if (events.length) btn.classList.add('has-event');
-    if (dayDiff(state.today, g) === 0) btn.classList.add('today');
-    if (dayDiff(state.selected, g) === 0) btn.classList.add('selected');
+    if (dayDiff(state.today, g) === 0) {
+      btn.classList.add('today');
+      btn.setAttribute('aria-current', 'date');
+    }
+    // Tab stops only at the selected day; the arrow keys go to the others.
+    const selected = dayDiff(state.selected, g) === 0;
+    btn.classList.toggle('selected', selected);
+    btn.setAttribute('aria-pressed', String(selected));
+    btn.tabIndex = selected ? 0 : -1;
+    btn.setAttribute('aria-label', [
+      `${weekdayName(weekday(g), lang)} ${dateLabel(state.main, fromG(state.main, g, state.hijri), lang)}`,
+      ...events.map((e) => pick(e.title, lang)),
+    ].join(', '));
 
     const mainSpan = document.createElement('span');
     mainSpan.className = 'main';
@@ -109,9 +122,14 @@ function renderGrid() {
       state.selected = g;
       renderGrid();
       renderDetails();
+      focusSelected(); // the new grid has new buttons
     });
     days.append(btn);
   }
+}
+
+function focusSelected() {
+  $('days').querySelector('.selected')?.focus();
 }
 
 function renderDetails() {
@@ -195,7 +213,23 @@ function showDay(g) {
   const { y, m } = fromG(state.main, g, state.hijri);
   state.view = { y, m };
   state.selected = g;
-  render();
+  return render();
+}
+
+/** The keys work when the focus is on the page itself or on a day, so they never take a key from a field. */
+async function onKey(e) {
+  if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey) return;
+  if (e.target !== document.body && !$('days').contains(e.target)) return;
+  const g = dayForKey(e.key, state.selected, {
+    main: state.main,
+    today: state.today,
+    rtl: isRtl(state.settings.lang),
+    hijri: state.hijri,
+  });
+  if (!g) return;
+  e.preventDefault(); // no scroll
+  await showDay(g);
+  focusSelected();
 }
 
 function applyLanguage() {
@@ -209,8 +243,10 @@ function applyLanguage() {
     return el;
   }));
   $('today').textContent = t(lang, 'today');
-  $('prev').title = t(lang, 'prev');
-  $('next').title = t(lang, 'next');
+  $('today').title = `${t(lang, 'today')} (T)`;
+  $('prev').title = `${t(lang, 'prev')} (Page Up)`;
+  $('next').title = `${t(lang, 'next')} (Page Down)`;
+  for (const id of ['sel-main', 'sel-2', 'sel-3']) $(id).title = t(lang, 'copy');
   $('refresh').title = t(lang, 'refresh');
   $('settings').title = t(lang, 'settings');
   const { owner, repo } = state.settings;
@@ -235,6 +271,8 @@ async function main() {
   $('prev').addEventListener('click', () => moveMonth(-1));
   $('next').addEventListener('click', () => moveMonth(1));
   $('today').addEventListener('click', () => showDay(state.today));
+  document.addEventListener('keydown', onKey);
+  setupCopy(document.querySelector('.card'), $('copy-status'), state.settings.lang);
   setupConverter({
     lang: state.settings.lang,
     main: state.main,

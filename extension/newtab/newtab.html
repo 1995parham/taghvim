@@ -54,9 +54,10 @@
 
       <section id="details" class="details">
         <div class="date-line">
-          <div id="sel-main" class="sel-j"></div>
-          <div id="sel-2" class="sel-g"></div>
-          <div id="sel-3" class="sel-g"></div>
+          <!-- copy.js: a click on a date copies it. -->
+          <button id="sel-main" class="copy sel-j" type="button"></button>
+          <button id="sel-2" class="copy sel-g" type="button"></button>
+          <button id="sel-3" class="copy sel-g" type="button"></button>
           <div id="sel-rel" class="sel-rel" hidden></div>
         </div>
         <div id="events"></div>
@@ -72,7 +73,7 @@
         </form>
         <div id="conv-error" class="error" role="alert" hidden></div>
         <div id="conv-result" class="conv-result" aria-live="polite" hidden>
-          <div id="conv-day" class="sel-j"></div>
+          <button id="conv-day" class="copy sel-j" type="button"></button>
           <dl id="conv-dates" class="conv-dates"></dl>
           <div class="conv-foot">
             <span id="conv-rel" class="sel-rel"></span>
@@ -89,6 +90,7 @@
         <button id="refresh" class="icon" type="button">⟳</button>
         <button id="settings" class="icon" type="button">⚙</button>
       </footer>
+      <div id="copy-status" class="sr-only" role="status"></div>
     </section>
   </main>
 

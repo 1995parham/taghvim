@@ -1,7 +1,7 @@
 // The date converter of the calendar card: a date in one calendar -> the same day in the
 // other two, with the weekday. The ⇄ button in the footer opens it.
 import { CALENDARS, fromG, toG, monthLength, dayDiff, weekday } from '../lib/calendars.js';
-import { num, dateLabel, monthLabel, relativeDays, weekdayName, CALENDAR_NAMES } from '../lib/i18n.js';
+import { t, num, dateLabel, monthLabel, relativeDays, weekdayName, CALENDAR_NAMES } from '../lib/i18n.js';
 
 const $ = (id) => document.getElementById(id);
 
@@ -98,6 +98,7 @@ export function setupConverter({ lang, main, getHijri, today, onGo }) {
   $('conv-close').title = S.close;
   $('conv-close').setAttribute('aria-label', S.close);
   $('conv-show').textContent = S.go;
+  $('conv-day').title = t(lang, 'copy');
 
   const text = (g) => {
     const p = fromG(cal.value, g, getHijri());
@@ -121,7 +122,12 @@ export function setupConverter({ lang, main, getHijri, today, onGo }) {
       const dt = document.createElement('dt');
       dt.textContent = CALENDAR_NAMES[k][lang] ?? CALENDAR_NAMES[k].en;
       const dd = document.createElement('dd');
-      dd.textContent = label(k);
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'copy';
+      btn.title = t(lang, 'copy');
+      btn.textContent = label(k);
+      dd.append(btn);
       return [dt, dd];
     }));
     $('conv-rel').textContent = relativeDays(dayDiff(today, g), lang);

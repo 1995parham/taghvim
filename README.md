@@ -23,6 +23,7 @@
 - 🇮🇷 🇪🇸 **The holidays of Iran, of Spain, or of both.** Spain includes the holidays of Catalonia and Barcelona. Holidays are red, and a countdown shows the days to the next one.
 - 📋 **Events with details.** Click a day to read its events, each with a short description and an image. The next 60 days are listed under today's date.
 - 🔁 **A date converter.** Type a date in one calendar and see the same day in the other two.
+- ⌨️ **Keyboard and copy.** Move through the days with the arrow keys, and click a date to copy it.
 - 🏞️ **A new photo each day**, of Barcelona and Catalonia, with its place and its credit.
 - 🌐 **Persian, English and Spanish.** Persian is right to left, with Persian digits.
 - ⚡ **Fast and offline.** The page shows from the computer in less than 0.1 s, then checks GitHub for new holidays in the background.
@@ -65,6 +66,8 @@ Open a new tab. If the browser asks whether to keep the changed new tab page, ke
 | --- | --- |
 | See the events of a day | Click the day in the month view |
 | Change the month | Click ‹ or ›; "Today" comes back to today |
+| Use the keyboard | Click the page first, because a new tab starts in the address bar. The arrow keys move by a day or a week, Page Up and Page Down by a month, and T goes to today |
+| Copy a date | Click the date under the month view, or a result of the converter |
 | Convert a date | Click ⇄, select a calendar and type a date such as `1405/09/16` or `2026/12/07` |
 | See another photo | Click ‹ or › in the corner of the photo; the choice stays for the rest of the day |
 | Get new holidays now | Click ⟳ |

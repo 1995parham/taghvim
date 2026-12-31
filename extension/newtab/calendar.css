@@ -64,6 +64,7 @@ button.icon { font-size: 18px; line-height: 1; width: 32px; height: 32px; paddin
   padding: 0;
   border: 1px solid transparent;
 }
+.day:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
 .day .main { font-size: 15px; font-weight: 600; }
 .day .sub { font-size: 10px; color: var(--muted); }
 .day.rest .main, .day.holiday .main { color: var(--holiday); }
@@ -99,6 +100,11 @@ button.icon { font-size: 18px; line-height: 1; width: 32px; height: 32px; paddin
 .sel-j { font-weight: 700; }
 .sel-g { font-size: 11px; color: var(--muted); }
 .sel-rel { font-size: 11px; color: var(--accent); }
+/* A date that copies itself (copy.js). */
+.copy { padding: 0 4px; margin-inline-start: -4px; border-radius: 6px; text-align: start; cursor: copy; }
+.copy:not([hidden]) { display: block; }
+.copy[data-message]::after { content: " · " attr(data-message); font-size: 11px; font-weight: 400; color: var(--accent); }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .empty { color: var(--muted); font-size: 12px; }
 
 .event { display: flex; gap: 10px; padding: 8px; margin-top: 6px; border-radius: 10px; background: var(--card); }
