@@ -2,6 +2,7 @@ import { api, DEFAULTS, loadDefaults, loadSettings, saveSettings, mainCalendar, 
 import { rawUrl, clearCache, eventFiles } from '../lib/data.js';
 import { todayG, addDays } from '../lib/calendars.js';
 import { LANGS, isRtl } from '../lib/i18n.js';
+import { canSearch } from '../lib/search.js';
 
 const $ = (id) => document.getElementById(id);
 const form = $('form');
@@ -36,8 +37,8 @@ const TEXT = {
     newtab: 'زبانه‌ی جدید',
     photo: 'عکس روز',
     photoHint: 'بدون آن، پس‌زمینه یک رنگ‌مایه‌ی ساده است',
-    search: 'جستجو',
-    hide: 'پنهان',
+    search: 'کادر جستجو',
+    searchHint: 'با موتور جستجوی پیش‌فرض مرورگر',
     topSites: 'سایت‌های پربازدید',
     topSitesHint: 'مرورگر برای این گزینه اجازه می‌خواهد',
     source: 'منبع داده',
@@ -83,7 +84,7 @@ const TEXT = {
     photo: 'Daily photo',
     photoHint: 'Without it, the background is a plain gradient',
     search: 'Search box',
-    hide: 'Hide',
+    searchHint: 'With the default search engine of the browser',
     topSites: 'Most visited sites',
     topSitesHint: 'The browser asks for a permission',
     source: 'Data source',
@@ -128,8 +129,8 @@ const TEXT = {
     newtab: 'Nueva pestaña',
     photo: 'Foto del día',
     photoHint: 'Sin ella, el fondo es un degradado sencillo',
-    search: 'Buscador',
-    hide: 'Ocultar',
+    search: 'Cuadro de búsqueda',
+    searchHint: 'Con el buscador predeterminado del navegador',
     topSites: 'Sitios más visitados',
     topSitesHint: 'El navegador pide un permiso',
     source: 'Origen de los datos',
@@ -220,6 +221,8 @@ async function saveDisplay() {
   await saveSettings(values);
   toast(text('saved'));
 }
+
+if (!canSearch()) $('search-box').hidden = true;
 
 // The most visited sites need the optional topSites permission. Ask for it when the box
 // is checked (this must happen in the click handler). In Safari, which has no topSites API,

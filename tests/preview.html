@@ -28,6 +28,7 @@
       sync: { get: async () => ({ ...sync }), set: async () => {} },
       local: { get: async (k) => (k in mem ? { [k]: mem[k] } : {}), set: async (o) => Object.assign(mem, o), clear: async () => {} },
     },
+    search: { query: async (query) => console.log('search', JSON.stringify(query)) },
     runtime: { getURL: (p) => `/extension/${p}`, openOptionsPage: () => {} },
   };
   // Synchronous fetch, so the page renders before the load event (headless screenshots).

@@ -37,3 +37,12 @@ test('a valid saved data source is kept', async () => {
   const s = await loadSettings();
   assert.deepEqual([s.owner, s.repo, s.branch], ['someone', 'data', 'feature/x']);
 });
+
+test('the search setting of a version before 1.12.1: only "none" hides the box', async () => {
+  for (const [saved, shown] of [['none', false], ['google', true], ['duckduckgo', true], [false, false], [true, true]]) {
+    sync.search = saved;
+    assert.equal((await loadSettings()).search, shown, String(saved));
+  }
+  delete sync.search;
+  assert.equal((await loadSettings()).search, true);
+});

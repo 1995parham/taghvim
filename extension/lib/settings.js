@@ -9,7 +9,7 @@ export const DEFAULTS = Object.freeze({
   lang: 'fa', // 'fa', 'en' or 'es'
   calendar: 'auto', // the main calendar: 'jalali', 'gregorian', 'hijri', or 'auto' (see mainCalendar)
   events: 'auto', // the event sets: 'iran', 'spain', 'both', or 'auto' (see eventSets)
-  search: 'google', // a key of ENGINES in search.js, or 'none'
+  search: true, // show the search box (see search.js)
   topSites: false, // show the most visited sites (needs the optional topSites permission)
   clock: '24', // '24' or '12' hours
   digits: 'auto', // 'auto' (Persian digits in Persian), 'persian' or 'latin'
@@ -52,6 +52,8 @@ export async function loadSettings() {
   const base = await loadDefaults();
   const stored = await api.storage.sync.get(Object.keys(DEFAULTS));
   const s = { ...base, ...stored };
+  // Before 1.12.1 this was the name of a search engine, or 'none' for no search box.
+  if (typeof s.search !== 'boolean') s.search = s.search !== 'none';
   // A data source that is not valid (an old version saved the branch without a check): use the default.
   if (!isValidSource(s)) Object.assign(s, { owner: base.owner, repo: base.repo, branch: base.branch });
   return s;

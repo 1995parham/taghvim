@@ -88,15 +88,10 @@
         <div class="label"><span data-i18n="photo"></span><small data-i18n="photoHint"></small></div>
         <input type="checkbox" name="showPhoto">
       </label>
-      <div class="field stack">
-        <div class="label"><span data-i18n="search"></span></div>
-        <div class="seg" role="radiogroup">
-          <label><input type="radio" name="search" value="google"><span>Google</span></label>
-          <label><input type="radio" name="search" value="duckduckgo"><span>DuckDuckGo</span></label>
-          <label><input type="radio" name="search" value="bing"><span>Bing</span></label>
-          <label><input type="radio" name="search" value="none"><span data-i18n="hide"></span></label>
-        </div>
-      </div>
+      <label class="field switch" id="search-box">
+        <div class="label"><span data-i18n="search"></span><small data-i18n="searchHint"></small></div>
+        <input type="checkbox" name="search">
+      </label>
       <label class="field switch" id="top-sites">
         <div class="label"><span data-i18n="topSites"></span><small data-i18n="topSitesHint"></small></div>
         <input type="checkbox" name="topSites">

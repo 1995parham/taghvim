@@ -1,6 +1,6 @@
 // Extra parts of the new tab page. calendar.js renders the calendar card.
 import { api, loadSettings, mainCalendar, otherCalendars } from '../lib/settings.js';
-import { ENGINES, searchUrl } from '../lib/search.js';
+import { canSearch, search } from '../lib/search.js';
 import { todayG, addDays, fromG, weekday, gKey } from '../lib/calendars.js';
 import { loadIndex, loadHijri, loadBackgroundList, syncFromGitHub, filesFor, imageUrl, bundledUrl, pick } from '../lib/data.js';
 import { BUILTIN, localBackground, photoAt, prefetchBackgrounds, dayNumber, loadChoice, saveChoice } from '../lib/backgrounds.js';
@@ -191,16 +191,15 @@ async function renderData(s, g) {
 }
 
 function renderSearch(s) {
-  const engine = ENGINES[s.search];
-  if (!engine) return; // 'none' or unknown: keep it hidden
+  if (!s.search || !canSearch()) return; // keep it hidden
   const form = $('search');
   const input = $('q');
-  input.placeholder = `${t(s.lang, 'searchWith')} ${engine.name}`;
+  input.placeholder = t(s.lang, 'searchWeb');
   form.hidden = false;
   form.addEventListener('submit', (e) => {
     e.preventDefault();
     const q = input.value.trim();
-    if (q) location.href = searchUrl(s.search, q);
+    if (q) search(q);
   });
 }
 

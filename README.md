@@ -84,7 +84,7 @@ Each change is saved at once, and open new tabs show it immediately.
 | Events | Iran, Spain or both. "Auto" is Spain in Spanish and Iran in the other languages. The Iranian week starts on Saturday, the Spanish week on Monday |
 | Calendars | Show or hide each calendar beside the main calendar |
 | Digits and clock | Persian or Latin digits; a 24-hour or 12-hour clock |
-| New tab | The daily photo or a plain background, a search box (Google, DuckDuckGo, Bing or none), and your most visited sites |
+| New tab | The daily photo or a plain background, a search box that uses the default search engine of your browser, and your most visited sites |
 | Data source | The GitHub repository of the holidays and photos, for a fork |
 
 ## 🗃️ Holidays and photos
@@ -95,7 +95,7 @@ The page shows the place and the credit of each photo. The photo licenses requir
 
 ## 🔐 Privacy
 
-Taghvim collects no personal data. It needs the `storage` permission for the settings and the saved data. It asks for `topSites` only if you turn on the most visited sites. The [privacy policy](PRIVACY.md) lists what stays in the browser and which requests the page makes.
+Taghvim collects no personal data. It needs the `storage` permission for the settings and the saved data, and the `search` permission to search with the default engine of your browser. It asks for `topSites` only if you turn on the most visited sites. The [privacy policy](PRIVACY.md) lists what stays in the browser and which requests the page makes.
 
 ## 🧑‍💻 Development
 

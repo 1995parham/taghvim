@@ -14,6 +14,7 @@
       sync: { get: async () => ({ ...sync }), set: async (o) => Object.assign(sync, o) },
       local: { get: async () => ({}), set: async () => {}, clear: async () => {} },
     },
+    search: { query: async () => {} },
     runtime: { getURL: (p) => `/extension/${p}` },
     permissions: { request: async () => true },
   };

@@ -54,6 +54,7 @@ body {
 .panel h2 { display: flex; align-items: center; gap: 8px; margin: 12px 0 4px; font-size: 14px; font-weight: 700; }
 .ico { font-size: 15px; }
 
+[hidden] { display: none !important; } /* .field sets display, which wins over the hidden attribute */
 .field { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 10px 0; border-top: 1px solid var(--line); }
 .panel h2 + .field { border-top: 0; }
 .label { display: flex; flex-direction: column; min-width: 0; }

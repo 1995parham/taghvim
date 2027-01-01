@@ -35,7 +35,7 @@ Open `http://localhost:8000/tests/preview.html?lang=fa&date=2026-03-21` to see t
 extension/              the WebExtension (Manifest V3), the same code for all browsers
 ├── manifest.json
 ├── newtab/             the new tab page: calendar.js (the calendar card), keys.js (its keys), copy.js (a click copies a date), converter.js (the date converter), countdown.js (the next holiday), newtab.js (clock, today, upcoming, photo)
-├── options/            the settings page (language, main calendar, event set, display options, search engine, most visited sites, data repository)
+├── options/            the settings page (language, main calendar, event set, display options, search box, most visited sites, data repository)
 ├── lib/                calendars.js (the three calendars), jalali.js, hijri.js, backgrounds.js, data.js, i18n.js, search.js, settings.js
 ├── icons/
 └── data/               the committed copy of the data repository, with the photos
